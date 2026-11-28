@@ -208,13 +208,12 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
       const selectionIndicator =
         this.getTaskDescriptionSelectionIndicator(line);
       const text = line.statistics
-        ? `${this.getStatisticsColor(line.statistics)(`${line.text}:`)} ${this.formatStatistics(line.statistics, isFocused)}`
+        ? `${this.getStatisticsColor(line.statistics)(`${line.text}:`)} ${selectionIndicator}${this.formatStatistics(line.statistics, isFocused)}`
         : line.text;
       const isInactive =
         this.focus !== undefined && !isHighlighted(line, this.focus);
       console.log(
         indentation(line.depth) +
-          selectionIndicator +
           pointer +
           (isInactive ? inactiveColor(text) : text),
       );
@@ -227,10 +226,9 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
     }
     const [groupType, id] = line.path[line.path.length - 1];
     if (groupType !== 'taskDescription') return '';
-    const isSelected = this.taskDescriptionSelection()[id] === true;
-    return selectionStateIndicators[
-      isSelected ? 'explicitSelectionUnselections' : 'implicitNoSelection'
-    ].text;
+    return this.taskDescriptionSelection()[id] === true
+      ? `${selectionStateIndicators.explicitSelectionUnselections.text} `
+      : '';
   }
 
   private focusIndex() {
