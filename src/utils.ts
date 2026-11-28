@@ -25,6 +25,21 @@ export const convertMillisecondsToHumanReadable = (milliseconds: number) => {
   return 'less then a minute';
 };
 
+export const convertMillisecondsToShortHumanReadable = (
+  milliseconds: number,
+) => {
+  let value = Math.round(milliseconds / millisecondsPerDay);
+  if (value > 0) return `${value}d`;
+
+  value = Math.round(milliseconds / millisecondsPerHour);
+  if (value > 0) return `${value}h`;
+
+  value = Math.round(milliseconds / millisecondsPerMinute);
+  if (value > 0) return `${value}m`;
+
+  return '<1m';
+};
+
 export type AssertTrue<T extends true> = T;
 
 export type ExtendsType<T, U> = T extends U ? true : false;

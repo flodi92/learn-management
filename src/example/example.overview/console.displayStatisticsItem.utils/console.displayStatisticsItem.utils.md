@@ -40,11 +40,13 @@ colon colored by `getStatisticsColor`.
   background highlight is kept.
 - The short form contains the numbers of `notLearned`, `learning`, `learned`
   and `forRepeat`, followed by
+  `convertMillisecondsToShortHumanReadable(lastRepetitionBefore)` (for example
+  `10h`). The focused form shows
   `${convertMillisecondsToHumanReadable(lastRepetitionBefore)} before`. The
   `lastRepetitionBefore` of aggregated statistics is the minimum of all
   taskDescriptions that have been trained before. If none has been trained, it
   is `undefined` and `neverTrained` (`never trained`, defined in
-  `console.constants.ts`) is shown instead. Each number has the color of its
+  `console.constants.ts`) is shown instead in the focused form and in short form it is not displayed. Each number has the color of its
   learning state and the state names are omitted.
 - In the focused form, every number is preceded by its learning state in
   separate words, for example `not learned: 153`. All data is separated by
@@ -53,9 +55,11 @@ colon colored by `getStatisticsColor`.
 
 ### OverviewTaskDescriptionStatisticsItem
 
-- The short form contains only
+- The short form contains
   `${Math.round(mastery * 100)}%`, colored by the learning state, without
-  brackets or the state name.
+  brackets or the state name, followed by
+  `convertMillisecondsToShortHumanReadable(lastRepetitionBefore)` (for example
+  `10h`), or `neverTrainedShort` (`-`) if `lastRepetitionBefore` is infinite.
 - The focused form contains
   `${learningState} (${Math.round(mastery * 100)}%)`, all colored by the
   learning state, followed by

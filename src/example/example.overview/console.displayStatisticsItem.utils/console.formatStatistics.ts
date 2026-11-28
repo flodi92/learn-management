@@ -6,7 +6,10 @@ import {
   OverviewTaskDescriptionStatisticsItem,
   SelectionState,
 } from '../../../overview/overview.model';
-import { convertMillisecondsToHumanReadable } from '../../../utils';
+import {
+  convertMillisecondsToHumanReadable,
+  convertMillisecondsToShortHumanReadable,
+} from '../../../utils';
 import {
   correctExaminationColor,
   correctExaminationThreshold,
@@ -42,14 +45,8 @@ export const isOverviewTaskDescriptionStatisticsItem = (
 ): statistics is OverviewTaskDescriptionStatisticsItem =>
   'learningState' in statistics;
 
-const formatLabeledValue = (
-  key: string,
-  value: unknown,
-  color?: (text: string) => string,
-) => {
-  const text = String(value);
-  return `${camelCaseToWords(key)}: ${color ? color(text) : text}`;
-};
+const formatLabeledValue = (key: string, value: unknown) =>
+  `${camelCaseToWords(key)}: ${String(value)}`;
 
 const formatSelectionState = (
   selectionState: SelectionState,
@@ -66,20 +63,25 @@ const formatAggregatedStatistics = (
 ): string => {
   const counts = learningStates.map((state) =>
     isFocused
-      ? formatLabeledValue(state, statistics[state], learningStateColors[state])
+      ? learningStateColors[state](formatLabeledValue(state, statistics[state]))
       : learningStateColors[state](String(statistics[state])),
   );
   const lastRepetition =
     statistics.lastRepetitionBefore === undefined
-      ? neverTrained
-      : `${convertMillisecondsToHumanReadable(statistics.lastRepetitionBefore)} before`;
-  const separator = isFocused ? ', ' : ' ';
+      ? isFocused
+        ? neverTrained
+        : undefined
+      : isFocused
+        ? `${convertMillisecondsToHumanReadable(statistics.lastRepetitionBefore)} before`
+        : convertMillisecondsToShortHumanReadable(
+            statistics.lastRepetitionBefore,
+          );
   const selected = selectedColor(String(statistics.selected));
-  const formatted = [
-    isFocused ? `${selectedColor('selected: ')}${selected}` : selected,
-    ...counts,
-    lastRepetition,
-  ].join(separator);
+  const selectedText = isFocused
+    ? `${selectedColor('selected: ')}${selected}`
+    : selected;
+  const lastRepetitionText = lastRepetition ? ` | ${lastRepetition}` : '';
+  const formatted = `${selectedText} of ${counts.join(isFocused ? ', ' : ' ')}${lastRepetitionText}`;
   return `${formatSelectionState(statistics.selectionState, isFocused)} ${formatted}`;
 };
 
@@ -89,7 +91,11 @@ const formatTaskDescriptionStatistics = (
 ): string => {
   const color = learningStateColors[statistics.learningState];
   const mastery = `${Math.round(statistics.mastery * 100)}%`;
-  if (!isFocused) return color(mastery);
+  if (!isFocused) {
+    return Number.isFinite(statistics.lastRepetitionBefore)
+      ? `${color(mastery)} ${convertMillisecondsToShortHumanReadable(statistics.lastRepetitionBefore)}`
+      : color(mastery);
+  }
 
   const repetitions = Number.isFinite(statistics.lastRepetitionBefore)
     ? `${statistics.numberOfRepetitions}x ${convertMillisecondsToHumanReadable(statistics.lastRepetitionBefore)} before`

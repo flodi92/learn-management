@@ -100,13 +100,13 @@ describe('formatStatistics', () => {
 
   it('shows only the colored numbers of aggregated statistics, the last repetition last', () => {
     expect(formatStatistics(aggregated, false)).toBe(
-      `${unfocusedSelection('[*]')} ${selected()} ${notLearned('6')} ${learning('5')} ${learned('9')} ${forRepeat('4')} 19 days before`,
+      `${unfocusedSelection('[*]')} ${selected()} of ${notLearned('6')} ${learning('5')} ${learned('9')} ${forRepeat('4')} | 19d`,
     );
   });
 
-  it('adds the labels to aggregated statistics when focused, leaving them uncolored', () => {
+  it('adds the labels to aggregated statistics when focused, coloring them like their numbers', () => {
     expect(formatStatistics(aggregated, true)).toBe(
-      `[*] ${selectedColor('selected: ')}${selected()}, not learned: ${notLearned('6')}, learning: ${learning('5')}, learned: ${learned('9')}, for repeat: ${forRepeat('4')}, 19 days before`,
+      `[*] ${selectedColor('selected: ')}${selected()} of ${notLearned('not learned: 6')}, ${learning('learning: 5')}, ${learned('learned: 9')}, ${forRepeat('for repeat: 4')} | 19 days before`,
     );
   });
 
@@ -116,9 +116,9 @@ describe('formatStatistics', () => {
       lastRepetitionBefore: undefined,
     };
     expect(formatStatistics(untrained, false)).toBe(
-      `${unfocusedSelection('[*]')} ${selected()} ${notLearned('6')} ${learning('5')} ${learned('9')} ${forRepeat('4')} never trained`,
+      `${unfocusedSelection('[*]')} ${selected()} of ${notLearned('6')} ${learning('5')} ${learned('9')} ${forRepeat('4')}`,
     );
-    expect(formatStatistics(untrained, true)).toMatch(/, never trained$/);
+    expect(formatStatistics(untrained, true)).toMatch(/ \| never trained$/);
   });
 
   it.each([
@@ -153,7 +153,9 @@ describe('formatStatistics', () => {
   });
 
   it('shows only the colored mastery of a taskDescription when not focused', () => {
-    expect(formatStatistics(taskDescription, false)).toBe(forRepeat('95%'));
+    expect(formatStatistics(taskDescription, false)).toBe(
+      `${forRepeat('95%')} 2d`,
+    );
   });
 
   it('shows learning state, mastery and repetitions of a taskDescription when focused', () => {
