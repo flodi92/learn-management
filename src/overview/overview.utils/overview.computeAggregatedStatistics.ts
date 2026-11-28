@@ -4,6 +4,8 @@ import {
   SelectionState,
 } from '../overview.model';
 
+import { LearningState } from '../../model';
+
 const determineSelectionState = (
   numberOfItems: number,
   numberOfSelectedItems: number,
@@ -25,6 +27,19 @@ const determineSelectionState = (
     : 'implicitFullSelection';
 };
 
+// A group counts as learning as soon as any item is learning or it mixes learned and notLearned items.
+export const determineAggregatedLearningState = ({
+  notLearned,
+  learned,
+  learning,
+  forRepeat,
+}: Record<LearningState, number>): LearningState => {
+  if (learning > 0) return 'learning';
+  if (forRepeat > 0) return 'forRepeat';
+  if (learned > 0) return notLearned > 0 ? 'learning' : 'learned';
+  return 'notLearned';
+};
+
 export const computeAggregatedStatistics = (
   statisticsItems: OverviewTaskDescriptionStatisticsItem[],
   selectedIds: string[],
@@ -41,14 +56,7 @@ export const computeAggregatedStatistics = (
     ? Math.min(...trainedBefore)
     : undefined;
 
-  return {
-    lastRepetitionBefore,
-    selected,
-    selectionState: determineSelectionState(
-      statisticsItems.length,
-      selected,
-      groupSelection,
-    ),
+  const learningStatesCounts = {
     notLearned: statisticsItems.filter(
       (item) => item.learningState === 'notLearned',
     ).length,
@@ -60,5 +68,17 @@ export const computeAggregatedStatistics = (
     forRepeat: statisticsItems.filter(
       (item) => item.learningState === 'forRepeat',
     ).length,
+  };
+
+  return {
+    lastRepetitionBefore,
+    selected,
+    selectionState: determineSelectionState(
+      statisticsItems.length,
+      selected,
+      groupSelection,
+    ),
+    learningState: determineAggregatedLearningState(learningStatesCounts),
+    ...learningStatesCounts,
   };
 };

@@ -22,6 +22,7 @@ import {
   isOverviewTaskDescriptionStatisticsItem,
 } from './console.formatStatistics';
 import { getStatisticsColor } from './console.getStatisticsColor';
+import { determineAggregatedLearningState } from '../../../overview/overview.utils/overview.computeAggregatedStatistics';
 import { sortChildren } from './console.sortChildren';
 import { convertDayToTimestamp } from '../../../utils';
 
@@ -37,6 +38,7 @@ const aggregated: OverviewAggregatedStatisticsItem = {
   learning: 5,
   learned: 9,
   forRepeat: 4,
+  learningState: 'learning',
 };
 
 const taskDescription: OverviewTaskDescriptionStatisticsItem = {
@@ -260,13 +262,13 @@ describe('getStatisticsColor', () => {
     );
   });
 
-  it('uses the color of the highest number for aggregated statistics', () => {
+  it('uses the color of the learning state for aggregated statistics', () => {
     expect(getStatisticsColor(aggregated)('x')).toBe(
-      learningStateColors.learned('x'),
+      learningStateColors.learning('x'),
     );
-    expect(getStatisticsColor({ ...aggregated, forRepeat: 20 })('x')).toBe(
-      learningStateColors.forRepeat('x'),
-    );
+    expect(
+      getStatisticsColor({ ...aggregated, learningState: 'forRepeat' })('x'),
+    ).toBe(learningStateColors.forRepeat('x'));
   });
 });
 
@@ -282,6 +284,12 @@ describe('sortChildren', () => {
       learning: counts[1],
       learned: counts[2],
       forRepeat: counts[3],
+      learningState: determineAggregatedLearningState({
+        notLearned: counts[0],
+        learning: counts[1],
+        learned: counts[2],
+        forRepeat: counts[3],
+      }),
     },
     getChildren: () => undefined,
   });

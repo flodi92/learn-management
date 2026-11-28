@@ -12,6 +12,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
     learning: 5,
     learned: 9,
     forRepeat: 4,
+    learningState: 'learning',
   },
   children: {
     Mathematics: {
@@ -24,6 +25,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
         learning: 1,
         learned: 3,
         forRepeat: 1,
+        learningState: 'learning',
       },
       children: {
         1: {
@@ -36,6 +38,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
             learning: 0,
             learned: 2,
             forRepeat: 0,
+            learningState: 'learned',
           },
           children: {
             'Solving equations': {
@@ -98,6 +101,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
             learning: 1,
             learned: 0,
             forRepeat: 1,
+            learningState: 'learning',
           },
           children: {
             'Linear functions': {
@@ -134,6 +138,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
             learning: 0,
             learned: 1,
             forRepeat: 0,
+            learningState: 'learning',
           },
           children: {
             Geometry: {
@@ -172,6 +177,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
         learning: 2,
         learned: 1,
         forRepeat: 1,
+        learningState: 'learning',
       },
       children: {
         1: {
@@ -184,6 +190,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
             learning: 0,
             learned: 0,
             forRepeat: 1,
+            learningState: 'forRepeat',
           },
           children: {
             'Atomic structure': {
@@ -220,6 +227,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
             learning: 1,
             learned: 1,
             forRepeat: 0,
+            learningState: 'learning',
           },
           children: {
             'Periodic table': {
@@ -256,6 +264,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
             learning: 1,
             learned: 0,
             forRepeat: 0,
+            learningState: 'learning',
           },
           children: {
             'Acids and bases': {
@@ -294,6 +303,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
         learning: 1,
         learned: 3,
         forRepeat: 1,
+        learningState: 'learning',
       },
       children: {
         1: {
@@ -306,6 +316,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
             learning: 0,
             learned: 2,
             forRepeat: 0,
+            learningState: 'learned',
           },
           children: {
             'Forces and motion': {
@@ -342,6 +353,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
             learning: 1,
             learned: 0,
             forRepeat: 0,
+            learningState: 'learning',
           },
           children: {
             Electricity: {
@@ -378,6 +390,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
             learning: 0,
             learned: 1,
             forRepeat: 1,
+            learningState: 'forRepeat',
           },
           children: {
             Optics: {
@@ -416,6 +429,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
         learning: 1,
         learned: 2,
         forRepeat: 1,
+        learningState: 'learning',
       },
       children: {
         1: {
@@ -428,6 +442,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
             learning: 0,
             learned: 1,
             forRepeat: 1,
+            learningState: 'forRepeat',
           },
           children: {
             'Roman Empire': {
@@ -464,6 +479,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
             learning: 1,
             learned: 1,
             forRepeat: 0,
+            learningState: 'learning',
           },
           children: {
             'Middle Ages': {
@@ -500,6 +516,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
             learning: 0,
             learned: 0,
             forRepeat: 0,
+            learningState: 'notLearned',
           },
           children: {
             'French Revolution': {

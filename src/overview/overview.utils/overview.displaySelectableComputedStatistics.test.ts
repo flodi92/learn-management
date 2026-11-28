@@ -23,6 +23,7 @@ const taskDescriptionStatistics: OverviewAggregatedStatisticsItem = {
   learning: 0,
   learned: 0,
   forRepeat: 0,
+  learningState: 'notLearned',
 };
 
 const statistics: OverviewRecursiveStatistics = {

@@ -287,6 +287,7 @@ const aggregated = {
   learning: 0,
   learned: 0,
   forRepeat: 0,
+  learningState: 'notLearned',
 } as const;
 
 const leaf = (): OverviewRecursiveStatistics => ({

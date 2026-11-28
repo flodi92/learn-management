@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { OverviewTaskDescriptionStatisticsItem } from '../overview.model';
-import { computeAggregatedStatistics } from './overview.computeAggregatedStatistics';
+import {
+  computeAggregatedStatistics,
+  determineAggregatedLearningState,
+} from './overview.computeAggregatedStatistics';
 import { convertDayToTimestamp } from '../../utils';
 
 const createItem = (id: string): OverviewTaskDescriptionStatisticsItem => ({
@@ -70,4 +73,23 @@ describe('computeAggregatedStatistics', () => {
       ).toBeUndefined();
     },
   );
+});
+
+describe('determineAggregatedLearningState', () => {
+  it.each([
+    [{ notLearned: 2, learning: 1, learned: 3, forRepeat: 1 }, 'learning'],
+    [{ notLearned: 2, learning: 0, learned: 3, forRepeat: 1 }, 'forRepeat'],
+    [{ notLearned: 2, learning: 0, learned: 3, forRepeat: 0 }, 'learning'],
+    [{ notLearned: 0, learning: 0, learned: 3, forRepeat: 0 }, 'learned'],
+    [{ notLearned: 2, learning: 0, learned: 0, forRepeat: 0 }, 'notLearned'],
+    [{ notLearned: 0, learning: 0, learned: 0, forRepeat: 0 }, 'notLearned'],
+  ] as const)('derives the state from the counts %j as %s', (counts, state) => {
+    expect(determineAggregatedLearningState(counts)).toBe(state);
+  });
+
+  it('is part of the computed statistics', () => {
+    expect(
+      computeAggregatedStatistics(items, [], undefined).learningState,
+    ).toBe('learning');
+  });
 });

@@ -42,8 +42,7 @@ export const camelCaseToWords = (text: string): string =>
 
 export const isOverviewTaskDescriptionStatisticsItem = (
   statistics: OverviewStatistics,
-): statistics is OverviewTaskDescriptionStatisticsItem =>
-  'learningState' in statistics;
+): statistics is OverviewTaskDescriptionStatisticsItem => 'id' in statistics;
 
 const formatLabeledValue = (key: string, value: unknown) =>
   `${camelCaseToWords(key)}: ${String(value)}`;

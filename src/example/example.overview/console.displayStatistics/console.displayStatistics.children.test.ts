@@ -26,6 +26,7 @@ const createStatisticsTree = (
     learning: 0,
     learned: 0,
     forRepeat: 0,
+    learningState: 'notLearned',
   },
   children: Object.fromEntries(
     Array.from({ length: numberOfChildren }, (_, index) => {

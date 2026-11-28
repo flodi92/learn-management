@@ -35,6 +35,7 @@ export type OverviewAggregatedStatisticsItem = {
   lastRepetitionBefore?: number;
   selected: number;
   selectionState: SelectionState;
+  learningState: LearningState;
 } & Record<LearningState, number>;
 
 export type OverviewStatistics =
