@@ -346,4 +346,154 @@ describe('LearnScheduler', () => {
     ]);
     expect(() => scheduler.recordResult({ id: 'a', correctness: 2 })).toThrow();
   });
+
+  describe('introductions', () => {
+    const introduction = (id: string, subjects: string[]) => ({
+      id,
+      subjects,
+      isIntroduction: true,
+    });
+    const normal = (id: string, subjects: string[]) => ({ id, subjects });
+
+    it('never schedules introductions on their own', () => {
+      expect(sessionIds([introduction('intro', ['a'])], [], 5, 0)).toEqual([]);
+      expect(
+        sessionIds(
+          [introduction('intro', ['a']), normal('x', ['b'])],
+          [],
+          5,
+          0,
+        ),
+      ).toEqual(['x']);
+    });
+
+    it('schedules an introduction before the first task covering its subjects, which may have more subjects', () => {
+      const tasks = [
+        introduction('intro', ['a']),
+        normal('x', ['a', 'b']),
+        normal('y', ['c']),
+      ];
+      expect(sessionIds(tasks, [], 5, 0)).toEqual(['intro', 'x', 'y']);
+    });
+
+    it('does not let introductions block or influence normal tasks', () => {
+      const tasks = [
+        { ...introduction('intro', ['a']), relevance: 9, categories: ['k'] },
+        { ...normal('x', ['a', 'b']), relevance: 1, categories: ['k'] },
+        { ...normal('y', ['c']), relevance: 1, categories: ['k'] },
+      ];
+      expect(sessionIds(tasks, [], 5, 0)).toEqual(['intro', 'x', 'y']);
+    });
+
+    it('schedules an introduction only once per session', () => {
+      const tasks = [
+        introduction('intro', ['a']),
+        normal('x', ['a', 'b']),
+        normal('y', ['a', 'c']),
+      ];
+      expect(sessionIds(tasks, [], 5, 0)).toEqual(['intro', 'x', 'y']);
+    });
+
+    it('does not schedule an introduction again once it has a result', () => {
+      const tasks = [
+        introduction('intro', ['a']),
+        normal('x', ['a', 'b']),
+        normal('y', ['a', 'c']),
+      ];
+      const results = [
+        { id: 'intro', timestamp: convertDayToTimestamp(0), correctness: 1 },
+        { id: 'x', timestamp: convertDayToTimestamp(0), correctness: 1 },
+      ];
+      expect(sessionIds(tasks, results, 5, 1)).toEqual(['x', 'y']);
+    });
+
+    it('does not schedule an introduction when its subjects were already scheduled in another task', () => {
+      const tasks = [
+        normal('x', ['a']),
+        normal('y', ['a', 'b']),
+        introduction('intro', ['a']),
+      ];
+      expect(sessionIds(tasks, perfect('x'), 5, 8)).toEqual(['y', 'x']);
+    });
+
+    it('treats subject combinations separately from single subjects', () => {
+      const tasks = [
+        normal('x', ['a']),
+        normal('y', ['a', 'b']),
+        introduction('intro a', ['a']),
+        introduction('intro a+b', ['a', 'b']),
+      ];
+      expect(sessionIds(tasks, [], 5, 0)).toEqual(['intro a', 'x']);
+      expect(
+        sessionIds(
+          tasks,
+          [
+            ...perfect('x'),
+            {
+              id: 'intro a',
+              timestamp: convertDayToTimestamp(0),
+              correctness: 1,
+            },
+          ],
+          2,
+          8,
+        ),
+      ).toEqual(['intro a+b', 'y']);
+    });
+
+    it('requires all subjects of the introduction to be covered', () => {
+      const tasks = [
+        introduction('intro', ['a', 'b']),
+        normal('x', ['a']),
+        normal('y', ['b']),
+      ];
+      expect(sessionIds(tasks, [], 5, 0)).toEqual(['x', 'y']);
+    });
+
+    it('counts introductions and normal tasks as one each and never exceeds the count', () => {
+      const tasks = [
+        introduction('introA', ['a']),
+        introduction('introB', ['b']),
+        normal('x', ['a']),
+        normal('y', ['b']),
+      ];
+      expect(sessionIds(tasks, [], 5, 0)).toEqual([
+        'introA',
+        'x',
+        'introB',
+        'y',
+      ]);
+      expect(sessionIds(tasks, [], 4, 0)).toEqual([
+        'introA',
+        'x',
+        'introB',
+        'y',
+      ]);
+      expect(sessionIds(tasks, [], 3, 0)).toEqual(['introA', 'x', 'introB']);
+      expect(sessionIds(tasks, [], 2, 0)).toEqual(['introA', 'x']);
+      expect(sessionIds(tasks, [], 1, 0)).toEqual(['introA']);
+    });
+
+    it('schedules the task after its introduction in the following session if only the introduction fitted', () => {
+      const tasks = [introduction('intro', ['a']), normal('x', ['a'])];
+      const scheduler = new LearnScheduler(tasks);
+      expect(
+        scheduler.nextSession(1, convertDayToTimestamp(0)).map(({ id }) => id),
+      ).toEqual(['intro']);
+      scheduler.recordResults({ intro: 1 }, convertDayToTimestamp(0));
+      expect(
+        scheduler.nextSession(1, convertDayToTimestamp(1)).map(({ id }) => id),
+      ).toEqual(['x']);
+    });
+
+    it('does not repeat introductions as due or fill candidates', () => {
+      const tasks = [introduction('intro', ['a']), normal('x', ['a'])];
+      const results = [
+        { id: 'intro', timestamp: convertDayToTimestamp(0), correctness: 1 },
+        { id: 'x', timestamp: convertDayToTimestamp(0), correctness: 1 },
+      ];
+      expect(sessionIds(tasks, results, 5, 1)).toEqual(['x']);
+      expect(sessionIds(tasks, results, 5, 30)).toEqual(['x']);
+    });
+  });
 });

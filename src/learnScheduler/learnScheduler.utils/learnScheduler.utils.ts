@@ -31,9 +31,13 @@ export const compareOptionalNumbers = (a?: number, b?: number) =>
 export const compareIds = (a: string, b: string) =>
   a < b ? -1 : a > b ? 1 : 0;
 
+// Introductions are not part of the normal scheduling, so they neither get characteristics nor influence those of other task descriptions.
 export const computeCharacteristics = (
-  taskDescriptions: TaskDescription[],
+  allTaskDescriptions: TaskDescription[],
 ): LearnSchedulerCharacteristicsMapping => {
+  const taskDescriptions = allTaskDescriptions.filter(
+    (taskDescription) => !taskDescription.isIntroduction,
+  );
   const minimum = (values: (number | undefined)[]) => {
     const defined = values.filter((value) => value !== undefined);
     return defined.length === 0 ? undefined : Math.min(...defined);

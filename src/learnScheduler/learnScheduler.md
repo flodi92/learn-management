@@ -19,6 +19,7 @@ export interface TaskDescription {
   categories?: string[]; // list of categories the TaskDescription belongs to
   relevance?: number; // 1 means most relevant TaskDescription, higher number means some edge case to be learnt later on
   complexity?: number; // 1 means least complex, raising complexity with raising numbers
+  isIntroduction?: boolean; // true: introduces the subjects to the learner before the first TaskDescription covering them, takes no part in the normal scheduling (see Introductions)
 }
 
 export interface Result {
@@ -63,10 +64,12 @@ Everything is evaluated per TaskDescription instance (not per group of TaskDescr
 - **stability**: the retention half-life in days that follows from the forgetting rate. In contrast to the recall probability it does not decay over time, it only changes through repetitions. It grows with correct repetitions, especially if they are spaced far apart, and shrinks with incorrect ones.
 - **introduced**: a TaskDescription that has at least one repetition (see repetitions, this includes repetitions inherited from descendants).
 - **learnt**: a TaskDescription whose stability has reached the learnt threshold at least once. It stays learnt for all conditions below, even if it later has to be repeated or its stability falls again. Otherwise a forgotten TaskDescription would block the introduction of others again.
+- **introduction**: a TaskDescription with `isIntroduction` true. It is not a task to be learnt but explains its subjects once, before the first normal TaskDescription that covers them is scheduled (see Introductions). Do not confuse it with introduced (a TaskDescription with at least one repetition) and with introducing a TaskDescription (step 4 and 6 of the scheduling strategy).
 - **learning in progress**: introduced but not learnt. If a learning in progress TaskDescription has not been repeated for so long that its recall probability fell below a drop-out threshold it is considered not learned again (does not count as learning in progress), so that abandoned instances cannot block the limit forever.
 - **due**: the recall probability is lower than the target recall probability of its phase. The target is high for learning in progress instances (short temporal distance) and lower for learnt instances (long temporal distance). This corresponds to the parameter `q` of the spaced repetition model, which trades off recall probability against the number of repetitions per item.
 - **eligible for introduction**: in learning state notLearned (never introduced or dropped out, see learning state) and passing the conditions of targets 1 and 6 to 8.
 - **effective relevance / effective complexity**: the smallest relevance (complexity) of the TaskDescription itself and of all TaskDescription instances that have it as proper subset of their subjects (target 7). A TaskDescription that is a prerequisite of a more relevant (simpler) TaskDescription must not be blocked by the targets 6 and 8, otherwise they would contradict target 7.
+- **normal TaskDescription**: a TaskDescription that is not an introduction. All targets, terms and statistics of this document refer to normal TaskDescription instances only, introductions are ignored by them (see Introductions).
 - **optional fields**: a TaskDescription without relevance does not take part in target 6, without complexity not in target 8, without subjects (or with an empty list) not in target 7, without categories not in target 5 (via category) and 8. It is neither blocked nor does it block.
 - **parameters**: the learning in progress fraction (target 1), the learnt threshold for stability, the drop-out threshold, the target recall probability for learning in progress and for learnt instances and the minimum distance between two repetitions (one day) are constants, they are defined in the parameters table of the implementation strategy.
 
@@ -142,6 +145,7 @@ Exception: A TaskDescription that is related to a scheduled TaskDescription does
 4. If still slots remain and nothing is due or eligible within the limit of target 1, the TaskDescription instances with the lowest recall probability are repeated to fill the session (target 3 gives way).
 5. If still slots remain, further TaskDescription instances eligible for introduction are introduced beyond the limit of target 1 (target 1 gives way, the conditions 6 to 8 still hold). If there are no candidates at all, fewer TaskDescription instances than requested are returned.
 6. The selection is deterministic. Equal priorities are resolved by id. Unlike MEMORIZE (see spaced repetition model) it does not sample repetition times randomly.
+7. Introductions are never chosen on their own. They are only inserted right before the normal TaskDescription that triggers them (see Introductions) and take a slot of the session like any other TaskDescription.
 
 ## Derived statistics to base the scheduling on
 
@@ -223,6 +227,20 @@ Relatedness between two different TaskDescription instances A and B is a strengt
 
 The strength of a TaskDescription towards a set of chosen TaskDescription instances is the maximum strength to any member of the set.
 
+### Introductions
+
+A TaskDescription with `isIntroduction` true explains its subjects to the learner. It is neither learnt nor repeated by the scheduler, it is shown once before the learner meets the subjects in a normal TaskDescription.
+
+- Introductions are left out of the normal scheduling: they are not candidates of any step below, they do not count for learning in progress, the learnt condition and the limit of target 1, and they are not taken into account for the effective relevance, effective complexity, prerequisites (target 7), the category relevance (target 5) and the relatedness preference of the normal TaskDescription instances. Otherwise an introduction with the subjects `a` would block every normal TaskDescription with the subjects `a` and `b`, because it is a proper subset that is never learnt.
+- An introduction `I` is scheduled before a candidate `N` when the candidate is chosen for introduction (step 4 and 6) and
+  - the subjects of `I` are not empty and all of them are subjects of `N` (`N` may have more subjects), and
+  - `I` has no result (it was never scheduled and answered before) and is not chosen in this session yet, and
+  - no normal TaskDescription that covers all subjects of `I` has a result, `N` included. So it is the first time that this subject or this combination of subjects is scheduled in a task.
+- `I` is placed directly before `N` in the session. If several introductions apply to `N` the one with fewer subjects comes first, then the id decides. An introduction that applies to several candidates of one session is chosen once, before the first of them.
+- An introduction and a normal TaskDescription both count as 1 for `count`. The session never has more than `count` instances. If the slots left do not suffice for the introductions and `N`, the introductions that fit are chosen and `N` is not, it follows in a later session, when the introductions have a result (`I` is not scheduled again then).
+- An introduction does not reduce the room of step 4, only the normal TaskDescription instances do. The session of the example with count 4 and two new subjects is therefore introduction, task, introduction, task.
+- The introduction needs a result to be recorded (the presenter records it as correct), otherwise it is scheduled again.
+
 ### more statistics
 
 More statistics can be defined when ever necessary to find a good implementation strategy for the optimization targets.
@@ -288,7 +306,7 @@ Apply the rules of the learning state with `dropOutRecallProbability`, `learntSt
 
 `assembleNextSession` selects at most `count` TaskDescription instances for `day` in the following steps. A fractional count is rounded down for the number of available slots. It returns an empty array for `count <= 0` and fewer than `count` instances if there are not enough candidates. The order of the returned array is the order of selection. Whenever the order of candidates is not decided by the given criteria, the id decides (ascending), so the result is deterministic.
 
-**Step 1: statistics.** Compute for all TaskDescription instances the learning state, the recall probability, the due flag, the effective relevance and complexity, and whether it has been **repeated today** (`lastRepetition` is defined and is on the same day as `day`; inherited repetitions count). TaskDescription instances repeated today are excluded from all selections below (once per day), but they still count for learning states, the learnt condition and the limit of learning in progress instances.
+**Step 1: statistics.** Split the TaskDescription instances into normal ones and introductions. Steps 2 to 6 only select from the normal TaskDescription instances, introductions are only added by the steps 4 and 6 (see Introductions). Compute for all normal TaskDescription instances the learning state, the recall probability, the due flag, the effective relevance and complexity, and whether it has been **repeated today** (`lastRepetition` is defined and is on the same day as `day`; inherited repetitions count). TaskDescription instances repeated today are excluded from all selections below (once per day), but they still count for learning states, the learnt condition and the limit of learning in progress instances.
 
 **Step 2: due learning in progress instances.** Candidates are all instances in state `learning` that are due. Order: recall probability ascending, then effective relevance ascending, then effective complexity ascending (undefined values last). Take them in that order while slots are left.
 
@@ -302,9 +320,11 @@ Apply the rules of the learning state with `dropOutRecallProbability`, `learntSt
 
 Order of candidates: effective relevance ascending, effective complexity ascending (undefined last), then the relatedness preference (see below), then id. The candidate is picked one at a time, the relatedness preference is recalculated after each pick because the set of chosen instances grows.
 
+Before a picked candidate the introductions that apply to it are chosen (see Introductions), as far as slots are left. The candidate itself is only chosen if a slot is left after them. Only the candidate reduces the room.
+
 **Step 5: fill.** If slots are left, fill them with introduced instances that are not chosen yet, are in state `learning` or `learned` (not due, otherwise they were chosen in step 2 and 3) and are not repeated today. Order: relatedness preference first, then nearly due before others, then recall probability ascending. An instance is nearly due if its recall probability on `day + relatedLookAheadDays` would be lower than its target recall probability. One at a time, the preference is recalculated after each pick.
 
-**Step 6: further introductions.** If slots are left, the remaining candidates of step 4 (the conditions of targets 6 to 8 are unchanged) are introduced in the same order, one at a time, without the limit of learning in progress instances. This is needed because the room of step 4 is at most `ceil(learningInProgressFraction * count)`, which would otherwise leave slots of the session empty, e.g. in the first session.
+**Step 6: further introductions.** If slots are left, the remaining candidates of step 4 (the conditions of targets 6 to 8 are unchanged) are introduced in the same order, one at a time, without the limit of learning in progress instances, again with the introductions that apply to them. This is needed because the room of step 4 is at most `ceil(learningInProgressFraction * count)`, which would otherwise leave slots of the session empty, e.g. in the first session.
 
 **Relatedness preference (target 5).** A candidate has the preference if its relatedness strength to the set of already chosen instances is greater than 0 and the exception does not apply. A higher strength is preferred. The exception applies if the candidate has a relevance and categories and its relevance is greater than the smallest relevance found in the categories it belongs to (the smallest of the per category minimums, over all instances of that category). The preference only reorders otherwise equal candidates in step 4 and orders the fill in step 5, it never admits an instance that does not fulfil the conditions of the steps above.
 
@@ -318,12 +338,15 @@ Order of candidates: effective relevance ascending, effective complexity ascendi
 - The temporal distance between due repetitions grows with every perfect answer (rounded days in the example above: 1, 2, 4, 22, 50).
 - A fully incorrect answer makes the instance due on the next day.
 - Given the same SaveData, day and count the result is always the same.
+- Introductions are never in the session without a normal TaskDescription they apply to, the session never has more than `count` instances and an introduction is at most once in it.
+- Introductions only take slots: the normal TaskDescription instances of a session are the beginning of the normal TaskDescription instances the session would have without the introductions, in the same order.
+- An introduction is directly followed by a normal TaskDescription that covers all its subjects, unless the session is full. It is not scheduled for a subject (combination) that already was scheduled in a normal TaskDescription.
 
 ## interface
 
 ### constructor
 
-LearnScheduler's constructor is invoked with an array of TaskDescription instances. The LearningScheduler does not concern itself with what concrete tasks are behind those TaskDescription instances. Effective characteristics are computed from this array at construction.
+LearnScheduler's constructor is invoked with an array of TaskDescription instances. The LearningScheduler does not concern itself with what concrete tasks are behind those TaskDescription instances. Effective characteristics are computed from the normal TaskDescription instances of this array at construction.
 
 ### nextSession
 

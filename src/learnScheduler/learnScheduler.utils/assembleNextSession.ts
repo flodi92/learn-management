@@ -37,6 +37,26 @@ export const assembleNextSession = <TD extends TaskDescription>({
   if (limit <= 0) return [];
 
   const taskDescriptions = Object.values(idTaskDescriptionMapping);
+
+  const normalTaskDescriptions = taskDescriptions.filter(
+    (taskDescription) => !taskDescription.isIntroduction,
+  );
+  const introductionTaskDescriptions = taskDescriptions
+    .filter((taskDescription) => taskDescription.isIntroduction)
+    .sort(
+      (a, b) =>
+        (a.subjects?.length ?? 0) - (b.subjects?.length ?? 0) ||
+        compareIds(a.id, b.id),
+    );
+  const scheduledIds = new Set(
+    results
+      .filter((result) => result.timestamp <= timestamp)
+      .map((result) => result.id),
+  );
+  const scheduledNormalTaskDescriptions = normalTaskDescriptions.filter(
+    (taskDescription) => scheduledIds.has(taskDescription.id),
+  );
+
   const statistics = computeTaskDescriptionStatisticsAt(
     timestamp,
     idTaskDescriptionMapping,
@@ -78,7 +98,9 @@ export const assembleNextSession = <TD extends TaskDescription>({
     }
     return selected.reduce(
       (strength, other) =>
-        Math.max(strength, getRelatedness(taskDescription, other)),
+        other.isIntroduction
+          ? strength
+          : Math.max(strength, getRelatedness(taskDescription, other)),
       0,
     );
   };
@@ -90,7 +112,7 @@ export const assembleNextSession = <TD extends TaskDescription>({
   };
 
   selectOrdered(
-    taskDescriptions
+    normalTaskDescriptions
       .filter(
         (taskDescription) =>
           available(taskDescription) &&
@@ -105,7 +127,7 @@ export const assembleNextSession = <TD extends TaskDescription>({
       ),
   );
   selectOrdered(
-    taskDescriptions
+    normalTaskDescriptions
       .filter(
         (taskDescription) =>
           available(taskDescription) &&
@@ -120,11 +142,11 @@ export const assembleNextSession = <TD extends TaskDescription>({
 
   let room =
     Math.max(1, Math.ceil(learningInProgressFraction * count)) -
-    taskDescriptions.filter(
+    normalTaskDescriptions.filter(
       (taskDescription) =>
         statistics[taskDescription.id].learningState === 'learning',
     ).length;
-  const introductions = taskDescriptions.filter((candidate) => {
+  const newTaskDescriptions = normalTaskDescriptions.filter((candidate) => {
     if (
       !available(candidate) ||
       statistics[candidate.id].learningState !== 'notLearned'
@@ -134,7 +156,7 @@ export const assembleNextSession = <TD extends TaskDescription>({
     const { effectiveRelevance, effectiveComplexity, prerequisiteIds } =
       characteristics[candidate.id];
     if (prerequisiteIds.some((id) => !statistics[id].isLearnt)) return false;
-    return taskDescriptions.every((other) => {
+    return normalTaskDescriptions.every((other) => {
       if (statistics[other.id].isLearnt) return true;
       const otherCharacteristics = characteristics[other.id];
       if (
@@ -154,16 +176,33 @@ export const assembleNextSession = <TD extends TaskDescription>({
       );
     });
   });
+  const needsIntroduction = (introduction: TD, candidate: TD) =>
+    !selectedIds.has(introduction.id) &&
+    !scheduledIds.has(introduction.id) &&
+    coversSubjects(candidate, introduction) &&
+    !scheduledNormalTaskDescriptions.some((scheduled) =>
+      coversSubjects(scheduled, introduction),
+    );
   const introduce = (hasRoom: () => boolean) => {
-    while (selected.length < limit && hasRoom() && introductions.length > 0) {
-      introductions.sort(
+    while (
+      selected.length < limit &&
+      hasRoom() &&
+      newTaskDescriptions.length > 0
+    ) {
+      newTaskDescriptions.sort(
         (a, b) =>
           compareCharacteristics(a, b) ||
           preference(b) - preference(a) ||
           compareIds(a.id, b.id),
       );
-      const candidate = introductions.shift();
+      const candidate = newTaskDescriptions.shift();
       if (candidate === undefined) break;
+      // an introduction is scheduled right before the first task covering its subjects, it does not take room of learning in progress instances
+      for (const introduction of introductionTaskDescriptions) {
+        if (selected.length >= limit) break;
+        if (needsIntroduction(introduction, candidate)) add(introduction);
+      }
+      if (selected.length >= limit) break;
       add(candidate);
       room--;
     }
@@ -180,7 +219,7 @@ export const assembleNextSession = <TD extends TaskDescription>({
       item.mastery * 2 ** (-relatedLookAheadDays / item.stability) < target
     );
   };
-  const fill = taskDescriptions.filter(
+  const fill = normalTaskDescriptions.filter(
     (taskDescription) =>
       available(taskDescription) &&
       (statistics[taskDescription.id].learningState === 'learning' ||
@@ -201,3 +240,8 @@ export const assembleNextSession = <TD extends TaskDescription>({
   introduce(() => true);
   return selected;
 };
+
+const coversSubjects = (covering: TaskDescription, covered: TaskDescription) =>
+  covered.subjects !== undefined &&
+  covered.subjects.length > 0 &&
+  covered.subjects.every((subject) => covering.subjects?.includes(subject));
