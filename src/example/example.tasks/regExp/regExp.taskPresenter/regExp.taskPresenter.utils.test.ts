@@ -1,5 +1,8 @@
 import chalk from 'chalk';
-import { InitialRegExpTaskDescription } from '../regExp.tasks/regExp.model';
+import {
+  InitialRegExpTaskDescription,
+  RegExpIntroductionTaskDescription,
+} from '../regExp.tasks/regExp.model';
 import { normalizeTaskDescriptions } from '../regExp.tasks/regExp.utils/regExp.normalizeTaskDescription';
 import { Example } from './regExp.taskPresenter.model';
 import {
@@ -111,6 +114,23 @@ describe('determineConfusions', () => {
       { example, linkedTaskDescription: endsWith },
       { example, linkedTaskDescription: notIn },
     ]);
+  });
+
+  it('skips linked ids that belong to an introduction task description', () => {
+    const example = createExample('xyzab', true, 'negative');
+    const introduction: RegExpIntroductionTaskDescription = {
+      id: String(/xyz$/),
+      isIntroduction: true,
+      description: 'description',
+      examples: 'examples',
+    };
+    expect(
+      determineConfusions({
+        taskDescription: startsWith,
+        examples: [example],
+        allTaskDescriptions: [introduction, startsWith],
+      }),
+    ).toEqual([]);
   });
 });
 

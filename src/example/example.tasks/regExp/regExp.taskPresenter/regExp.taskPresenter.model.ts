@@ -1,4 +1,7 @@
-import { RegExpNormalTaskDescription } from '../regExp.tasks/regExp.model';
+import {
+  RegExpNormalTaskDescription,
+  RegExpTaskDescription,
+} from '../regExp.tasks/regExp.model';
 
 export type Example = {
   text: string;
@@ -15,5 +18,5 @@ export type Confusion = {
 export type DetermineConfusionsProps = {
   taskDescription: RegExpNormalTaskDescription;
   examples: Example[];
-  allTaskDescriptions: RegExpNormalTaskDescription[];
+  allTaskDescriptions: RegExpTaskDescription[];
 };

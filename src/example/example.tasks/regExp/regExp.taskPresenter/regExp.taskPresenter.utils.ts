@@ -41,7 +41,10 @@ export const determineConfusions = ({
     const linkedTaskDescription = allTaskDescriptions.find(
       (candidate) => candidate.id === id,
     );
-    if (linkedTaskDescription === undefined) {
+    if (
+      linkedTaskDescription === undefined ||
+      linkedTaskDescription.isIntroduction
+    ) {
       return [];
     }
     const example = incorrectExamples.find(({ text, isPositive }) =>

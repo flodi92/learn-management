@@ -2,6 +2,7 @@ import chalk from 'chalk';
 import readline from 'node:readline';
 import { TaskPresenter } from '../../../../userInterface/taskPresenter';
 import {
+  RegExpIntroductionTaskDescription,
   RegExpNormalTaskDescription,
   RegExpTaskDescription,
 } from '../regExp.tasks/regExp.model';
@@ -14,23 +15,14 @@ import {
   isAnsweredCorrectly,
 } from './regExp.taskPresenter.utils';
 
-// @todo generic type should be RegExpTaskDescription but not yet implemented for IntroductionTaskDescription
-export class RegExpTaskPresenter extends TaskPresenter<RegExpNormalTaskDescription> {
+export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
   private examples: Example[] = [];
   private confusions: Confusion[] = [];
   private cursor = 0;
   private checked = false;
 
-  constructor(allTaskDescriptions: RegExpTaskDescription[]) {
-    super(
-      allTaskDescriptions.filter((expression) => !expression.isIntroduction), // @todo not yet implemented for introduction
-    );
-  }
-
   start(taskDescriptions: RegExpTaskDescription[]) {
-    super.start(
-      taskDescriptions.filter((expression) => !expression.isIntroduction), // @todo not yet implemented for introduction
-    );
+    super.start(taskDescriptions);
     if (taskDescriptions.length === 0) {
       return;
     }
@@ -38,7 +30,10 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpNormalTaskDescripti
   }
 
   protected loadTaskDescription() {
-    this.examples = buildExamples(this.currentTaskDescription);
+    const taskDescription = this.currentTaskDescription;
+    this.examples = taskDescription.isIntroduction
+      ? []
+      : buildExamples(taskDescription);
     this.confusions = [];
     this.cursor = 0;
     this.checked = false;
@@ -46,11 +41,35 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpNormalTaskDescripti
 
   protected render() {
     console.clear();
+    const taskDescription = this.currentTaskDescription;
+    if (taskDescription.isIntroduction) {
+      this.renderIntroduction(taskDescription);
+    } else {
+      this.renderNormal(taskDescription);
+    }
+  }
+
+  private renderHeader(title: string) {
     console.log(
       chalk.bold(
         `${this.isRepeating ? 'TaskDescription repeating' : 'TaskDescription'} ${this.currentTaskDescriptionIndex + 1}/${this.presentedTaskDescriptions.length}: `,
-      ) + chalk.cyan(this.currentTaskDescription.expression.toString()),
+      ) + chalk.cyan(title),
     );
+  }
+
+  private renderIntroduction(
+    taskDescription: RegExpIntroductionTaskDescription,
+  ) {
+    this.renderHeader(taskDescription.id);
+    console.log(chalk.dim('Press enter once you have understood to continue.'));
+    console.log();
+    console.log(taskDescription.description);
+    console.log();
+    console.log(taskDescription.examples);
+  }
+
+  private renderNormal(taskDescription: RegExpNormalTaskDescription) {
+    this.renderHeader(taskDescription.expression.toString());
     console.log(
       chalk.dim(
         'Use ↑/↓ to move, ←/→ to set positive/negative, then Enter to check.',
@@ -83,9 +102,7 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpNormalTaskDescripti
       );
       this.confusions.forEach((confusion) =>
         console.log(
-          chalk.yellow(
-            getConfusionMessage(this.currentTaskDescription, confusion),
-          ),
+          chalk.yellow(getConfusionMessage(taskDescription, confusion)),
         ),
       );
       console.log(chalk.dim('Press Enter to continue.'));
@@ -139,6 +156,14 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpNormalTaskDescripti
       return;
     }
 
+    if (this.currentTaskDescription.isIntroduction) {
+      if (key.name === 'return') {
+        this.updateSummary();
+        this.nextTaskDescription();
+      }
+      return;
+    }
+
     if (key.name === 'return') {
       if (!this.checked) {
         const allExamplesClassified = this.examples.every(
@@ -166,7 +191,10 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpNormalTaskDescripti
   }
 
   protected isCurrentTaskDescriptionAnsweredCorrectly() {
-    return this.examples.every(isAnsweredCorrectly);
+    return (
+      this.currentTaskDescription.isIntroduction ||
+      this.examples.every(isAnsweredCorrectly)
+    );
   }
 
   protected currentTaskDescriptionWasConfusedWith() {
