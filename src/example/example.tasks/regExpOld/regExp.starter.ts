@@ -10,7 +10,7 @@ export class RegExpStarter extends Starter<RegExpTaskDescription> {
     let getLabelFromId!: (id: string) => string;
 
     super(
-      new RegExpTaskPresenter(),
+      new RegExpTaskPresenter(regExpTaskDescriptions),
       regExpTaskDescriptions,
       new SQLiteDataBase('regExpOld.sqlite'),
       new ConsoleOverview((id) => getLabelFromId(id)),

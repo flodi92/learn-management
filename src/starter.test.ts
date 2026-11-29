@@ -38,14 +38,22 @@ describe('Starter', () => {
 
       class TestPresenter extends TaskPresenter<TaskDescription> {
         private answer: (result: Result) => void = () => {};
-        private finish: () => void = () => {};
+        private finishHandler: () => void = () => {};
 
         set onAnswered(handler: (result: Result) => void) {
           this.answer = handler;
         }
 
         set onFinished(handler: () => void) {
-          this.finish = handler;
+          this.finishHandler = handler;
+        }
+
+        protected isCurrentTaskDescriptionAnsweredCorrectly = () => true;
+        protected currentTaskDescriptionWasConfusedWith = () => [];
+        protected loadTaskDescription() {}
+        protected render() {}
+        protected finish() {
+          this.finishHandler();
         }
 
         start = vi.fn((session: TaskDescription[]) => {
@@ -55,7 +63,7 @@ describe('Starter', () => {
       }
 
       const overview = new TestOverview((id) => id);
-      const presenter = new TestPresenter();
+      const presenter = new TestPresenter(tasks);
       const starter = new Starter(presenter, tasks, saveDataBase, overview);
       await expect(starter.start()).rejects.toBe(stop);
       expect(presenter.start).toHaveBeenCalledWith(tasks);

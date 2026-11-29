@@ -1,7 +1,6 @@
 import chalk from 'chalk';
 import readline from 'node:readline';
 import { RegExpTaskDescription } from '../regExp.model';
-import { Result } from '../../../../model';
 import { TaskPresenter } from '../../../../userInterface/taskPresenter';
 import { maximumNumberOfShownExamples } from '../regExp.constants';
 import {
@@ -60,53 +59,29 @@ const isAnsweredCorrectly = (example: Example): boolean =>
   (example.answer === 'positive') === example.isPositive;
 
 export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
-  private taskDescriptions: RegExpTaskDescription[] = [];
-  private currentTaskDescriptionIndex = 0;
   private examples: Example[] = [];
   private cursor = 0;
   private checked = false;
-  private summary = { correct: 0, incorrect: 0 };
-
-  private _onAnswered?: (result: Result) => void;
-  private _onFinished?: () => void;
-
-  set onAnswered(handler: (result: Result) => void) {
-    this._onAnswered = handler;
-  }
-
-  set onFinished(handler: () => void) {
-    this._onFinished = handler;
-  }
 
   start(taskDescriptions: RegExpTaskDescription[]) {
-    this.taskDescriptions = taskDescriptions;
-    this.currentTaskDescriptionIndex = 0;
-    this.summary = { correct: 0, incorrect: 0 };
-
-    if (this.taskDescriptions.length === 0) {
-      console.log('No taskDescriptions available.');
+    super.start(taskDescriptions);
+    if (taskDescriptions.length === 0) {
       return;
     }
-    this.loadTaskDescription();
-    this.render();
     this.listen();
   }
 
-  private get currentTaskDescription(): RegExpTaskDescription {
-    return this.taskDescriptions[this.currentTaskDescriptionIndex];
-  }
-
-  private loadTaskDescription() {
+  protected loadTaskDescription() {
     this.examples = buildExamples(this.currentTaskDescription);
     this.cursor = 0;
     this.checked = false;
   }
 
-  private render() {
+  protected render() {
     console.clear();
     console.log(
       chalk.bold(
-        `TaskDescription ${this.currentTaskDescriptionIndex + 1}/${this.taskDescriptions.length}: `,
+        `TaskDescription ${this.currentTaskDescriptionIndex + 1}/${this.presentedTaskDescriptions.length}: `,
       ) + chalk.cyan(this.currentTaskDescription.expression.toString()),
     );
     console.log(
@@ -215,36 +190,21 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
     }
   }
 
-  private updateSummary() {
-    const isCorrect = this.examples.every(isAnsweredCorrectly);
-    if (isCorrect) {
-      this.summary.correct += 1;
-    } else {
-      this.summary.incorrect += 1;
-    }
-    this._onAnswered?.({
-      id: this.currentTaskDescription.id,
-      correctness: isCorrect ? 1 : 0,
-    });
+  protected isCurrentTaskDescriptionAnsweredCorrectly() {
+    return this.examples.every(isAnsweredCorrectly);
   }
 
-  private nextTaskDescription() {
-    this.currentTaskDescriptionIndex += 1;
-    if (this.currentTaskDescriptionIndex >= this.taskDescriptions.length) {
-      this.finish();
-      return;
-    }
-    this.loadTaskDescription();
-    this.render();
+  protected currentTaskDescriptionWasConfusedWith() {
+    return [];
   }
 
-  private finish() {
+  protected finish() {
     console.clear();
     console.log(chalk.bold('Summary'));
     console.log(chalk.green(`Correct: ${this.summary.correct}`));
     console.log(chalk.red(`Incorrect: ${this.summary.incorrect}`));
     this.stopListening();
-    this._onFinished?.();
+    this.onFinished?.();
   }
 
   private exit() {
