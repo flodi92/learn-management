@@ -1,4 +1,4 @@
-import { RegExpTask, RegExpTaskDescription } from './regExp.model';
+import { RegExpTask, RegExpNormalTaskDescription } from './regExp.model';
 
 const validateMapping = (mapping: Record<string, string>) => {
   for (const [key, mapped] of Object.entries(mapping)) {
@@ -30,7 +30,10 @@ export const applyMapping = <T extends string | RegExp>(
   return mapString(value, mapping) as T;
 };
 
-export const getTask = (description: RegExpTaskDescription): RegExpTask => {
+export const getTask = (
+  // @ todo should be RegExpTaskDescription
+  description: RegExpNormalTaskDescription,
+): RegExpTask => {
   const variant =
     description.variants[
       Math.floor(Math.random() * description.variants.length)

@@ -20,6 +20,7 @@ export class RegExpStarter extends Starter<RegExpTaskDescription> {
   }
 
   private getLabelFromId(id: string): string {
-    return `${super.idTaskDescriptionMapping[id].expression}`;
+    const taskDescription = super.idTaskDescriptionMapping[id];
+    return `${taskDescription.isIntroduction ? taskDescription.id : taskDescription.expression}`;
   }
 }

@@ -5,7 +5,7 @@ import {
   emptyStringName,
   specialCharacterNames,
 } from './regExp.taskPresenter.constants';
-import { RegExpTaskDescription } from '../regExp.tasks/regExp.model';
+import { RegExpNormalTaskDescription } from '../regExp.tasks/regExp.model';
 import {
   Confusion,
   DetermineConfusionsProps,
@@ -55,7 +55,7 @@ export const determineConfusions = ({
 };
 
 export const getConfusionMessage = (
-  taskDescription: RegExpTaskDescription,
+  taskDescription: RegExpNormalTaskDescription,
   { example, linkedTaskDescription }: Confusion,
 ) => {
   const [currentKind, linkedKind] = example.isPositive
@@ -74,7 +74,7 @@ const shuffle = <T>(items: T[]): T[] => {
 };
 
 export const buildExamples = (
-  taskDescription: RegExpTaskDescription,
+  taskDescription: RegExpNormalTaskDescription,
 ): Example[] => {
   const positives = shuffle(
     (taskDescription.positiveExamples ?? []).map((example) => ({

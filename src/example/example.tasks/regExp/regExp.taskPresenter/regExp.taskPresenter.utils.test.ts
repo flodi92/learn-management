@@ -1,6 +1,6 @@
 import chalk from 'chalk';
 import { InitialRegExpTaskDescription } from '../regExp.tasks/regExp.model';
-import { normalizeTaskDescription } from '../regExp.tasks/regExp.utils/regExp.normalizeTaskDescription';
+import { normalizeTaskDescriptions } from '../regExp.tasks/regExp.utils/regExp.normalizeTaskDescription';
 import { Example } from './regExp.taskPresenter.model';
 import {
   determineConfusions,
@@ -12,16 +12,18 @@ const createTaskDescription = (
   input: Partial<InitialRegExpTaskDescription> &
     Pick<InitialRegExpTaskDescription, 'expression'>,
 ) =>
-  normalizeTaskDescription({
-    positiveExamples: [],
-    negativeExamples: [],
-    parents: [],
-    subjects: [],
-    categories: [],
-    relevance: 1,
-    complexity: 1,
-    ...input,
-  });
+  normalizeTaskDescriptions([
+    {
+      positiveExamples: [],
+      negativeExamples: [],
+      parents: [],
+      subjects: [],
+      categories: [],
+      relevance: 1,
+      complexity: 1,
+      ...input,
+    },
+  ])[0];
 
 const createExample = (
   text: string,

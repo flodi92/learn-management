@@ -45,12 +45,22 @@ type RegExpSubstitutions = typeof regExpSubstitutions;
 
 type RegExpVariants = RegExpSubstitutions; // | something else
 
-export interface RegExpTaskDescription extends Required<TaskDescription> {
+export interface RegExpNormalTaskDescription extends Required<TaskDescription> {
   expression: InitialRegExpTaskDescription['expression'];
   positiveExamples: InitialRegExpTaskDescription['positiveExamples'];
   negativeExamples: InitialRegExpTaskDescription['negativeExamples'];
   variants: RegExpVariants[];
+  isIntroduction: false;
 }
+
+export interface RegExpIntroductionTaskDescription extends TaskDescription {
+  isIntroduction: true;
+  description: string;
+  examples: string;
+}
+
+export type RegExpTaskDescription =
+  RegExpNormalTaskDescription | RegExpIntroductionTaskDescription;
 
 interface RegExpSubstitution {
   type: 'substitution';

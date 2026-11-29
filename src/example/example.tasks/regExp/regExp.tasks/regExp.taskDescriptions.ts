@@ -1,5 +1,13 @@
-import { InitialRegExpTaskDescription } from './regExp.model';
-import { normalizeTaskDescription } from './regExp.utils/regExp.normalizeTaskDescription';
+import {
+  InitialRegExpTaskDescription,
+  RegExpIntroductionTaskDescription,
+  regExpSubjectDefinitions,
+  RegExpTaskDescription,
+} from './regExp.model';
+import {
+  normalizeIntroductionTaskDescriptions,
+  normalizeTaskDescriptions,
+} from './regExp.utils/regExp.normalizeTaskDescription';
 
 export const initialTaskDescriptions: InitialRegExpTaskDescription[] = [
   {
@@ -338,6 +346,7 @@ export const initialTaskDescriptions: InitialRegExpTaskDescription[] = [
   },
 ];
 
-export const taskDescriptions = initialTaskDescriptions.map(
-  normalizeTaskDescription,
-);
+export const taskDescriptions: RegExpTaskDescription[] = [
+  ...normalizeTaskDescriptions(initialTaskDescriptions),
+  ...normalizeIntroductionTaskDescriptions(regExpSubjectDefinitions),
+];

@@ -11,6 +11,7 @@ export interface TaskDescription {
   categories?: string[];
   relevance?: number;
   complexity?: number;
+  isIntroduction?: boolean;
 }
 export interface TaskDescriptionStatisticsItem {
   mastery: number;

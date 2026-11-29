@@ -1,22 +1,48 @@
 import {
   InitialRegExpTaskDescription,
+  RegExpIntroductionTaskDescription,
+  RegExpSubjectDefinitions,
   regExpSubstitutions,
-  RegExpTaskDescription,
+  RegExpNormalTaskDescription,
 } from '../regExp.model';
 
-export const normalizeTaskDescription = (
-  input: InitialRegExpTaskDescription,
-): RegExpTaskDescription => ({
-  expression: input.expression,
-  positiveExamples: input.positiveExamples,
-  negativeExamples: input.negativeExamples,
-  id: String(input.expression),
-  parents: input.parents.map(String),
-  confusedWith: input.confusedWith?.map(String) ?? [],
-  equalTo: input.equalTo?.map(String) ?? [],
-  subjects: [...input.subjects, ...(input.extraSubjects ?? [])],
-  categories: input.categories,
-  relevance: input.relevance,
-  complexity: input.complexity,
-  variants: [regExpSubstitutions],
-});
+export const normalizeTaskDescriptions = (
+  initialTaskDescription: InitialRegExpTaskDescription[],
+): RegExpNormalTaskDescription[] =>
+  initialTaskDescription.map((value) => ({
+    expression: value.expression,
+    positiveExamples: value.positiveExamples,
+    negativeExamples: value.negativeExamples,
+    id: String(value.expression),
+    parents: value.parents.map(String),
+    confusedWith: value.confusedWith?.map(String) ?? [],
+    equalTo: value.equalTo?.map(String) ?? [],
+    subjects: [...value.subjects, ...(value.extraSubjects ?? [])],
+    categories: value.categories,
+    relevance: value.relevance,
+    complexity: value.complexity,
+    variants: [regExpSubstitutions],
+    isIntroduction: false,
+  }));
+
+export const normalizeIntroductionTaskDescriptions = (
+  regExpSubjectDefinitions: RegExpSubjectDefinitions,
+) =>
+  Object.entries(regExpSubjectDefinitions).map(
+    ([
+      subject,
+      { category, description, relevance },
+    ]): RegExpIntroductionTaskDescription => ({
+      isIntroduction: true,
+      id: `introduction_${subject}`,
+      description,
+      examples: '@todo',
+      subjects: [subject],
+      categories: [category],
+      relevance,
+      complexity: 1,
+      confusedWith: [],
+      equalTo: [],
+      parents: [],
+    }),
+  );

@@ -1,7 +1,10 @@
 import chalk from 'chalk';
 import readline from 'node:readline';
 import { TaskPresenter } from '../../../../userInterface/taskPresenter';
-import { RegExpTaskDescription } from '../regExp.tasks/regExp.model';
+import {
+  RegExpNormalTaskDescription,
+  RegExpTaskDescription,
+} from '../regExp.tasks/regExp.model';
 import { Confusion, Example } from './regExp.taskPresenter.model';
 import {
   buildExamples,
@@ -11,18 +14,23 @@ import {
   isAnsweredCorrectly,
 } from './regExp.taskPresenter.utils';
 
-export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
+// @todo generic type should be RegExpTaskDescription but not yet implemented for IntroductionTaskDescription
+export class RegExpTaskPresenter extends TaskPresenter<RegExpNormalTaskDescription> {
   private examples: Example[] = [];
   private confusions: Confusion[] = [];
   private cursor = 0;
   private checked = false;
 
   constructor(allTaskDescriptions: RegExpTaskDescription[]) {
-    super(allTaskDescriptions);
+    super(
+      allTaskDescriptions.filter((expression) => !expression.isIntroduction), // @todo not yet implemented for introduction
+    );
   }
 
   start(taskDescriptions: RegExpTaskDescription[]) {
-    super.start(taskDescriptions);
+    super.start(
+      taskDescriptions.filter((expression) => !expression.isIntroduction), // @todo not yet implemented for introduction
+    );
     if (taskDescriptions.length === 0) {
       return;
     }
