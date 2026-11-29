@@ -122,7 +122,7 @@ describe('determineConfusions', () => {
       id: String(/xyz$/),
       isIntroduction: true,
       description: 'description',
-      examples: 'examples',
+      explanation: 'examples',
     };
     expect(
       determineConfusions({

@@ -55,8 +55,9 @@ export interface RegExpNormalTaskDescription extends Required<TaskDescription> {
 
 export interface RegExpIntroductionTaskDescription extends TaskDescription {
   isIntroduction: true;
+  expression: string;
   description: string;
-  examples: string;
+  explanation: string;
 }
 
 export type RegExpTaskDescription =

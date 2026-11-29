@@ -35,8 +35,9 @@ export const normalizeIntroductionTaskDescriptions = (
     ]): RegExpIntroductionTaskDescription => ({
       isIntroduction: true,
       id: `introduction_${subject}`,
+      expression: subject,
       description,
-      examples: '@todo',
+      explanation: '@todo',
       subjects: [subject],
       categories: [category],
       relevance,

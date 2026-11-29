@@ -10,7 +10,7 @@ const createIntroduction = (id: string): RegExpIntroductionTaskDescription => ({
   id,
   isIntroduction: true,
   description: `description of ${id}`,
-  examples: `examples of ${id}`,
+  explanation: `examples of ${id}`,
 });
 
 const normal: RegExpNormalTaskDescription = {

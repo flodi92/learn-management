@@ -60,12 +60,12 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
   private renderIntroduction(
     taskDescription: RegExpIntroductionTaskDescription,
   ) {
-    this.renderHeader(taskDescription.id);
+    this.renderHeader(taskDescription.expression);
     console.log(chalk.dim('Press enter once you have understood to continue.'));
     console.log();
     console.log(taskDescription.description);
     console.log();
-    console.log(taskDescription.examples);
+    console.log(taskDescription.explanation);
   }
 
   private renderNormal(taskDescription: RegExpNormalTaskDescription) {
