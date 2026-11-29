@@ -100,6 +100,7 @@ export interface RegExpSubjectDefinitionInterface {
   category: RegExpCategory;
   relevance: RegExpRelevance;
   description: string;
+  // explanation: string; // @todo
 }
 
 export type RegExpSubjectDefinitions = typeof regExpSubjectDefinitions;
