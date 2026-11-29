@@ -121,6 +121,7 @@ describe('determineConfusions', () => {
     const introduction: RegExpIntroductionTaskDescription = {
       id: String(/xyz$/),
       isIntroduction: true,
+      expression: 'xyz',
       description: 'description',
       explanation: 'examples',
     };

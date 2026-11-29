@@ -9,6 +9,7 @@ import { RegExpTaskPresenter } from './regExp.taskPresenter';
 const createIntroduction = (id: string): RegExpIntroductionTaskDescription => ({
   id,
   isIntroduction: true,
+  expression: id,
   description: `description of ${id}`,
   explanation: `examples of ${id}`,
 });
