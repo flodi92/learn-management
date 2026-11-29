@@ -111,7 +111,7 @@ describe('ConsoleDisplayStatistics', () => {
     press('right');
     expect(view().slice(4, 8)).toEqual([
       '        1:     0 of 0 0 2 0 | 2d',
-      '          taskDescription statistics',
+      '          task description statistics',
       '          > Fractions: learned (95%) 5x 2 days before',
       '            Solving equations: 90% 3d',
     ]);
@@ -137,7 +137,7 @@ describe('ConsoleDisplayStatistics', () => {
     press('right');
     press('right');
     expect(view().slice(5, 14)).toEqual([
-      '          taskDescription statistics',
+      '          task description statistics',
       '            Fractions: 95% 2d',
       '            > 2 days before: correct',
       '              7 days before: incorrect, was confused with Solving equations',
@@ -207,7 +207,7 @@ describe('ConsoleDisplayStatistics', () => {
     expect(view()).toContain(
       '          > Fractions: learned (95%) 5x 2 days before',
     );
-    expect(view()).toContain('          taskDescription statistics');
+    expect(view()).toContain('          task description statistics');
   });
 
   it('shows the examinations of the focused taskDescription with full opacity', () => {
