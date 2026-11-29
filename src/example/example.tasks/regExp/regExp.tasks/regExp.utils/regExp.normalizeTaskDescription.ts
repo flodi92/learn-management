@@ -31,13 +31,13 @@ export const normalizeIntroductionTaskDescriptions = (
   Object.entries(regExpSubjectDefinitions).map(
     ([
       subject,
-      { category, description, relevance },
+      { category, description, explanation, relevance },
     ]): RegExpIntroductionTaskDescription => ({
       isIntroduction: true,
       id: `introduction_${subject}`,
       expression: subject,
       description,
-      explanation: '@todo',
+      explanation,
       subjects: [subject],
       categories: [category],
       relevance,
