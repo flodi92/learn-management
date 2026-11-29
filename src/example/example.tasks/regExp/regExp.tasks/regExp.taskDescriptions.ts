@@ -1,9 +1,8 @@
 import {
   InitialRegExpTaskDescription,
-  RegExpIntroductionTaskDescription,
-  regExpSubjectDefinitions,
   RegExpTaskDescription,
 } from './regExp.model';
+import { regExpSubjectDefinitions } from './regExp.subjectDefinitions';
 import {
   normalizeIntroductionTaskDescriptions,
   normalizeTaskDescriptions,

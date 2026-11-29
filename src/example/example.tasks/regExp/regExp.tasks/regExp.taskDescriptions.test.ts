@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { regExpSubjectDefinitions } from './regExp.model';
 import { initialTaskDescriptions } from './regExp.taskDescriptions';
 import { getComplexityOfExpression } from './regExp.utils/regExp.complexity';
 import { getParentExpressions } from './regExp.utils/regExp.parents';
 import { getSubjectsFromExpression } from './regExp.utils/regExp.subjects';
+import { regExpSubjectDefinitions } from './regExp.subjectDefinitions';
 
 describe('initialTaskDescriptions', () => {
   describe('check expressions', () => {
