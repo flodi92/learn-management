@@ -25,6 +25,35 @@ describe('initialTaskDescriptions', () => {
     });
   });
 
+  describe.skip('check combination of subjects, relevance and complexity', () => {
+    it('is unique for every task description', () => {
+      const combinationsByExpression = initialTaskDescriptions.map(
+        ({ expression, subjects, relevance, complexity }) => ({
+          expression: String(expression),
+          combination: `${[...subjects].sort().join('_')}_${relevance}_${complexity}`,
+        }),
+      );
+      const duplicates = combinationsByExpression
+        .filter(
+          ({ combination }, index) =>
+            combinationsByExpression.findIndex(
+              (other) => other.combination === combination,
+            ) !== index,
+        )
+        .map(({ expression, combination }) => ({
+          combination,
+          expressions: combinationsByExpression
+            .filter((other) => other.combination === combination)
+            .map((other) => other.expression),
+          duplicate: expression,
+        }));
+      expect(
+        duplicates,
+        'the combination of subjects, relevance and complexity should belong to exactly one task description',
+      ).toEqual([]);
+    });
+  });
+
   describe('check examples', () => {
     describe.each(initialTaskDescriptions)(
       '$expression',

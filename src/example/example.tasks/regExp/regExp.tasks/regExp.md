@@ -77,5 +77,10 @@ Prompt example: `Check regExp.taskDescriptions.ts for consistency.`
     - at least 75% of all task descriptions have a non-empty `confusedWith`; this is a share of the whole list, so a single task description without `confusedWith` is fine, and the test is not run per task description
     - run it with the same command as check 1
     - on failure the test names how many of the task descriptions use `confusedWith`; add `confusedWith` to further task descriptions, in both directions as required by checks 3 and 4, until the share is reached
+13. _@todo The following rule (13) is currently skipped for testing. Please ignore that until the example task descriptions have been adopted_ The combination of `subjects`, `relevance` and `complexity` is unique – [regExp.taskDescriptions.test.ts](./regExp.taskDescriptions.test.ts)
+    - principle: task descriptions that teach the same subjects at the same relevance and complexity are interchangeable, so each combination may only be used once
+    - the combination `${subjects.sort().join('_')}_${relevance}_${complexity}` (`extraSubjects` are not part of it) belongs to exactly one task description
+    - run it with the same command as check 1
+    - on failure the test lists the duplicated combinations with all expressions that share them; comment out the duplicates, or change `subjects`, `relevance` or `complexity` if the task descriptions are meant to differ
 
 More checks will be added to this list in the future. Every new check is a vitest test next to [regExp.taskDescriptions.ts](./regExp.taskDescriptions.ts) and gets an entry here with its test file, what it asserts and its run command.
