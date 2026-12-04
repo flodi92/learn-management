@@ -14,6 +14,9 @@ import {
 import { getStatisticsColor } from './console.displayStatisticsItem.utils/console.getStatisticsColor';
 import { sortChildren } from './console.displayStatisticsItem.utils/console.sortChildren';
 import { TaskDescription } from '../../model';
+import { OverviewDevelopment } from '../../overview/overview.development.model';
+import { consoleDevelopmentDisplayStatistics } from './console.development/console.developmentDisplayStatistics';
+import { developmentHandleAnswer } from './console.development/console.developmentHandleAnswer';
 
 export class ConsoleOverview<
   TD extends TaskDescription = TaskDescription,
@@ -28,6 +31,15 @@ export class ConsoleOverview<
         const answer = await readline.question(
           'How many questions do you want to examine today? ',
         );
+        if (
+          await developmentHandleAnswer(
+            answer,
+            readline,
+            this.developmentActions,
+          )
+        ) {
+          continue;
+        }
         const parsedAnswer = Number(answer);
 
         if (Number.isInteger(parsedAnswer) && parsedAnswer > 0) {
@@ -56,7 +68,22 @@ export class ConsoleOverview<
     statistics: OverviewRecursiveStatistics,
     toggleSelection: (path: OverviewSelectionPath) => void,
     taskDescriptionSelection: () => OverviewTaskDescriptionSelection,
+    development?: OverviewDevelopment,
   ): Promise<void> {
+    if (development) {
+      await consoleDevelopmentDisplayStatistics(
+        statistics,
+        formatStatistics,
+        formatStatisticsDetails,
+        getStatisticsColor,
+        sortChildren,
+        toggleSelection,
+        taskDescriptionSelection,
+        development,
+      );
+      return;
+    }
+
     await consoleDisplayStatistics(
       statistics,
       formatStatistics,

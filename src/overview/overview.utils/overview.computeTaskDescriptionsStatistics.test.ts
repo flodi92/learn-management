@@ -112,17 +112,20 @@ describe('computeTaskDescriptionsStatistics', () => {
         examinedBefore: convertDayToTimestamp(2.5),
         correctness: 1,
         wasConfusedWith: [],
+        developmentResult: results[2],
       },
       {
         examinedBefore: convertDayToTimestamp(5),
         correctness: 0,
         // The id of a taskDescription that does not exist anymore has no label
         wasConfusedWith: ['Label b', 'removed'],
+        developmentResult: results[1],
       },
       {
         examinedBefore: convertDayToTimestamp(9),
         correctness: 1,
         wasConfusedWith: [],
+        developmentResult: results[0],
       },
     ]);
     expect(items.a.examinations).toHaveLength(items.a.numberOfRepetitions);
@@ -131,6 +134,7 @@ describe('computeTaskDescriptionsStatistics', () => {
         examinedBefore: convertDayToTimestamp(2.5),
         correctness: 1,
         wasConfusedWith: [],
+        developmentResult: results[2],
       },
     ]);
     expect(items.b.examinations).toEqual([]);

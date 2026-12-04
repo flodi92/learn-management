@@ -22,7 +22,7 @@ Follow the style of the surrounding files.
 **Identifiers**
 
 - PascalCase for classes, interfaces, types and type parameters (descriptive words, `T` only for pass-through helpers); camelCase for everything else, including constants and string-literal values. No enums, no UPPER_SNAKE_CASE, no default exports.
-- Functions are arrow functions with verb-first names (`compute…`, `get…`, `determine…`, `is…` for predicates).
+- Functions are arrow functions with verb-first names (`compute…`, `get…`, `determine…`, `is…` for predicates). Exception: development tools start with the prefix `development` instead (see Development Tools).
 - Prefix a module's types with the module name (`RegExpTaskDescription`); parameter-object types are `<FunctionName>Props`.
 - Collections are plural, counts are `numberOf…`, booleans read as statements (`isFocused`), units are part of the name (`…Days`), backing fields of accessors start with `_`.
 - Spell it `regExp` and `dataBase`.
@@ -35,12 +35,27 @@ Everything in `src/` except `src/example/` is generic: it makes no assumptions a
 - `src/learnScheduler/` – scheduling of learn sessions.
 - `src/overview/` – learning progress statistics, grouped by relevance/category.
 - `src/userInterface/` – abstract presentation of tasks.
+- `src/development/` – generic part of the development tools (see Development Tools).
 - `src/example/` – examples of how the generic implementations can be used, runnable via the npm scripts below. Every choice made there is just one possible way and can be replaced, e.g. a web app could display things differently and tasks for other subjects could be created:
-  - `example.dataBase/` – how a database is created (SQLite).
-  - `example.overview/` – how statistics are displayed on the console.
+  - `example.dataBase/` – how a database is created (SQLite) and how the development tools manipulate it (`sqlite.development.ts`).
+  - `example.overview/` – how statistics are displayed on the console; `console.development/` contains the console part of the development tools.
   - `example.tasks/regExp/` – which tasks could be used (regular expressions) and how they are displayed on the console.
 - Put anything specific to visualization, a task subject or a database into `src/example/`, never into generic code. Generic code must not import from `src/example/`.
 - Import direction for `src/example/`: files inside `src/example/` may import from anywhere else, but nothing outside `src/example/` may import from it. The only reference to `src/example/` from outside can be commands in `package.json`.
+
+## Development Tools
+
+Development tools manipulate the saved results of a running app (shift all timestamps back, insert a result, change the correctness or the timestamp of a result) to try out the scheduler and the overview. They are optional: only if the programmer passes a `Development` implementation to `Starter` are their shortcuts active. Without it they have no effect and cause no errors. Keep them clearly separated from the normal purpose code.
+
+**Prefix system**
+
+- Everything that exists only for the development tools gets the prefix `development` (camelCase: methods, properties, functions, constants, e.g. `developmentParseInput`, `developmentReloadStatistics`) or `Development` (PascalCase: classes, interfaces and types, e.g. `DevelopmentActions`; module-prefixed types put it after the module name, e.g. `OverviewDevelopment`, `ConsoleDevelopmentDisplayStatistics`). The prefix replaces the verb-first rule for functions.
+- Members that development tools add to normal purpose classes, types or files must have the prefix (e.g. `Overview.developmentActions`, `OverviewExamination.developmentResult`, `ConsoleDisplayStatistics.developmentGetHelpLines`, `Starter.developmentConnect`). They are small hooks that only delegate to the development code.
+- Members of a class or interface that is itself a development class (`Development`, `DevelopmentActions`, `SQLiteDevelopment`, `ConsoleDevelopmentDisplayStatistics`) do not repeat the prefix.
+- Files and folders that contain only development code have `development` in their name: `src/development/`, `sqlite.development.ts`, `overview.development.model.ts`, `console.development/`, `console.developmentHandleAnswer.ts`.
+- Normal purpose code must not contain development logic. Where it needs a hook, the hook is inert by default (e.g. `developmentGetHelpLines` returns no lines) and the logic lives in a subclass or a function in a development file.
+- Generic development logic (not specific to the console or SQLite) goes into `src/development/` and generic overview code, console input and views into `src/example/example.overview/console.development/`, SQL into `src/example/example.dataBase/sqlite.development.ts`. The normal rules of the Architecture section apply.
+- In markdown files, the development part has its own section ("Development tools") at the end of the file or its own file, never mixed into the explanation of the normal behavior.
 
 ## Build and Test
 
@@ -82,6 +97,10 @@ Also exclude these paths from codebase-wide searches and summaries.
 
 Read the relevant file before working in the corresponding area.
 
+**Project**
+
+- [README.md](../README.md) – short project description, how to run it and the hidden development shortcuts.
+
 **Learn scheduler**
 
 - [src/learnScheduler/learnScheduler.md](../src/learnScheduler/learnScheduler.md) – how `LearningScheduler` selects subjects for the next session and the principles behind it.
@@ -90,6 +109,11 @@ Read the relevant file before working in the corresponding area.
 
 - [src/example/example.overview/console.displayStatistics/console.displayStatistics.md](../src/example/example.overview/console.displayStatistics/console.displayStatistics.md) – `ConsoleDisplayStatistics`: rendering of the recursive statistics tree in the console. It is important that this files does not make any assumptions about which data is included by statistics if that is the case use `console.displayStatisticsItem.utils.md`
 - [src/example/example.overview/console.displayStatisticsItem.utils/console.displayStatisticsItem.utils.md](../src/example/example.overview/console.displayStatisticsItem.utils/console.displayStatisticsItem.utils.md) – formatting, coloring and sorting functions for statistics items.
+
+**Development tools**
+
+- [src/development/development.md](../src/development/development.md) – generic part of the development tools: `Development`, `DevelopmentActions`, the commands and how `Starter` and `Overview` connect them.
+- [src/example/example.overview/console.development/console.development.md](../src/example/example.overview/console.development/console.development.md) – console part of the development tools: key shortcuts, views and `ConsoleDevelopmentDisplayStatistics`.
 
 **RegExp tasks**
 

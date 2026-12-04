@@ -68,6 +68,15 @@ describe('ConsoleDisplayStatistics', () => {
     expect(output.slice(0, 4).join('\n')).toMatch(/↑\/↓.*\n.*→.*\n.*←.*\n.*q/);
   });
 
+  it('ignores the keys of the development shortcuts', () => {
+    expect(output.join('\n')).not.toContain('development');
+    output = [];
+    [...'dtndc3d'].forEach((character) =>
+      process.stdin.emit('keypress', character, { name: character }),
+    );
+    expect(output).toEqual([]);
+  });
+
   it('expands the focused child with the right arrow key and focuses its first child', () => {
     press('right');
     expect(view().slice(2)).toEqual([

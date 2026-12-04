@@ -1,6 +1,5 @@
 import Database from 'better-sqlite3';
 import { Development } from '../../development/development';
-import { convertDayToTimestamp } from '../../utils';
 
 export class SQLiteDevelopment implements Development {
   private db: Database.Database;
@@ -9,10 +8,10 @@ export class SQLiteDevelopment implements Development {
     this.db = new Database(path);
   }
 
-  shiftAllDatesBack(numberOfDays: number) {
+  shiftAllTimestampsBack(timespan: number) {
     this.db
       .prepare('UPDATE results SET timestamp = timestamp - ?')
-      .run(convertDayToTimestamp(numberOfDays));
+      .run(Math.round(timespan));
   }
 
   insertResult(
@@ -34,7 +33,7 @@ export class SQLiteDevelopment implements Development {
   ) {
     const { changes } = this.db
       .prepare(
-        'UPDATE results SET correctness = ? WHERE id = ? AND timestamp = ?',
+        'UPDATE results SET correctness = ? WHERE rowid = (SELECT max(rowid) FROM results WHERE id = ? AND timestamp = ?)',
       )
       .run(correctness, taskDescriptionId, timestamp);
     this.assertResultWasFound(changes, taskDescriptionId, timestamp);
@@ -47,7 +46,7 @@ export class SQLiteDevelopment implements Development {
   ) {
     const { changes } = this.db
       .prepare(
-        'UPDATE results SET timestamp = ? WHERE id = ? AND timestamp = ?',
+        'UPDATE results SET timestamp = ? WHERE rowid = (SELECT max(rowid) FROM results WHERE id = ? AND timestamp = ?)',
       )
       .run(newTimestamp, taskDescriptionId, timestamp);
     this.assertResultWasFound(changes, taskDescriptionId, timestamp);

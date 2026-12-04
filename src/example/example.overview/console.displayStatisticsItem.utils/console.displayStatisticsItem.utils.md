@@ -75,9 +75,17 @@ colon colored by `getStatisticsColor`.
   `, was confused with ${wasConfusedWith.join(', ')}`. The labels of the
   confused taskDescriptions are already resolved like the label of every
   taskDescription (an id that has no taskDescription anymore stays an id). An
-  examination is correct from `correctExaminationThreshold` (defined in
-  `console.constants.ts`) on. The whole line is green
+  examination is correct from `correctnessThreshold` (defined in
+  `utils.constants.ts`) on. The whole line is green
   (`correctExaminationColor`) if it is correct and red
   (`incorrectExaminationColor`) otherwise. The examinations are the ones
   counted in `numberOfRepetitions`, so they also contain the examinations of
   the taskDescriptions the taskDescription is a parent of.
+
+### Development tools
+
+`OverviewExamination.developmentResult` is not displayed.
+`formatStatisticsDetails` must keep returning exactly one line per entry of
+`examinations` in the same order, because the development tools map the
+`detailIndex` of the focus to the entry of `examinations` (see
+`console.development.md`).

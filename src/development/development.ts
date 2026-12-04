@@ -1,5 +1,5 @@
 export interface Development {
-  shiftAllDatesBack(numberOfDays: number): void;
+  shiftAllTimestampsBack(timespan: number): void; // time span in milliseconds
   insertResult(
     taskDescriptionId: string,
     timestamp: number,

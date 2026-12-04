@@ -1,3 +1,4 @@
+import { DevelopmentActions } from '../../development/development.actions';
 import {
   CreateComputedStatistics,
   DisplayComputedStatistics,
@@ -16,14 +17,12 @@ export class OverviewDisplaySelectableComputedStatistics {
   private taskDescriptionSelection: OverviewTaskDescriptionSelection = {};
 
   constructor(
-    createStatistics: CreateComputedStatistics,
+    private createStatistics: CreateComputedStatistics,
     private displayComputedStatistics: DisplayComputedStatistics,
     preselectedTaskDescriptionIds: string[],
+    private developmentActions?: DevelopmentActions,
   ) {
-    this.statistics = createStatistics(
-      () => this.selectedItems,
-      () => this.groupSelection,
-    );
+    this.statistics = this.createCurrentStatistics();
     this.groupSelection = Object.fromEntries(
       preselectedTaskDescriptionIds.map((id) => [
         getSelectionKey([['taskDescription', id]]),
@@ -38,9 +37,25 @@ export class OverviewDisplaySelectableComputedStatistics {
       this.statistics,
       this.toggleSelection.bind(this),
       () => this.taskDescriptionSelection,
+      this.developmentActions && {
+        actions: this.developmentActions,
+        reloadStatistics: this.developmentReloadStatistics.bind(this),
+      },
     );
 
     return this.selectedItems;
+  }
+
+  private createCurrentStatistics() {
+    return this.createStatistics(
+      () => this.selectedItems,
+      () => this.groupSelection,
+    );
+  }
+
+  private developmentReloadStatistics() {
+    this.statistics = this.createCurrentStatistics();
+    return this.statistics;
   }
 
   private get selectedItems() {
@@ -110,9 +125,11 @@ export const displaySelectableComputedStatistics = (
   displayComputedStatistics: DisplayComputedStatistics,
   createStatistics: CreateComputedStatistics,
   preselectedTaskDescriptionIds: string[],
+  developmentActions?: DevelopmentActions,
 ) =>
   new OverviewDisplaySelectableComputedStatistics(
     createStatistics,
     displayComputedStatistics,
     preselectedTaskDescriptionIds,
+    developmentActions,
   ).display();

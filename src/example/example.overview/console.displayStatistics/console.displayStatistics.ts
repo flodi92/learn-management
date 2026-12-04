@@ -46,12 +46,12 @@ type Node<Statistics extends object> = OverviewRecursiveUndeterminedStatistics<
 >;
 
 export class ConsoleDisplayStatistics<Statistics extends object> {
-  private root?: Node<Statistics>;
-  private groupTypes = new Map<string, OverviewGroupTypeOrTaskDescription>();
-  private expanded = new Set<string>();
+  protected root?: Node<Statistics>;
+  protected groupTypes = new Map<string, OverviewGroupTypeOrTaskDescription>();
+  protected expanded = new Set<string>();
   private shownChildren = new Map<string, number>();
   private lines: Line<Statistics>[] = [];
-  private focus?: Focus;
+  protected focus?: Focus;
   private resolveDisplay?: () => void;
   private readonly showSelectionIndicators: boolean;
   private readonly taskDescriptionSelection: TaskDescriptionSelection;
@@ -161,7 +161,7 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
     ];
   }
 
-  private update() {
+  protected update() {
     if (!this.root) return;
     this.rebuildLines();
     const focusables = this.focusables;
@@ -175,7 +175,7 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
     this.render();
   }
 
-  private render() {
+  protected render() {
     console.clear();
     console.log(helpColor('↑/↓: move the focus'));
     console.log(
@@ -196,6 +196,9 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
       );
     }
     console.log(helpColor('enter: quit or accept current selection'));
+    this.developmentGetHelpLines().forEach((line) =>
+      console.log(helpColor(line)),
+    );
     console.log();
 
     for (const line of this.lines) {
@@ -218,6 +221,10 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
           (isInactive ? inactiveColor(text) : text),
       );
     }
+  }
+
+  protected developmentGetHelpLines(): string[] {
+    return [];
   }
 
   private getTaskDescriptionSelectionIndicator(line: Line<Statistics>): string {
@@ -349,7 +356,7 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
     this.update();
   }
 
-  private listen() {
+  protected listen() {
     readline.emitKeypressEvents(process.stdin);
     if (process.stdin.isTTY) process.stdin.setRawMode(true);
     process.stdin.off('keypress', this.keypressHandler);
@@ -357,7 +364,7 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
     process.stdin.resume();
   }
 
-  private stopListening() {
+  protected stopListening() {
     process.stdin.off('keypress', this.keypressHandler);
     if (process.stdin.isTTY) process.stdin.setRawMode(false);
     process.stdin.pause();
@@ -366,7 +373,7 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
   private keypressHandler = (str: string | undefined, key?: readline.Key) =>
     this.onKeypress(str, key);
 
-  private onKeypress(str: string | undefined, key?: readline.Key) {
+  protected onKeypress(str: string | undefined, key?: readline.Key) {
     if (key?.ctrl && key.name === 'c') {
       this.stopListening();
       process.exit(0);

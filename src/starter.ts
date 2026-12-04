@@ -1,4 +1,5 @@
 import { Development } from './development/development';
+import { DevelopmentActions } from './development/development.actions';
 import { LearnScheduler } from './learnScheduler/learnScheduler';
 import { Result, SaveDataBase, TaskDescription } from './model';
 import { Overview } from './overview/overview';
@@ -20,6 +21,7 @@ export class Starter<TD extends TaskDescription> {
     this.presenter.onAnswered = this.onAnswered.bind(this);
     this.presenter.onFinished = this.onFinished.bind(this);
     this.restoreFromSaveData();
+    this.developmentConnect(development);
   }
 
   private finishSession?: () => void;
@@ -32,7 +34,7 @@ export class Starter<TD extends TaskDescription> {
     );
     const session = await this.overview.displayStatistics(
       this.scheduler.idTaskDescriptionMapping,
-      this.scheduler.results,
+      () => this.scheduler.results,
       suggestedSession,
     );
 
@@ -65,6 +67,13 @@ export class Starter<TD extends TaskDescription> {
 
   private restoreFromSaveData() {
     this.scheduler.restoreFromSaveData(this.saveDataBase.loadSaveData());
+  }
+
+  private developmentConnect(development?: Development) {
+    if (!development) return;
+    this.overview.developmentActions = new DevelopmentActions(development, () =>
+      this.restoreFromSaveData(),
+    );
   }
 
   protected get idTaskDescriptionMapping() {

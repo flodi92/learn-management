@@ -1,4 +1,9 @@
-import { LearningState, TaskDescriptionStatisticsItem } from '../model';
+import {
+  LearningState,
+  TaskDescriptionStatisticsItem,
+  TimedResult,
+} from '../model';
+import { OverviewDevelopment } from './overview.development.model';
 import {
   GroupTypeOrTaskDescription,
   OverviewRecursiveUndeterminedStatistics,
@@ -9,6 +14,7 @@ export interface OverviewExamination {
   correctness: number;
   // The labels of the taskDescriptions, not their ids.
   wasConfusedWith: string[];
+  developmentResult?: TimedResult;
 }
 
 export interface OverviewTaskDescriptionStatisticsItem extends Omit<
@@ -76,6 +82,7 @@ export type DisplayComputedStatistics = (
   statistics: OverviewRecursiveStatistics,
   toggleSelection: (path: OverviewSelectionPath) => void,
   taskDescriptionSelection: () => OverviewTaskDescriptionSelection,
+  development?: OverviewDevelopment,
 ) => Promise<void>;
 
 export type CreateComputedStatistics = (

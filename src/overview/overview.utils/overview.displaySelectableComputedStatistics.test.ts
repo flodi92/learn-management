@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { DevelopmentActions } from '../../development/development.actions';
 import {
+  DisplayComputedStatistics,
   OverviewAggregatedStatisticsItem,
   OverviewGroupType,
   OverviewRecursiveStatistics,
@@ -204,5 +206,47 @@ describe('OverviewDisplaySelectableComputedStatistics selectionState group toggl
         ['a'],
       ),
     ).toEqual(['a']);
+  });
+});
+
+describe('OverviewDisplaySelectableComputedStatistics development', () => {
+  const developmentActions = new DevelopmentActions(
+    {
+      shiftAllTimestampsBack: vi.fn(),
+      insertResult: vi.fn(),
+      changeResultCorrectness: vi.fn(),
+      changeResultTimestamp: vi.fn(),
+    },
+    vi.fn(),
+  );
+
+  it('provides no development to the display without development actions', async () => {
+    const display = vi.fn<DisplayComputedStatistics>(async () => {});
+    await displaySelectableComputedStatistics(display, () => statistics, []);
+    expect(display.mock.calls[0][3]).toBeUndefined();
+  });
+
+  it('reloads the statistics and keeps the selection', async () => {
+    const reloadedStatistics = { ...statistics };
+    const createStatistics = vi
+      .fn<() => OverviewRecursiveStatistics>()
+      .mockReturnValueOnce(statistics)
+      .mockReturnValueOnce(reloadedStatistics);
+    const reloaded: OverviewRecursiveStatistics[] = [];
+
+    const selected = await displaySelectableComputedStatistics(
+      async (_statistics, toggleSelection, _selection, development) => {
+        toggleSelection(taskDescriptionPath);
+        expect(development?.actions).toBe(developmentActions);
+        reloaded.push(development!.reloadStatistics());
+      },
+      createStatistics,
+      [],
+      developmentActions,
+    );
+
+    expect(reloaded).toEqual([reloadedStatistics]);
+    expect(reloaded[0]).toBe(reloadedStatistics);
+    expect(selected).toEqual(['Fractions']);
   });
 });

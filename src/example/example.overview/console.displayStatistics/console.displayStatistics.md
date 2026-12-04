@@ -116,3 +116,12 @@ All actions that can be performed and their effects are explained by gray
 help text printed above the display. The implementation uses existing
 libraries where appropriate, uses a color scheme similar to
 `regExp.taskPresenter.ts`, and takes all colors from `console.constants.ts`.
+
+### Development tools
+
+The class only offers extension points for the development tools. `root`,
+`focus`, `expanded`, `groupTypes`, `update`, `render`, `listen`,
+`stopListening` and `onKeypress` are protected and `developmentGetHelpLines`
+returns additional lines of gray help text (none by default), which are
+printed below the help text of the actions above. Everything else about the
+development tools is described in `console.development.md`.

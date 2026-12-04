@@ -1,3 +1,4 @@
+import { DevelopmentActions } from '../development/development.actions';
 import { TaskDescription, TimedResult } from '../model';
 import { OverviewGroupType } from './overview.model';
 import { computeAggregatedStatistics } from './overview.utils/overview.computeAggregatedStatistics';
@@ -9,6 +10,8 @@ import { getOverviewGroups } from './overview.utils/overview.getOverviewGroups';
 import { getSelectionKey } from './overview.utils/overview.getSelectionKey';
 
 export abstract class Overview<TD extends TaskDescription> {
+  public developmentActions?: DevelopmentActions;
+
   constructor(public getLabelFromId: (id: string) => string) {}
 
   abstract askForNumberOfTaskDescriptions(): Promise<number>;
@@ -16,7 +19,7 @@ export abstract class Overview<TD extends TaskDescription> {
 
   public async displayStatistics(
     idTaskDescriptionMapping: Record<string, TD>,
-    results: TimedResult[],
+    getResults: () => TimedResult[],
     preselectedTaskDescriptions: TD[],
   ): Promise<TD[]> {
     const selectedItems = await displaySelectableComputedStatistics(
@@ -24,7 +27,7 @@ export abstract class Overview<TD extends TaskDescription> {
       (getSelectedIds, getGroupSelection) =>
         computeStatistics(
           idTaskDescriptionMapping,
-          results,
+          getResults(),
           Date.now(),
           this.getLabelFromId,
           ['category', 'relevance', 'subject'] satisfies OverviewGroupType[],
@@ -40,6 +43,7 @@ export abstract class Overview<TD extends TaskDescription> {
           (parentGroups) => getGroupSelection()[getSelectionKey(parentGroups)],
         ),
       preselectedTaskDescriptions.map(({ id }) => id),
+      this.developmentActions,
     );
 
     return selectedItems.map((id) => idTaskDescriptionMapping[id]);

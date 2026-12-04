@@ -6,13 +6,13 @@ import {
   OverviewTaskDescriptionStatisticsItem,
   SelectionState,
 } from '../../../overview/overview.model';
+import { correctnessThreshold } from '../../../utils.constants';
 import {
   convertMillisecondsToHumanReadable,
   convertMillisecondsToShortHumanReadable,
 } from '../../../utils';
 import {
   correctExaminationColor,
-  correctExaminationThreshold,
   incorrectExaminationColor,
   learningStateColors,
   neverTrained,
@@ -122,7 +122,7 @@ const formatExamination = ({
   correctness,
   wasConfusedWith,
 }: OverviewExamination): string => {
-  const isCorrect = correctness >= correctExaminationThreshold;
+  const isCorrect = correctness >= correctnessThreshold;
   const confusion =
     wasConfusedWith.length > 0
       ? `, was confused with ${wasConfusedWith.join(', ')}`

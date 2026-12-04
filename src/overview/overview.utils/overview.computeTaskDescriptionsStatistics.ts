@@ -29,11 +29,14 @@ export const computeTaskDescriptionsStatistics = <TD extends TaskDescription>(
       const statisticsItem = getMastery(repetitions, timestamp);
       const examinations = repetitions
         .map(
-          ({ timestamp: examinedTimestamp, correctness, wasConfusedWith }) =>
+          (result) =>
             ({
-              examinedBefore: timestamp - examinedTimestamp,
-              correctness,
-              wasConfusedWith: (wasConfusedWith ?? []).map(getConfusedLabel),
+              examinedBefore: timestamp - result.timestamp,
+              correctness: result.correctness,
+              wasConfusedWith: (result.wasConfusedWith ?? []).map(
+                getConfusedLabel,
+              ),
+              developmentResult: result,
             }) satisfies OverviewExamination,
         )
         .reverse();
