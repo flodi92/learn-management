@@ -8,7 +8,7 @@ type ResultRow = Omit<TimedResult, 'wasConfusedWith'> & {
 export class SQLiteDataBase implements SaveDataBase {
   private db: Database.Database;
 
-  constructor(path = 'regExp.sqlite') {
+  constructor(public readonly path = 'regExp.sqlite') {
     this.db = new Database(path);
     this.db.exec(`
       CREATE TABLE IF NOT EXISTS results (

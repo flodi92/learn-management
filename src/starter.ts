@@ -1,3 +1,4 @@
+import { Development } from './development/development';
 import { LearnScheduler } from './learnScheduler/learnScheduler';
 import { Result, SaveDataBase, TaskDescription } from './model';
 import { Overview } from './overview/overview';
@@ -12,6 +13,7 @@ export class Starter<TD extends TaskDescription> {
     taskDescriptions: TD[],
     private saveDataBase: SaveDataBase,
     private overview: Overview<TD>,
+    private development?: Development,
   ) {
     this.scheduler = new LearnScheduler(taskDescriptions);
     this.presenter = presenter;
@@ -67,5 +69,9 @@ export class Starter<TD extends TaskDescription> {
 
   protected get idTaskDescriptionMapping() {
     return this.scheduler.idTaskDescriptionMapping;
+  }
+
+  protected get isDevelopment() {
+    return !!this.development;
   }
 }
