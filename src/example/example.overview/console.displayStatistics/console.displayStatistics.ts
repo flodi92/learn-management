@@ -384,7 +384,11 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
       this.resolveDisplay = undefined;
       return;
     }
-    switch (key?.name) {
+    const keyName =
+      key && !key.ctrl && !key.meta
+        ? (vimKeyNames[key.name ?? ''] ?? key.name)
+        : key?.name;
+    switch (keyName) {
       case 'up':
         this.moveFocus(-1);
         break;
@@ -403,6 +407,13 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
     }
   }
 }
+
+const vimKeyNames: Record<string, string> = {
+  k: 'up',
+  j: 'down',
+  l: 'right',
+  h: 'left',
+};
 
 export const consoleDisplayStatistics = async <Statistics extends object>(
   statistics: Node<Statistics>,

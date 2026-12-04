@@ -304,7 +304,7 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
 
   it('does not treat keys without the prefix as development input', () => {
     start();
-    type('x3h');
+    type('x3q');
     expect(output).toEqual([]);
     expect(results[0].timestamp).toBe(daysBefore(4));
   });
