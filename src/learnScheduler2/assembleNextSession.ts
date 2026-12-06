@@ -1,4 +1,4 @@
-import { LearningState, TaskDescription, TimedResult } from '../model';
+import { TaskDescription, TimedResult } from '../model';
 
 interface AssembleNextSessionProps<TD extends TaskDescription> {
   count: number;
@@ -20,8 +20,3 @@ export const assembleNextSession = <TD extends TaskDescription>({
   tds[0];
   throw 'not implemented';
 };
-
-export interface TaskDescriptionWithStatistics extends TaskDescription {
-  mastery: number;
-  learningState: LearningState;
-}

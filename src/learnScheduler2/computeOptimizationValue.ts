@@ -1,4 +1,4 @@
-import { TaskDescriptionWithStatistics } from './assembleNextSession';
+import { TaskDescriptionWithStatistics } from './learnScheduler.model';
 
 export const computeOptimizationValue1 = (
   scheduled: TaskDescriptionWithStatistics[],
