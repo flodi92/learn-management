@@ -3,6 +3,7 @@ import { TaskDescription, LearningState } from '../model';
 export interface Priorization {
   scheduled: TaskDescriptionWithStatistics[];
   canBeScheduled: TaskDescriptionWithStatistics[];
+  all: TaskDescriptionWithStatistics[];
 }
 
 export type SortingFunctionCreator = (

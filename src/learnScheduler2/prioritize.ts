@@ -12,7 +12,7 @@ import { sortingFunctionCreators } from './prioritize.sortingFunctionCreators';
 const createPrioritizeStep =
   (sortingFunctionCreators: SortingFunctionCreator[]) =>
   (priorization: Priorization, state: SchedulingState) => {
-    let { scheduled, canBeScheduled } = priorization;
+    let { scheduled, canBeScheduled, all } = priorization;
     const sortingFunctions = sortingFunctionCreators.map((creator) =>
       creator(priorization),
     );
@@ -45,7 +45,7 @@ const createPrioritizeStep =
         [scheduled, canBeScheduled] = move(scheduled, canBeScheduled, movedId);
       }
     }
-    return { scheduled, canBeScheduled };
+    return { scheduled, canBeScheduled, all };
   };
 
 const createPrioritize = (
@@ -60,10 +60,12 @@ const createPrioritize = (
     let buffer: Priorization = {
       canBeScheduled: filterFunction(descriptions),
       scheduled: [],
+      all: descriptions,
     };
     for (let i = 0; i < 1000; i++) {
       buffer = prioritizeStep(buffer, getSchedulingState(buffer));
     }
+    return buffer;
   };
 };
 
@@ -77,4 +79,4 @@ export const prioritize = (
       : scheduled.length > numberOfTaskDescriptionsToBeScheduled
         ? 'toMuchScheduled'
         : 'enoughScheduled',
-  )(canBeScheduled);
+  )(canBeScheduled).scheduled;
