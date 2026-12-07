@@ -3,7 +3,7 @@ import { SortingFunctionCreator } from './learnScheduler.model';
 import { convertToMap } from './learnScheduler.utils';
 import { difference, flatten } from 'lodash';
 
-const createParentSortingFunction: SortingFunctionCreator = ({
+export const createParentSortingFunction: SortingFunctionCreator = ({
   scheduled,
   all,
 }) => {
