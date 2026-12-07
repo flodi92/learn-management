@@ -1,5 +1,8 @@
 import { LearningState } from '../model';
-import { SortingFunctionCreator } from './learnScheduler.model';
+import {
+  SortingFunctionCreator,
+  TaskDescriptionWithStatistics,
+} from './learnScheduler.model';
 import { convertToMap } from './learnScheduler.utils';
 import { difference, flatten, intersection, uniq } from 'lodash';
 
@@ -11,12 +14,16 @@ export const createParentSortingFunction: SortingFunctionCreator = ({
   const notLearnedMap = convertToMap(
     all.filter((description) => description.learningState === 'notLearned'),
   );
+  const hasUnscheduledNotLearnedParent = (
+    description: TaskDescriptionWithStatistics,
+  ) =>
+    description.parents?.some(
+      (parent) => notLearnedMap[parent] && !scheduledMap[parent],
+    );
   return (a, b) =>
-    a.parents?.some((parent) => notLearnedMap[parent] && !scheduledMap[parent])
+    hasUnscheduledNotLearnedParent(a)
       ? 1
-      : b.parents?.some(
-            (parent) => notLearnedMap[parent] && !scheduledMap[parent],
-          )
+      : hasUnscheduledNotLearnedParent(b)
         ? -1
         : a.parents?.includes(b.id)
           ? 1
@@ -48,26 +55,22 @@ export const createLinkedSortingFunction: SortingFunctionCreator = ({
       all.filter((description) => description.learningState === 'learning'),
     ),
   };
-  return (a, b): number =>
-    (b.confusedWith?.filter((value) => relevantForLinkingMap[value]).length ??
-      0) +
-    (b.equalTo?.filter((value) => relevantForLinkingMap[value]).length ?? 0) -
-    ((a.confusedWith?.filter((value) => relevantForLinkingMap[value]).length ??
-      0) +
-      (a.equalTo?.filter((value) => relevantForLinkingMap[value]).length ?? 0));
+  const countLinks = (description: TaskDescriptionWithStatistics) =>
+    flatten([description.confusedWith ?? [], description.equalTo ?? []]).filter(
+      (value) => relevantForLinkingMap[value],
+    ).length;
+  return (a, b): number => countLinks(b) - countLinks(a);
 };
 
 const createInstructionSortingFunction: SortingFunctionCreator = ({
   scheduled,
   all,
 }) => {
-  const knownSubjects = flatten(
-    all
-      .filter((description) => description.learningState !== 'notLearned')
-      .map((description) => description.subjects ?? []),
-  );
-  const scheduledSubjects = flatten(
-    scheduled.map((description) => description.subjects ?? []),
+  const knownSubjects = all
+    .filter((description) => description.learningState !== 'notLearned')
+    .flatMap((description) => description.subjects ?? []);
+  const scheduledSubjects = scheduled.flatMap(
+    (description) => description.subjects ?? [],
   );
 
   const unknownScheduledSubjects = difference(scheduledSubjects, knownSubjects);
@@ -106,10 +109,8 @@ export const createCategorySortingFunction: SortingFunctionCreator = ({
     (description) => description.learningState === 'learning',
   );
   const learningAndScheduledCategories = uniq(
-    flatten(
-      [...scheduled, ...learning].map(
-        (description) => description.categories ?? [],
-      ),
+    [...scheduled, ...learning].flatMap(
+      (description) => description.categories ?? [],
     ),
   );
 
