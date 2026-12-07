@@ -62,35 +62,32 @@ export const createLinkedSortingFunction: SortingFunctionCreator = ({
   return (a, b): number => countLinks(b) - countLinks(a);
 };
 
-const createInstructionSortingFunction: SortingFunctionCreator = ({
+export const createInstructionSortingFunction: SortingFunctionCreator = ({
   scheduled,
-  all,
 }) => {
-  const knownSubjects = all
+  const knownSubjects = scheduled
     .filter((description) => description.learningState !== 'notLearned')
     .flatMap((description) => description.subjects ?? []);
-  const scheduledSubjects = scheduled.flatMap(
-    (description) => description.subjects ?? [],
-  );
 
-  const unknownScheduledSubjects = difference(scheduledSubjects, knownSubjects);
+  return (a, b) => {
+    if (a.isIntroduction) {
+      if (a.subjects?.every((subject) => knownSubjects.includes(subject))) {
+        return 1;
+      }
+      if (a.subjects?.every((subject) => b.subjects?.includes(subject))) {
+        return -1;
+      }
+    } else if (b.isIntroduction) {
+      if (b.subjects?.every((subject) => knownSubjects.includes(subject))) {
+        return -1;
+      }
+      if (b.subjects?.every((subject) => a.subjects?.includes(subject))) {
+        return 1;
+      }
+    }
 
-  return (a, b) =>
-    a.isIntroduction &&
-    a.subjects?.every((subject) => unknownScheduledSubjects.includes(subject))
-      ? 1
-      : b.isIntroduction &&
-          b.subjects?.every((subject) =>
-            unknownScheduledSubjects.includes(subject),
-          )
-        ? -1
-        : a.isIntroduction &&
-            a.subjects?.every((subject) => b.subjects?.includes(subject))
-          ? 1
-          : b.isIntroduction &&
-              b.subjects?.every((subject) => a.subjects?.includes(subject))
-            ? -1
-            : 0;
+    return 0;
+  };
 };
 
 export const createRelevanceSortingFunction: SortingFunctionCreator =

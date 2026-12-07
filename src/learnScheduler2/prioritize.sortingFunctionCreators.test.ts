@@ -6,6 +6,7 @@ import {
 import {
   createCategorySortingFunction,
   createComplexitySortingFunction,
+  createInstructionSortingFunction,
   createLearningStateSortingFunction,
   createLinkedSortingFunction,
   createParentSortingFunction,
@@ -351,6 +352,116 @@ describe('prioritize.sortingFunctionCreators', () => {
 
       expect(compare(a, b)).toBe(0);
       expect(compare(c, d)).toBe(0);
+    });
+  });
+
+  describe('createInstructionSortingFunction', () => {
+    const createTaskDescription = (
+      id: string,
+      subjects?: string[],
+      learningState: LearningState = 'notLearned',
+      isIntroduction?: boolean,
+    ) =>
+      ({
+        id,
+        subjects,
+        learningState,
+        isIntroduction,
+      }) as TaskDescriptionWithStatistics;
+
+    const createCompare = (
+      scheduled: TaskDescriptionWithStatistics[] = [],
+      all: TaskDescriptionWithStatistics[] = scheduled,
+    ) =>
+      createInstructionSortingFunction({
+        scheduled,
+        all,
+        canBeScheduled: [],
+      });
+
+    const sortIds = (
+      tasks: TaskDescriptionWithStatistics[],
+      scheduled: TaskDescriptionWithStatistics[] = [],
+    ) => tasks.toSorted(createCompare(scheduled)).map((task) => task.id);
+
+    const createIntroduction = (subjects: string[]) =>
+      createTaskDescription('introduction', subjects, 'notLearned', true);
+
+    it('sorts an introduction after tasks when all its subjects are known from scheduled tasks', () => {
+      const scheduledTask = createTaskDescription(
+        'scheduledTask',
+        ['x', 'y'],
+        'learning',
+      );
+      const other = createTaskDescription('other', ['z']);
+
+      getPermutations([createIntroduction(['x', 'y']), other]).forEach(
+        (permutation) =>
+          expect(sortIds(permutation, [scheduledTask])).toEqual([
+            'other',
+            'introduction',
+          ]),
+      );
+    });
+
+    it('sorts an introduction before a task that covers all its subjects', () => {
+      const covering = createTaskDescription('covering', ['x', 'y']);
+
+      getPermutations([createIntroduction(['x']), covering]).forEach(
+        (permutation) =>
+          expect(sortIds(permutation)).toEqual(['introduction', 'covering']),
+      );
+    });
+
+    it('sorts an introduction with known subjects after all tasks in a larger array', () => {
+      const scheduledTask = createTaskDescription(
+        'scheduledTask',
+        ['x'],
+        'learning',
+      );
+      const introduction = createIntroduction(['x']);
+      const otherA = createTaskDescription('otherA', ['a']);
+      const otherB = createTaskDescription('otherB', ['b']);
+      const otherC = createTaskDescription('otherC', ['c']);
+
+      getPermutations([introduction, otherA, otherB, otherC]).forEach(
+        (permutation) =>
+          expect(sortIds(permutation, [scheduledTask]).at(-1)).toBe(
+            'introduction',
+          ),
+      );
+    });
+
+    it('does not move an introduction when the scheduled tasks are not learned', () => {
+      const scheduledTask = createTaskDescription('scheduledTask', ['x']);
+      const other = createTaskDescription('other', ['z']);
+      const compare = createCompare([scheduledTask]);
+      const introduction = createIntroduction(['x']);
+
+      expect(compare(introduction, other)).toBe(0);
+      expect(compare(other, introduction)).toBe(0);
+    });
+
+    it('does not move an introduction when only some of its subjects are known', () => {
+      const scheduledTask = createTaskDescription(
+        'scheduledTask',
+        ['x'],
+        'learning',
+      );
+      const introduction = createIntroduction(['x', 'y']);
+      const other = createTaskDescription('other', ['z']);
+      const compare = createCompare([scheduledTask]);
+
+      expect(compare(introduction, other)).toBe(0);
+      expect(compare(other, introduction)).toBe(0);
+    });
+
+    it('returns 0 when neither task is an introduction', () => {
+      const scheduledTask = createTaskDescription('scheduledTask', ['x']);
+      const a = createTaskDescription('a', ['x']);
+      const b = createTaskDescription('b', ['x', 'y']);
+
+      expect(createCompare([scheduledTask])(a, b)).toBe(0);
     });
   });
 
