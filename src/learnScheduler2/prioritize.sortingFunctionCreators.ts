@@ -2,6 +2,7 @@ import { LearningState } from '../model';
 import { SortingFunctionCreator } from './learnScheduler.model';
 import { convertToMap } from './learnScheduler.utils';
 import { difference, flatten } from 'lodash';
+
 const createParentSortingFunction: SortingFunctionCreator = ({
   scheduled,
   all,
@@ -24,16 +25,18 @@ const createParentSortingFunction: SortingFunctionCreator = ({
             : 0;
 };
 
-const createLearningStateSortingFunction: SortingFunctionCreator = () => {
-  const learningStateValues: Record<LearningState, number> = {
-    forRepeat: 2,
-    learning: 2,
-    learned: 0,
-    notLearned: 1,
+export const createLearningStateSortingFunction: SortingFunctionCreator =
+  () => {
+    const learningStateValues: Record<LearningState, number> = {
+      forRepeat: 2,
+      learning: 2,
+      learned: 0,
+      notLearned: 1,
+    };
+    return (a, b): number =>
+      learningStateValues[b.learningState] -
+      learningStateValues[a.learningState];
   };
-  return (a, b): number =>
-    learningStateValues[a.learningState] - learningStateValues[b.learningState];
-};
 
 const createLinkedSortingFunction: SortingFunctionCreator = ({
   scheduled,
