@@ -38,7 +38,7 @@ export const createLearningStateSortingFunction: SortingFunctionCreator =
       learningStateValues[a.learningState];
   };
 
-const createLinkedSortingFunction: SortingFunctionCreator = ({
+export const createLinkedSortingFunction: SortingFunctionCreator = ({
   scheduled,
   all,
 }) => {
@@ -49,12 +49,12 @@ const createLinkedSortingFunction: SortingFunctionCreator = ({
     ),
   };
   return (a, b): number =>
-    (a.confusedWith?.filter((value) => relevantForLinkingMap[value]).length ??
-      0) +
-    (a.equalTo?.filter((value) => relevantForLinkingMap[value]).length ?? 0) -
     (b.confusedWith?.filter((value) => relevantForLinkingMap[value]).length ??
-      0) -
-    (b.equalTo?.filter((value) => relevantForLinkingMap[value]).length ?? 0);
+      0) +
+    (b.equalTo?.filter((value) => relevantForLinkingMap[value]).length ?? 0) -
+    ((a.confusedWith?.filter((value) => relevantForLinkingMap[value]).length ??
+      0) +
+      (a.equalTo?.filter((value) => relevantForLinkingMap[value]).length ?? 0));
 };
 
 const createInstructionSortingFunction: SortingFunctionCreator = ({
