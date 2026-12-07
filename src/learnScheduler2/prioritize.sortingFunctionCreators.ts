@@ -1,6 +1,7 @@
+import { LearningState } from '../model';
 import { SortingFunctionCreator } from './learnScheduler.model';
 import { convertToMap } from './learnScheduler.utils';
-
+import { difference, flatten } from 'lodash';
 const createParentSortingFunction: SortingFunctionCreator = ({
   scheduled,
   all,
@@ -23,24 +24,67 @@ const createParentSortingFunction: SortingFunctionCreator = ({
             : 0;
 };
 
-const createProgressSortingFunction: SortingFunctionCreator = () => {
+const createLearningStateSortingFunction: SortingFunctionCreator = () => {
+  const learningStateValues: Record<LearningState, number> = {
+    forRepeat: 2,
+    learning: 2,
+    learned: 0,
+    notLearned: 1,
+  };
   return (a, b): number =>
-    (a.learningState === 'learning' || a.learningState === 'forRepeat') &&
-    !(b.learningState === 'learning' || b.learningState === 'forRepeat')
-      ? 1
-      : !(a.learningState === 'learning' || a.learningState === 'forRepeat') &&
-          (b.learningState === 'learning' || b.learningState === 'forRepeat')
-        ? -1
-        : 0;
+    learningStateValues[a.learningState] - learningStateValues[b.learningState];
 };
 
-const createLinkedSortingFunction: SortingFunctionCreator = ({ scheduled }) => {
-  const scheduledMap = convertToMap(scheduled);
+const createLinkedSortingFunction: SortingFunctionCreator = ({
+  scheduled,
+  all,
+}) => {
+  const relevantForLinkingMap = {
+    ...convertToMap(scheduled),
+    ...convertToMap(
+      all.filter((description) => description.learningState === 'learning'),
+    ),
+  };
   return (a, b): number =>
-    (a.confusedWith?.filter((value) => scheduledMap[value]).length ?? 0) +
-    (a.equalTo?.filter((value) => scheduledMap[value]).length ?? 0) -
-    (b.confusedWith?.filter((value) => scheduledMap[value]).length ?? 0) -
-    (b.equalTo?.filter((value) => scheduledMap[value]).length ?? 0);
+    (a.confusedWith?.filter((value) => relevantForLinkingMap[value]).length ??
+      0) +
+    (a.equalTo?.filter((value) => relevantForLinkingMap[value]).length ?? 0) -
+    (b.confusedWith?.filter((value) => relevantForLinkingMap[value]).length ??
+      0) -
+    (b.equalTo?.filter((value) => relevantForLinkingMap[value]).length ?? 0);
+};
+
+const createInstructionSortingFunction: SortingFunctionCreator = ({
+  scheduled,
+  all,
+}) => {
+  const knownSubjects = flatten(
+    all
+      .filter((description) => description.learningState !== 'notLearned')
+      .map((description) => description.subjects ?? []),
+  );
+  const scheduledSubjects = flatten(
+    scheduled.map((description) => description.subjects ?? []),
+  );
+
+  const unknownScheduledSubjects = difference(scheduledSubjects, knownSubjects);
+
+  return (a, b) =>
+    a.isIntroduction &&
+    a.subjects?.every((subject) => unknownScheduledSubjects.includes(subject))
+      ? 1
+      : b.isIntroduction &&
+          b.subjects?.every((subject) =>
+            unknownScheduledSubjects.includes(subject),
+          )
+        ? -1
+        : a.isIntroduction &&
+            a.subjects?.every((subject) => b.subjects?.includes(subject))
+          ? 1
+          : b.isIntroduction &&
+              b.subjects?.every((subject) => a.subjects?.includes(subject))
+            ? -1
+            : 0;
 };
 
 const createRelevanceSortingFunction: SortingFunctionCreator = () => (a, b) =>
@@ -70,7 +114,8 @@ const createCategorySortingFunction: SortingFunctionCreator = ({
 
 export const sortingFunctionCreators = [
   createParentSortingFunction,
-  createProgressSortingFunction,
+  createLearningStateSortingFunction,
+  createInstructionSortingFunction,
   createRelevanceSortingFunction,
   createComplexitySortingFunction,
   createCategorySortingFunction,

@@ -1,12 +1,10 @@
 import { TaskDescriptionWithStatistics } from './learnScheduler.model';
 import {
-  FilterFunction,
   Priorization,
   SchedulingState,
   SortingFunctionCreator,
 } from './learnScheduler.model';
 import { move } from './learnScheduler.utils';
-import { filterFunctions } from './prioritize.filterFunctions';
 import { sortingFunctionCreators } from './prioritize.sortingFunctionCreators';
 
 const createPrioritizeStep =
@@ -50,15 +48,12 @@ const createPrioritizeStep =
 
 const createPrioritize = (
   createSortingFunctions: SortingFunctionCreator[],
-  filterFunctions: FilterFunction[],
   getSchedulingState: (priorization: Priorization) => SchedulingState,
 ) => {
   const prioritizeStep = createPrioritizeStep(createSortingFunctions);
-  const filterFunction = (descriptions: TaskDescriptionWithStatistics[]) =>
-    filterFunctions.reduce((acc, func) => func(acc), descriptions);
   return (descriptions: TaskDescriptionWithStatistics[]) => {
     let buffer: Priorization = {
-      canBeScheduled: filterFunction(descriptions),
+      canBeScheduled: descriptions,
       scheduled: [],
       all: descriptions,
     };
@@ -73,7 +68,7 @@ export const prioritize = (
   canBeScheduled: TaskDescriptionWithStatistics[],
   numberOfTaskDescriptionsToBeScheduled: number,
 ) =>
-  createPrioritize(sortingFunctionCreators, filterFunctions, ({ scheduled }) =>
+  createPrioritize(sortingFunctionCreators, ({ scheduled }) =>
     scheduled.length < numberOfTaskDescriptionsToBeScheduled
       ? 'toFewScheduled'
       : scheduled.length > numberOfTaskDescriptionsToBeScheduled

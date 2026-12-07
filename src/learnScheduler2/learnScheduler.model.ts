@@ -13,10 +13,6 @@ export type SortingFunctionCreator = (
   b: TaskDescriptionWithStatistics,
 ) => number;
 
-export type FilterFunction = (
-  priorization: TaskDescriptionWithStatistics[],
-) => TaskDescriptionWithStatistics[];
-
 export type SchedulingState =
   'toFewScheduled' | 'toMuchScheduled' | 'enoughScheduled';
 
