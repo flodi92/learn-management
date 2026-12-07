@@ -90,11 +90,13 @@ const createInstructionSortingFunction: SortingFunctionCreator = ({
             : 0;
 };
 
-const createRelevanceSortingFunction: SortingFunctionCreator = () => (a, b) =>
-  a.relevance ?? 0 - (b.relevance ?? 0);
+export const createRelevanceSortingFunction: SortingFunctionCreator =
+  () => (a, b) =>
+    (a.relevance ?? 0) - (b.relevance ?? 0);
 
-const createComplexitySortingFunction: SortingFunctionCreator = () => (a, b) =>
-  a.complexity ?? 0 - (b.complexity ?? 0);
+export const createComplexitySortingFunction: SortingFunctionCreator =
+  () => (a, b) =>
+    (a.complexity ?? 0) - (b.complexity ?? 0);
 
 const createCategorySortingFunction: SortingFunctionCreator = ({
   scheduled,

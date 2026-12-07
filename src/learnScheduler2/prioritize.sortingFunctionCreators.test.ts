@@ -3,7 +3,11 @@ import {
   Priorization,
   TaskDescriptionWithStatistics,
 } from './learnScheduler.model';
-import { createLearningStateSortingFunction } from './prioritize.sortingFunctionCreators';
+import {
+  createComplexitySortingFunction,
+  createLearningStateSortingFunction,
+  createRelevanceSortingFunction,
+} from './prioritize.sortingFunctionCreators';
 
 describe('prioritize.sortingFunctionCreators', () => {
   describe('createLearningStateSortingFunction', () => {
@@ -63,6 +67,90 @@ describe('prioritize.sortingFunctionCreators', () => {
           createTaskDescription('a', 'learned'),
           createTaskDescription('b', 'learned'),
         ),
+      ).toBe(0);
+    });
+  });
+
+  describe('createRelevanceSortingFunction', () => {
+    const createTaskDescription = (id: string, relevance?: number) =>
+      ({ id, relevance }) as TaskDescriptionWithStatistics;
+
+    const sortIds = (tasks: TaskDescriptionWithStatistics[]) =>
+      tasks
+        .toSorted(createRelevanceSortingFunction({} as Priorization))
+        .map((task) => task.id);
+
+    it('sorts by relevance from 0 to 3', () => {
+      const tasks = [
+        createTaskDescription('relevance2', 2),
+        createTaskDescription('relevance3', 3),
+        createTaskDescription('relevance1', 1),
+      ];
+
+      expect(sortIds(tasks)).toEqual([
+        'relevance1',
+        'relevance2',
+        'relevance3',
+      ]);
+    });
+
+    it('treats a missing relevance as 0', () => {
+      const tasks = [
+        createTaskDescription('relevance1', 1),
+        createTaskDescription('missing'),
+        createTaskDescription('relevance0', 0),
+      ];
+
+      expect(sortIds(tasks)).toEqual(['missing', 'relevance0', 'relevance1']);
+    });
+
+    it('returns 0 for equal relevance', () => {
+      const compare = createRelevanceSortingFunction({} as Priorization);
+
+      expect(
+        compare(createTaskDescription('a', 2), createTaskDescription('b', 2)),
+      ).toBe(0);
+    });
+  });
+
+  describe('createComplexitySortingFunction', () => {
+    const createTaskDescription = (id: string, complexity?: number) =>
+      ({ id, complexity }) as TaskDescriptionWithStatistics;
+
+    const sortIds = (tasks: TaskDescriptionWithStatistics[]) =>
+      tasks
+        .toSorted(createComplexitySortingFunction({} as Priorization))
+        .map((task) => task.id);
+
+    it('sorts by complexity from 0 to 3', () => {
+      const tasks = [
+        createTaskDescription('complexity2', 2),
+        createTaskDescription('complexity3', 3),
+        createTaskDescription('complexity1', 1),
+      ];
+
+      expect(sortIds(tasks)).toEqual([
+        'complexity1',
+        'complexity2',
+        'complexity3',
+      ]);
+    });
+
+    it('treats a missing complexity as 0', () => {
+      const tasks = [
+        createTaskDescription('complexity1', 1),
+        createTaskDescription('missing'),
+        createTaskDescription('complexity0', 0),
+      ];
+
+      expect(sortIds(tasks)).toEqual(['missing', 'complexity0', 'complexity1']);
+    });
+
+    it('returns 0 for equal complexity', () => {
+      const compare = createComplexitySortingFunction({} as Priorization);
+
+      expect(
+        compare(createTaskDescription('a', 2), createTaskDescription('b', 2)),
       ).toBe(0);
     });
   });
