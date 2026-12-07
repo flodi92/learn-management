@@ -1,7 +1,7 @@
 import { LearningState } from '../model';
 import { SortingFunctionCreator } from './learnScheduler.model';
 import { convertToMap } from './learnScheduler.utils';
-import { difference, flatten } from 'lodash';
+import { difference, flatten, intersection, uniq } from 'lodash';
 
 export const createParentSortingFunction: SortingFunctionCreator = ({
   scheduled,
@@ -98,23 +98,24 @@ export const createComplexitySortingFunction: SortingFunctionCreator =
   () => (a, b) =>
     (a.complexity ?? 0) - (b.complexity ?? 0);
 
-const createCategorySortingFunction: SortingFunctionCreator = ({
+export const createCategorySortingFunction: SortingFunctionCreator = ({
   scheduled,
+  all,
 }) => {
-  const scheduledCategories = Array.from(
-    scheduled.reduce((acc, curr) => {
-      curr.categories?.forEach((category) => acc.add(category));
-      return acc;
-    }, new Set<string>()),
+  const learning = all.filter(
+    (description) => description.learningState === 'learning',
   );
-  const getRatio = (categories: string[]) =>
-    categories.filter((category) => scheduledCategories.includes(category))
-      .length / categories.length;
+  const learningAndScheduledCategories = uniq(
+    flatten(
+      [...scheduled, ...learning].map(
+        (description) => description.categories ?? [],
+      ),
+    ),
+  );
 
-  return (a, b): number =>
-    !a.categories?.length || !b.categories?.length
-      ? 0
-      : getRatio(a.categories) - getRatio(b.categories);
+  return (a, b) =>
+    intersection(b.categories ?? [], learningAndScheduledCategories).length -
+    intersection(a.categories ?? [], learningAndScheduledCategories).length;
 };
 
 export const sortingFunctionCreators = [

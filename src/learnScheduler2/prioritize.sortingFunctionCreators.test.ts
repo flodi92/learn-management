@@ -4,6 +4,7 @@ import {
   TaskDescriptionWithStatistics,
 } from './learnScheduler.model';
 import {
+  createCategorySortingFunction,
   createComplexitySortingFunction,
   createLearningStateSortingFunction,
   createLinkedSortingFunction,
@@ -434,6 +435,122 @@ describe('prioritize.sortingFunctionCreators', () => {
       expect(
         compare(createTaskDescription('a', 2), createTaskDescription('b', 2)),
       ).toBe(0);
+    });
+  });
+
+  describe('createCategorySortingFunction', () => {
+    const createTaskDescription = (
+      id: string,
+      learningState: LearningState = 'notLearned',
+      categories?: string[],
+    ) => ({ id, learningState, categories }) as TaskDescriptionWithStatistics;
+
+    const sortIds = (
+      tasks: TaskDescriptionWithStatistics[],
+      all: TaskDescriptionWithStatistics[],
+      scheduled: TaskDescriptionWithStatistics[] = [],
+    ) =>
+      tasks
+        .toSorted(
+          createCategorySortingFunction({
+            scheduled,
+            all,
+            canBeScheduled: [],
+          }),
+        )
+        .map((task) => task.id);
+
+    it('sorts tasks with more known categories before tasks with fewer', () => {
+      const learning = createTaskDescription('learning', 'learning', [
+        'a',
+        'b',
+      ]);
+      const none = createTaskDescription('none');
+      const one = createTaskDescription('one', 'notLearned', ['a', 'x']);
+      const two = createTaskDescription('two', 'notLearned', ['a', 'b']);
+      const all = [learning, none, one, two];
+
+      getPermutations([none, one, two]).forEach((permutation) =>
+        expect(sortIds(permutation, all)).toEqual(['two', 'one', 'none']),
+      );
+    });
+
+    it('counts categories of scheduled tasks as known', () => {
+      const scheduled = createTaskDescription('scheduled', 'notLearned', [
+        'known',
+      ]);
+      const knownOnly = createTaskDescription('knownOnly', 'notLearned', [
+        'known',
+      ]);
+      const newOnly = createTaskDescription('newOnly', 'notLearned', ['new']);
+      const all = [scheduled, knownOnly, newOnly];
+
+      getPermutations([newOnly, knownOnly]).forEach((permutation) =>
+        expect(sortIds(permutation, all, [scheduled])).toEqual([
+          'knownOnly',
+          'newOnly',
+        ]),
+      );
+    });
+
+    it('does not count categories of tasks that are neither learning nor scheduled as known', () => {
+      const notLearned = createTaskDescription('notLearned', 'notLearned', [
+        'a',
+      ]);
+      const learned = createTaskDescription('learned', 'learned', ['b']);
+      const forRepeat = createTaskDescription('forRepeat', 'forRepeat', ['c']);
+      const withCategories = createTaskDescription(
+        'withCategories',
+        'notLearned',
+        ['a', 'b', 'c'],
+      );
+      const without = createTaskDescription('without');
+      const all = [notLearned, learned, forRepeat, withCategories, without];
+
+      expect(
+        createCategorySortingFunction({
+          scheduled: [],
+          all,
+          canBeScheduled: [],
+        })(withCategories, without),
+      ).toBe(0);
+    });
+
+    it('does not count repeated known categories', () => {
+      const learning = createTaskDescription('learning', 'learning', ['known']);
+      const manyKnown = createTaskDescription('manyKnown', 'notLearned', [
+        'known',
+        'known',
+      ]);
+      const twoKnown = createTaskDescription('twoKnown', 'notLearned', [
+        'known',
+        'other',
+      ]);
+      const all = [learning, manyKnown, twoKnown];
+
+      expect(
+        createCategorySortingFunction({
+          scheduled: [],
+          all,
+          canBeScheduled: [],
+        })(manyKnown, twoKnown),
+      ).toBe(0);
+    });
+
+    it('returns 0 for equal numbers of known categories', () => {
+      const learning = createTaskDescription('learning', 'learning', ['known']);
+      const a = createTaskDescription('a', 'notLearned', ['known', 'x']);
+      const b = createTaskDescription('b', 'notLearned', ['known']);
+      const c = createTaskDescription('c');
+      const d = createTaskDescription('d', 'notLearned', ['y']);
+      const compare = createCategorySortingFunction({
+        scheduled: [],
+        all: [learning, a, b, c, d],
+        canBeScheduled: [],
+      });
+
+      expect(compare(a, b)).toBe(0);
+      expect(compare(c, d)).toBe(0);
     });
   });
 });
