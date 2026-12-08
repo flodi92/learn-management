@@ -1,10 +1,10 @@
+import { flatten, intersection, uniq } from 'lodash';
 import { LearningState } from '../model';
 import {
   SortingFunctionCreator,
   TaskDescriptionWithStatistics,
 } from './learnScheduler.model';
 import { convertToMap } from './learnScheduler.utils';
-import { difference, flatten, intersection, uniq } from 'lodash';
 
 export const createParentSortingFunction: SortingFunctionCreator = ({
   scheduled,
