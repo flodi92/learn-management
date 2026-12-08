@@ -70,7 +70,13 @@ const createPrioritize = (
       scheduled: [],
       all: descriptions,
     };
-    for (let i = 0; i < 1000; i++) {
+    for (let i = 0, steps = Infinity; i < steps; i++) {
+      const schedulingState = getSchedulingState(buffer);
+
+      if (steps === Infinity && schedulingState === 'enoughScheduled') {
+        steps = i * 2;
+      }
+
       buffer = prioritizeStep(buffer, getSchedulingState(buffer));
     }
     return buffer;
