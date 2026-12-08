@@ -62,25 +62,34 @@ export const createLinkedSortingFunction: SortingFunctionCreator = ({
   return (a, b): number => countLinks(b) - countLinks(a);
 };
 
-export const createInstructionSortingFunction: SortingFunctionCreator = ({
-  scheduled,
-}) => {
-  const knownSubjects = scheduled
-    .filter((description) => description.learningState !== 'notLearned')
-    .flatMap((description) => description.subjects ?? []);
+export const createNoInstructionForKnownSubjectsSortingFunction: SortingFunctionCreator =
+  ({ scheduled }) => {
+    const knownSubjects = scheduled
+      .filter((description) => description.learningState !== 'notLearned')
+      .flatMap((description) => description.subjects ?? []);
 
-  return (a, b) => {
-    if (a.isIntroduction) {
-      if (a.subjects?.every((subject) => knownSubjects.includes(subject))) {
-        return 1;
+    return (a, b) => {
+      if (a.isIntroduction) {
+        if (a.subjects?.every((subject) => knownSubjects.includes(subject))) {
+          return 1;
+        }
+      } else if (b.isIntroduction) {
+        if (b.subjects?.every((subject) => knownSubjects.includes(subject))) {
+          return -1;
+        }
       }
+
+      return 0;
+    };
+  };
+
+export const createInstructionFirstSortingFunction: SortingFunctionCreator =
+  () => (a, b) => {
+    if (a.isIntroduction) {
       if (a.subjects?.every((subject) => b.subjects?.includes(subject))) {
         return -1;
       }
     } else if (b.isIntroduction) {
-      if (b.subjects?.every((subject) => knownSubjects.includes(subject))) {
-        return -1;
-      }
       if (b.subjects?.every((subject) => a.subjects?.includes(subject))) {
         return 1;
       }
@@ -88,7 +97,6 @@ export const createInstructionSortingFunction: SortingFunctionCreator = ({
 
     return 0;
   };
-};
 
 export const createRelevanceSortingFunction: SortingFunctionCreator =
   () => (a, b) =>
@@ -117,11 +125,12 @@ export const createCategorySortingFunction: SortingFunctionCreator = ({
 };
 
 export const sortingFunctionCreators = [
+  createNoInstructionForKnownSubjectsSortingFunction,
   createParentSortingFunction,
   createLearningStateSortingFunction,
-  createInstructionSortingFunction,
+  createInstructionFirstSortingFunction,
   createRelevanceSortingFunction,
-  createComplexitySortingFunction,
-  createCategorySortingFunction,
   createLinkedSortingFunction,
+  createCategorySortingFunction,
+  createComplexitySortingFunction,
 ];

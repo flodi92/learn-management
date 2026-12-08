@@ -6,9 +6,10 @@ import {
 import {
   createCategorySortingFunction,
   createComplexitySortingFunction,
-  createInstructionSortingFunction,
+  createInstructionFirstSortingFunction,
   createLearningStateSortingFunction,
   createLinkedSortingFunction,
+  createNoInstructionForKnownSubjectsSortingFunction,
   createParentSortingFunction,
   createRelevanceSortingFunction,
 } from './prioritize.sortingFunctionCreators';
@@ -355,7 +356,7 @@ describe('prioritize.sortingFunctionCreators', () => {
     });
   });
 
-  describe('createInstructionSortingFunction', () => {
+  describe('createNoInstructionForKnownSubjectsSortingFunction', () => {
     const createTaskDescription = (
       id: string,
       subjects?: string[],
@@ -373,7 +374,7 @@ describe('prioritize.sortingFunctionCreators', () => {
       scheduled: TaskDescriptionWithStatistics[] = [],
       all: TaskDescriptionWithStatistics[] = scheduled,
     ) =>
-      createInstructionSortingFunction({
+      createNoInstructionForKnownSubjectsSortingFunction({
         scheduled,
         all,
         canBeScheduled: [],
@@ -401,15 +402,6 @@ describe('prioritize.sortingFunctionCreators', () => {
             'other',
             'introduction',
           ]),
-      );
-    });
-
-    it('sorts an introduction before a task that covers all its subjects', () => {
-      const covering = createTaskDescription('covering', ['x', 'y']);
-
-      getPermutations([createIntroduction(['x']), covering]).forEach(
-        (permutation) =>
-          expect(sortIds(permutation)).toEqual(['introduction', 'covering']),
       );
     });
 
@@ -462,6 +454,57 @@ describe('prioritize.sortingFunctionCreators', () => {
       const b = createTaskDescription('b', ['x', 'y']);
 
       expect(createCompare([scheduledTask])(a, b)).toBe(0);
+    });
+  });
+
+  describe('createInstructionFirstSortingFunction', () => {
+    const createTaskDescription = (
+      id: string,
+      subjects?: string[],
+      isIntroduction?: boolean,
+    ) =>
+      ({
+        id,
+        subjects,
+        learningState: 'notLearned',
+        isIntroduction,
+      }) as TaskDescriptionWithStatistics;
+
+    const compare = createInstructionFirstSortingFunction({
+      scheduled: [],
+      all: [],
+      canBeScheduled: [],
+    });
+
+    it('sorts an introduction before a task that covers all its subjects', () => {
+      const introduction = createTaskDescription('introduction', ['x'], true);
+      const covering = createTaskDescription('covering', ['x', 'y']);
+
+      getPermutations([introduction, covering]).forEach((permutation) =>
+        expect(permutation.toSorted(compare).map((task) => task.id)).toEqual([
+          'introduction',
+          'covering',
+        ]),
+      );
+    });
+
+    it('does not move an introduction when the other task does not cover all its subjects', () => {
+      const introduction = createTaskDescription(
+        'introduction',
+        ['x', 'y'],
+        true,
+      );
+      const other = createTaskDescription('other', ['x']);
+
+      expect(compare(introduction, other)).toBe(0);
+      expect(compare(other, introduction)).toBe(0);
+    });
+
+    it('returns 0 when neither task is an introduction', () => {
+      const a = createTaskDescription('a', ['x']);
+      const b = createTaskDescription('b', ['x', 'y']);
+
+      expect(compare(a, b)).toBe(0);
     });
   });
 
