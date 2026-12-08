@@ -1,10 +1,10 @@
-import { TaskDescriptionWithStatistics } from './learnScheduler.model';
+import { random } from 'lodash';
 import {
   Priorization,
   SchedulingState,
   SortingFunctionCreator,
+  TaskDescriptionWithStatistics,
 } from './learnScheduler.model';
-import { move } from './learnScheduler.utils';
 import { sortingFunctionCreators } from './prioritize.sortingFunctionCreators';
 
 const createPrioritizeStep =
@@ -29,20 +29,33 @@ const createPrioritizeStep =
     scheduled = scheduled.sort(sortingFunction);
     canBeScheduled = canBeScheduled.sort(sortingFunction);
 
-    if (state === 'toFewScheduled') {
-      const movedId = canBeScheduled[0]?.id;
-      if (movedId) {
-        [canBeScheduled, scheduled] = move(canBeScheduled, scheduled, movedId);
-      }
-    } else {
-      const movedId =
-        canBeScheduled.length === 0
-          ? undefined
-          : canBeScheduled[canBeScheduled.length - 1]?.id;
-      if (movedId) {
-        [scheduled, canBeScheduled] = move(scheduled, canBeScheduled, movedId);
-      }
+    const takeRandomOfEquallyRankedLeadingItems = (
+      sorted: TaskDescriptionWithStatistics[],
+    ) => {
+      const maxIndex = sorted.findIndex(
+        (current, idx, arr) =>
+          !arr[idx + 1] || sortingFunction(current, arr[idx + 1]) !== 0,
+      );
+      const movedIndex = random(0, maxIndex);
+      return {
+        moved: sorted[movedIndex],
+        rest: sorted.filter((_, idx) => idx !== movedIndex),
+      };
+    };
+
+    if (state === 'toFewScheduled' && canBeScheduled.length > 0) {
+      const { moved, rest } =
+        takeRandomOfEquallyRankedLeadingItems(canBeScheduled);
+      canBeScheduled = rest;
+      scheduled = [...scheduled, moved];
+    } else if (scheduled.length > 0) {
+      const { moved, rest } = takeRandomOfEquallyRankedLeadingItems(
+        scheduled.reverse(),
+      );
+      scheduled = rest.reverse();
+      canBeScheduled = [...canBeScheduled, moved];
     }
+
     return { scheduled, canBeScheduled, all };
   };
 
