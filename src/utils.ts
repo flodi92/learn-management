@@ -22,7 +22,7 @@ export const convertMillisecondsToHumanReadable = (milliseconds: number) => {
   value = Math.round(milliseconds / millisecondsPerMinute);
   if (value > 0) return value === 1 ? `${value} minute` : `${value} minutes`;
 
-  return 'less then a minute';
+  return 'less than a minute';
 };
 
 export const convertMillisecondsToShortHumanReadable = (

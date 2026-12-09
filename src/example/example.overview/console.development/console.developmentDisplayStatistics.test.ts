@@ -303,7 +303,7 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
       { id: 'a', timestamp: now, correctness: 1 },
     ]);
     expect(examinations()).toEqual([
-      '    > less then a minute before: correct',
+      '    > less than a minute before: correct',
       '      4 days before: incorrect',
     ]);
   });
