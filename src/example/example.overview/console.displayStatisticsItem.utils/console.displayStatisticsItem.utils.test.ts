@@ -119,7 +119,7 @@ describe('formatStatistics', () => {
   // chalk.level is only set in beforeAll, so the colors are applied lazily
   const sum = (isFocused = false) =>
     sumColor(
-      isFocused ? `Σ ${italic('3')} selected of 24,` : `Σ ${italic('3')}/24`,
+      isFocused ? `Σ ${italic('3 selected')} of 24,` : `Σ ${italic('3')}/24`,
     );
 
   it('shows only the colored numbers of aggregated statistics, the last repetition last', () => {

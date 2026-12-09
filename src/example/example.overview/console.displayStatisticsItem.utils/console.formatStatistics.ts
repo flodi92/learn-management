@@ -87,7 +87,7 @@ const formatAggregatedStatistics = (
   );
   const sumValue =
     isFocused && statistics.selected > 0
-      ? `${selectedColor(String(statistics.selected))} selected of ${total}`
+      ? `${selectedColor(`${statistics.selected} selected`)} of ${total}`
       : formatSelectedOfTotal(statistics.selected, total);
   const sumText = sumColor(`Σ ${sumValue}${isFocused ? ',' : ''}`);
   const lastRepetition =

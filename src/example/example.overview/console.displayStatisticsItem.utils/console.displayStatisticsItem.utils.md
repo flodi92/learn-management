@@ -44,7 +44,7 @@ colon colored by `getStatisticsColor`.
   `0/5`). The whole value, including the slash, has the color of its learning
   state. The values are followed by the sum over all learning states in
   gray and bold (`sumColor`), for example `Σ 8/18` (`Σ 18` if nothing is selected;
-  the focused form writes `Σ 8 selected of 18`),
+  the focused form writes `Σ 8 selected of 18` with `8 selected` in italic),
   followed by `convertMillisecondsToShortHumanReadable(lastRepetitionBefore)`
   (for example `10h`) in the short form or by
   `${convertMillisecondsToHumanReadable(lastRepetitionBefore)} before` in the
