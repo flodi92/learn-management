@@ -26,9 +26,7 @@ colon colored by `getStatisticsColor`.
 ### OverviewAggregatedStatisticsItem
 
 - Every aggregated line starts with a selection indicator derived from
-  `selectionState`, followed by the number of subjects whose ids are
-  selected, shown in italics (`selectedColor`). Only the focused form
-  precedes the number with the likewise italic `selected: `. The indicator is a three-character text
+  `selectionState`. The indicator is a three-character text
   taken from `selectionStateIndicators` in `console.constants.ts`:
   `implicitNoSelection` is three spaces, `implicitSelection` and
   `implicitFullSelection` are `[*]`, `explicitSelectionUnselections` and
@@ -38,19 +36,30 @@ colon colored by `getStatisticsColor`.
   background (`selectionHighlightColor`). Unfocused lines show the indicator
   text in gray (`unfocusedSelectionColor`) whatever the state is; the
   background highlight is kept.
-- The short form contains the numbers of `notLearned`, `learning`, `learned`
-  and `forRepeat`, followed by
-  `convertMillisecondsToShortHumanReadable(lastRepetitionBefore)` (for example
-  `10h`). The focused form shows
-  `${convertMillisecondsToHumanReadable(lastRepetitionBefore)} before`. The
-  `lastRepetitionBefore` of aggregated statistics is the minimum of all
-  taskDescriptions that have been trained before. If none has been trained, it
-  is `undefined` and `neverTrained` (`never trained`, defined in
-  `console.constants.ts`) is shown instead in the focused form and in short form it is not displayed. Each number has the color of its
-  learning state and the state names are omitted.
-- In the focused form, every number is preceded by its learning state in
-  separate words, for example `not learned: 153`. All data is separated by
-  commas. Labels and all other text without a color of its own are displayed
+- For each of `notLearned`, `learning`, `learned` and `forRepeat` the line
+  shows `selected/total`, where `selected` is the entry of
+  `selectedByLearningState` and `total` the number of taskDescriptions in that
+  learning state. The selected number is always italic (`selectedColor`).
+  If nothing is selected for a state, only the total is shown (`5` instead of
+  `0/5`). The whole value, including the slash, has the color of its learning
+  state. The values are followed by the sum over all learning states in
+  gray and bold (`sumColor`), for example `Σ 8/18` (`Σ 18` if nothing is selected;
+  the focused form writes `Σ 8 selected of 18`),
+  followed by `convertMillisecondsToShortHumanReadable(lastRepetitionBefore)`
+  (for example `10h`) in the short form or by
+  `${convertMillisecondsToHumanReadable(lastRepetitionBefore)} before` in the
+  focused form. The `lastRepetitionBefore` of aggregated statistics is the
+  minimum of all taskDescriptions that have been trained before. If none has
+  been trained, it is `undefined` and `neverTrained` (`never trained`, defined
+  in `console.constants.ts`) is shown instead in the focused form and in short
+  form it is not displayed. The state names are omitted in the short form.
+  There is no separator before the last repetition other than a space.
+- In the focused form, every value is preceded by its learning state in
+  separate words, for example `not learned: 1/153`, and every
+  value, including the last one before the sum, is followed by a comma in the
+  color of its learning state. The sum is followed by a comma in the same
+  gray and bold style before the last repetition.
+  Labels and all other text without a color of its own are displayed
   normally, never dimmed.
 
 ### OverviewTaskDescriptionStatisticsItem

@@ -11,6 +11,7 @@ import {
   incorrectExaminationColor,
   learningStateColors,
   selectedColor,
+  sumColor,
   selectionHighlightColor,
   unfocusedSelectionColor,
 } from '../console.constants';
@@ -33,6 +34,12 @@ beforeAll(() => {
 const aggregated: OverviewAggregatedStatisticsItem = {
   lastRepetitionBefore: convertDayToTimestamp(19),
   selected: 3,
+  selectedByLearningState: {
+    notLearned: 1,
+    learning: 2,
+    learned: 0,
+    forRepeat: 0,
+  },
   selectionState: 'implicitSelection',
   notLearned: 6,
   learning: 5,
@@ -98,17 +105,50 @@ describe('formatStatistics', () => {
   const { notLearned, learning, learned, forRepeat } = learningStateColors;
   const unfocusedSelection = (text: string) => unfocusedSelectionColor(text);
 
-  const selected = (): string => selectedColor('3');
+  // selected values of the fixture: 1/6, 2/5, 0/9 (shown as 9), 0/4 (shown as 4), sum 3/24
+  const italic = selectedColor;
+  const counts = (isFocused: boolean) => {
+    const label = (text: string) => (isFocused ? text : '');
+    return [
+      notLearned(`${label('not learned: ')}${italic('1')}/6`),
+      learning(`${label('learning: ')}${italic('2')}/5`),
+      learned(`${label('learned: ')}9`),
+      forRepeat(`${label('for repeat: ')}4`),
+    ];
+  };
+  // chalk.level is only set in beforeAll, so the colors are applied lazily
+  const sum = (isFocused = false) =>
+    sumColor(
+      isFocused ? `Σ ${italic('3')} selected of 24,` : `Σ ${italic('3')}/24`,
+    );
 
   it('shows only the colored numbers of aggregated statistics, the last repetition last', () => {
+    const [a, b, c, d] = counts(false);
     expect(formatStatistics(aggregated, false)).toBe(
-      `${unfocusedSelection('[*]')} ${selected()} of ${notLearned('6')} ${learning('5')} ${learned('9')} ${forRepeat('4')} | 19d`,
+      `${unfocusedSelection('[*]')} ${a} ${b} ${c} ${d} ${sum()} 19d`,
     );
   });
 
-  it('adds the labels to aggregated statistics when focused, coloring them like their numbers', () => {
+  it('adds the labels and commas to aggregated statistics when focused, coloring them like their numbers', () => {
+    const [a, b, c, d] = counts(true);
     expect(formatStatistics(aggregated, true)).toBe(
-      `[*] ${selectedColor('selected: ')}${selected()} of ${notLearned('not learned: 6')}, ${learning('learning: 5')}, ${learned('learned: 9')}, ${forRepeat('for repeat: 4')} | 19 days before`,
+      `[*] ${a}${notLearned(',')} ${b}${learning(',')} ${c}${learned(',')} ${d}${forRepeat(',')} ${sum(true)} 19 days before`,
+    );
+  });
+
+  it('shows no selected number of a learning state without selected taskDescriptions', () => {
+    const unselected = {
+      ...aggregated,
+      selected: 0,
+      selectedByLearningState: {
+        notLearned: 0,
+        learning: 0,
+        learned: 0,
+        forRepeat: 0,
+      },
+    };
+    expect(formatStatistics(unselected, false)).toBe(
+      `${unfocusedSelection('[*]')} ${notLearned('6')} ${learning('5')} ${learned('9')} ${forRepeat('4')} ${sumColor('Σ 24')} 19d`,
     );
   });
 
@@ -117,10 +157,11 @@ describe('formatStatistics', () => {
       ...aggregated,
       lastRepetitionBefore: undefined,
     };
+    const [a, b, c, d] = counts(false);
     expect(formatStatistics(untrained, false)).toBe(
-      `${unfocusedSelection('[*]')} ${selected()} of ${notLearned('6')} ${learning('5')} ${learned('9')} ${forRepeat('4')}`,
+      `${unfocusedSelection('[*]')} ${a} ${b} ${c} ${d} ${sum()}`,
     );
-    expect(formatStatistics(untrained, true)).toMatch(/ \| never trained$/);
+    expect(formatStatistics(untrained, true)).toMatch(/ never trained$/);
   });
 
   it.each([
@@ -136,7 +177,7 @@ describe('formatStatistics', () => {
       const [indicator] = formatStatistics(
         { ...aggregated, selectionState },
         true,
-      ).split(` ${selectedColor('selected: ')}`);
+      ).split(` ${counts(true)[0]}`);
       expect(indicator).toBe(
         isHighlighted ? selectionHighlightColor(text) : text,
       );
@@ -279,6 +320,12 @@ describe('sortChildren', () => {
     statistics: {
       lastRepetitionBefore: convertDayToTimestamp(0),
       selected: 0,
+      selectedByLearningState: {
+        notLearned: 0,
+        learning: 0,
+        learned: 0,
+        forRepeat: 0,
+      },
       selectionState: 'implicitNoSelection',
       notLearned: counts[0],
       learning: counts[1],

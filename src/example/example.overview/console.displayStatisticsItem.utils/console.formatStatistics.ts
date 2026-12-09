@@ -17,6 +17,7 @@ import {
   learningStateColors,
   neverTrained,
   selectedColor,
+  sumColor,
   selectionHighlightColor,
   selectionStateIndicators,
   unfocusedSelectionColor,
@@ -58,15 +59,37 @@ const formatSelectionState = (
   return isFocused ? highlighted : unfocusedSelectionColor(highlighted);
 };
 
+// "0/5" is shortened to "5", the number of selected values is always italic.
+const formatSelectedOfTotal = (selected: number, total: number): string =>
+  selected === 0
+    ? String(total)
+    : `${selectedColor(String(selected))}/${total}`;
+
 const formatAggregatedStatistics = (
   statistics: OverviewAggregatedStatisticsItem,
   isFocused: boolean,
 ): string => {
-  const counts = learningStates.map((state) =>
-    isFocused
-      ? learningStateColors[state](formatLabeledValue(state, statistics[state]))
-      : learningStateColors[state](String(statistics[state])),
+  // In the focused form every comma has the color of the category before it.
+  const countsText = learningStates
+    .map((state) => {
+      const color = learningStateColors[state];
+      const count = formatSelectedOfTotal(
+        statistics.selectedByLearningState[state],
+        statistics[state],
+      );
+      const comma = isFocused ? color(',') : '';
+      return `${color(isFocused ? `${camelCaseToWords(state)}: ${count}` : count)}${comma}`;
+    })
+    .join(' ');
+  const total = learningStates.reduce(
+    (sum, state) => sum + statistics[state],
+    0,
   );
+  const sumValue =
+    isFocused && statistics.selected > 0
+      ? `${selectedColor(String(statistics.selected))} selected of ${total}`
+      : formatSelectedOfTotal(statistics.selected, total);
+  const sumText = sumColor(`Σ ${sumValue}${isFocused ? ',' : ''}`);
   const lastRepetition =
     statistics.lastRepetitionBefore === undefined
       ? isFocused
@@ -77,12 +100,9 @@ const formatAggregatedStatistics = (
         : convertMillisecondsToShortHumanReadable(
             statistics.lastRepetitionBefore,
           );
-  const selected = selectedColor(String(statistics.selected));
-  const selectedText = isFocused
-    ? `${selectedColor('selected: ')}${selected}`
-    : selected;
-  const lastRepetitionText = lastRepetition ? ` | ${lastRepetition}` : '';
-  const formatted = `${selectedText} of ${counts.join(isFocused ? ', ' : ' ')}${lastRepetitionText}`;
+  const formatted = [countsText, sumText, lastRepetition]
+    .filter(Boolean)
+    .join(' ');
   return `${formatSelectionState(statistics.selectionState, isFocused)} ${formatted}`;
 };
 

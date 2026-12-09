@@ -49,6 +49,26 @@ describe('computeAggregatedStatistics', () => {
     expect(statistics.selectionState).toBe('implicitSelection');
   });
 
+  it('counts the selected ids per learning state', () => {
+    const mixed = [
+      { ...createItem('a'), learningState: 'learned' as const },
+      { ...createItem('b'), learningState: 'learned' as const },
+      createItem('c'),
+    ];
+    const statistics = computeAggregatedStatistics(
+      mixed,
+      ['a', 'c'],
+      undefined,
+    );
+    expect(statistics.selected).toBe(2);
+    expect(statistics.selectedByLearningState).toEqual({
+      notLearned: 0,
+      learning: 1,
+      learned: 1,
+      forRepeat: 0,
+    });
+  });
+
   it('takes the minimum last repetition of the trained items', () => {
     const trained = [
       { ...createItem('a'), lastRepetitionBefore: convertDayToTimestamp(5) },

@@ -21,6 +21,12 @@ const createStatisticsTree = (
   statistics: {
     lastRepetitionBefore: convertDayToTimestamp(1),
     selected: 0,
+    selectedByLearningState: {
+      notLearned: 0,
+      learning: 0,
+      learned: 0,
+      forRepeat: 0,
+    },
     selectionState: 'implicitNoSelection',
     notLearned: numberOfChildren,
     learning: 0,

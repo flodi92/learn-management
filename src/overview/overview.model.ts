@@ -39,7 +39,9 @@ export type SelectionState =
 
 export type OverviewAggregatedStatisticsItem = {
   lastRepetitionBefore?: number;
+  // Number of selected taskDescriptions in total and per learning state.
   selected: number;
+  selectedByLearningState: Record<LearningState, number>;
   selectionState: SelectionState;
   learningState: LearningState;
 } & Record<LearningState, number>;

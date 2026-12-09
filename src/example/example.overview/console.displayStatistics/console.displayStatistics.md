@@ -14,7 +14,7 @@ does not store selection state itself.
 
 One layer is displayed in the following way. Only the root layer starts with a
 line containing its own statistics. The root statistics use the detailed
-format. Every aggregated line starts with a selection indicator and the number of selected items. All
+format. Every aggregated line starts with a selection indicator and shows the selected and total number of every learning state. All
 other layers show their statistics in the line of the child that represents
 them.
 

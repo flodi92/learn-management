@@ -45,9 +45,19 @@ export const computeAggregatedStatistics = (
   selectedIds: string[],
   groupSelection: boolean | undefined,
 ): OverviewAggregatedStatisticsItem => {
-  const selected = statisticsItems.filter((item) =>
+  const selectedItems = statisticsItems.filter((item) =>
     selectedIds.includes(item.id),
-  ).length;
+  );
+  const selected = selectedItems.length;
+  const selectedByLearningState = {
+    notLearned: 0,
+    learning: 0,
+    learned: 0,
+    forRepeat: 0,
+  };
+  selectedItems.forEach(
+    (item) => selectedByLearningState[item.learningState]++,
+  );
 
   const trainedBefore = statisticsItems
     .map((item) => item.lastRepetitionBefore)
@@ -73,6 +83,7 @@ export const computeAggregatedStatistics = (
   return {
     lastRepetitionBefore,
     selected,
+    selectedByLearningState,
     selectionState: determineSelectionState(
       statisticsItems.length,
       selected,

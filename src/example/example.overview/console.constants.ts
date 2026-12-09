@@ -36,6 +36,7 @@ export const incorrectExaminationColor = chalk.red;
 
 export const selectionHighlightColor = chalk.bgHex('#4a4827');
 export const selectedColor = chalk.italic;
+export const sumColor = chalk.gray.bold;
 export const unfocusedSelectionColor = chalk.gray;
 
 // Number of children shown for each element, further children are loaded in steps of this size.

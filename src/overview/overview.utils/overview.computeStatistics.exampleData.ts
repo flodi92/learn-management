@@ -2,11 +2,14 @@ import { OverviewStatisticsTree } from './overview.toRecursiveStatistics.model';
 import { toRecursiveStatistics } from './overview.toRecursiveStatistics';
 import { convertDayToTimestamp } from '../../utils';
 
+const noSelection = { notLearned: 0, learning: 0, learned: 0, forRepeat: 0 };
+
 const statisticsExampleTree: OverviewStatisticsTree = {
   defaultGroupType: 'category',
   statistics: {
     lastRepetitionBefore: convertDayToTimestamp(1),
     selected: 0,
+    selectedByLearningState: noSelection,
     selectionState: 'implicitNoSelection',
     notLearned: 6,
     learning: 5,
@@ -20,6 +23,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
       statistics: {
         lastRepetitionBefore: convertDayToTimestamp(1),
         selected: 0,
+        selectedByLearningState: noSelection,
         selectionState: 'implicitNoSelection',
         notLearned: 1,
         learning: 1,
@@ -33,6 +37,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
           statistics: {
             lastRepetitionBefore: convertDayToTimestamp(2),
             selected: 0,
+            selectedByLearningState: noSelection,
             selectionState: 'implicitNoSelection',
             notLearned: 0,
             learning: 0,
@@ -96,6 +101,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
           statistics: {
             lastRepetitionBefore: convertDayToTimestamp(5),
             selected: 0,
+            selectedByLearningState: noSelection,
             selectionState: 'implicitNoSelection',
             notLearned: 0,
             learning: 1,
@@ -133,6 +139,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
           statistics: {
             lastRepetitionBefore: convertDayToTimestamp(1),
             selected: 0,
+            selectedByLearningState: noSelection,
             selectionState: 'implicitNoSelection',
             notLearned: 1,
             learning: 0,
@@ -172,6 +179,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
       statistics: {
         lastRepetitionBefore: convertDayToTimestamp(1),
         selected: 0,
+        selectedByLearningState: noSelection,
         selectionState: 'implicitNoSelection',
         notLearned: 2,
         learning: 2,
@@ -185,6 +193,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
           statistics: {
             lastRepetitionBefore: convertDayToTimestamp(2),
             selected: 0,
+            selectedByLearningState: noSelection,
             selectionState: 'implicitNoSelection',
             notLearned: 1,
             learning: 0,
@@ -222,6 +231,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
           statistics: {
             lastRepetitionBefore: convertDayToTimestamp(6),
             selected: 0,
+            selectedByLearningState: noSelection,
             selectionState: 'implicitNoSelection',
             notLearned: 0,
             learning: 1,
@@ -259,6 +269,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
           statistics: {
             lastRepetitionBefore: convertDayToTimestamp(1),
             selected: 0,
+            selectedByLearningState: noSelection,
             selectionState: 'implicitNoSelection',
             notLearned: 1,
             learning: 1,
@@ -298,6 +309,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
       statistics: {
         lastRepetitionBefore: convertDayToTimestamp(2),
         selected: 0,
+        selectedByLearningState: noSelection,
         selectionState: 'implicitNoSelection',
         notLearned: 1,
         learning: 1,
@@ -311,6 +323,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
           statistics: {
             lastRepetitionBefore: convertDayToTimestamp(6),
             selected: 0,
+            selectedByLearningState: noSelection,
             selectionState: 'implicitNoSelection',
             notLearned: 0,
             learning: 0,
@@ -348,6 +361,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
           statistics: {
             lastRepetitionBefore: convertDayToTimestamp(2),
             selected: 0,
+            selectedByLearningState: noSelection,
             selectionState: 'implicitNoSelection',
             notLearned: 1,
             learning: 1,
@@ -385,6 +399,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
           statistics: {
             lastRepetitionBefore: convertDayToTimestamp(20),
             selected: 0,
+            selectedByLearningState: noSelection,
             selectionState: 'implicitNoSelection',
             notLearned: 0,
             learning: 0,
@@ -424,6 +439,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
       statistics: {
         lastRepetitionBefore: convertDayToTimestamp(1),
         selected: 0,
+        selectedByLearningState: noSelection,
         selectionState: 'implicitNoSelection',
         notLearned: 2,
         learning: 1,
@@ -437,6 +453,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
           statistics: {
             lastRepetitionBefore: convertDayToTimestamp(20),
             selected: 0,
+            selectedByLearningState: noSelection,
             selectionState: 'implicitNoSelection',
             notLearned: 0,
             learning: 0,
@@ -474,6 +491,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
           statistics: {
             lastRepetitionBefore: convertDayToTimestamp(4),
             selected: 0,
+            selectedByLearningState: noSelection,
             selectionState: 'implicitNoSelection',
             notLearned: 0,
             learning: 1,
@@ -511,6 +529,7 @@ const statisticsExampleTree: OverviewStatisticsTree = {
           statistics: {
             lastRepetitionBefore: convertDayToTimestamp(1),
             selected: 0,
+            selectedByLearningState: noSelection,
             selectionState: 'implicitNoSelection',
             notLearned: 2,
             learning: 0,
