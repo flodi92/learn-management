@@ -66,9 +66,10 @@ colon colored by `getStatisticsColor`.
 
 - The short form contains
   `${Math.round(mastery * 100)}%`, colored by the learning state, without
-  brackets or the state name, followed by
+  brackets or the state name, followed by `${numberOfRepetitions}x` (for
+  example `2x`) and
   `convertMillisecondsToShortHumanReadable(lastRepetitionBefore)` (for example
-  `10h`), or `neverTrainedShort` (`-`) if `lastRepetitionBefore` is infinite.
+  `10h`). The last repetition is omitted if `lastRepetitionBefore` is infinite.
 - The focused form contains
   `${learningState} (${Math.round(mastery * 100)}%)`, all colored by the
   learning state, followed by

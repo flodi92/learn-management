@@ -197,7 +197,7 @@ describe('formatStatistics', () => {
 
   it('shows only the colored mastery of a taskDescription when not focused', () => {
     expect(formatStatistics(taskDescription, false)).toBe(
-      `${forRepeat('95%')} 2d`,
+      `${forRepeat('95%')} 5x 2d`,
     );
   });
 

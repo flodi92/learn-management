@@ -113,9 +113,10 @@ const formatTaskDescriptionStatistics = (
   const color = learningStateColors[statistics.learningState];
   const mastery = formatPercent(statistics.mastery);
   if (!isFocused) {
+    const shortRepetitions = `${color(mastery)} ${statistics.numberOfRepetitions}x`;
     return Number.isFinite(statistics.lastRepetitionBefore)
-      ? `${color(mastery)} ${convertMillisecondsToShortHumanReadable(statistics.lastRepetitionBefore)}`
-      : color(mastery);
+      ? `${shortRepetitions} ${convertMillisecondsToShortHumanReadable(statistics.lastRepetitionBefore)}`
+      : shortRepetitions;
   }
 
   const repetitions = Number.isFinite(statistics.lastRepetitionBefore)
