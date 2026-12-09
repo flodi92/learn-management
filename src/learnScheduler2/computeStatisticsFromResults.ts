@@ -7,7 +7,7 @@ export const computeStatisticsFromResults = (
   results: TimedResult[],
   timestamp: number,
 ) => {
-  results = results
+  results = [...results]
     .sort((a, b) => b.timestamp - a.timestamp)
     .filter((result) => result.timestamp <= timestamp);
 

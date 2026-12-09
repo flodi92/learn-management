@@ -1,6 +1,6 @@
 import { Development } from './development/development';
 import { DevelopmentActions } from './development/development.actions';
-import { LearnScheduler } from './learnScheduler/learnScheduler';
+import { LearnScheduler } from './learnScheduler2/learnScheduler';
 import { Result, SaveDataBase, TaskDescription } from './model';
 import { Overview } from './overview/overview';
 import { TaskPresenter } from './userInterface/taskPresenter';

@@ -1,5 +1,4 @@
-import { getMastery } from '../../learnScheduler/learnScheduler.utils/getMastery';
-import { getRepetitions } from '../../learnScheduler/learnScheduler.utils/getRepetitions';
+import { groupBy } from 'lodash';
 import { TaskDescription, TimedResult } from '../../model';
 import {
   OverviewExamination,
@@ -9,6 +8,7 @@ import {
   TaskDescriptionStatisticsTuple,
   TaskDescriptionStatisticsTuples,
 } from './overview.computeStatistics.model';
+import { computeStatisticsFromResults } from '../../learnScheduler2/computeStatisticsFromResults';
 
 export const computeTaskDescriptionsStatistics = <TD extends TaskDescription>(
   idTaskDescriptionMapping: Record<string, TD>,
@@ -19,49 +19,47 @@ export const computeTaskDescriptionsStatistics = <TD extends TaskDescription>(
   TD,
   OverviewTaskDescriptionStatisticsItem
 > => {
-  // Results can refer to taskDescriptions that do not exist anymore, which have no label.
   const getConfusedLabel = (id: string) =>
     idTaskDescriptionMapping[id] ? getLabelFromId(id) : id;
 
-  return Array.from(
-    getRepetitions(timestamp, idTaskDescriptionMapping, results),
-    ([id, repetitions]) => {
-      const statisticsItem = getMastery(repetitions, timestamp);
-      const examinations = repetitions
-        .map(
-          (result) =>
-            ({
-              examinedBefore: timestamp - result.timestamp,
-              correctness: result.correctness,
-              wasConfusedWith: (result.wasConfusedWith ?? []).map(
-                getConfusedLabel,
-              ),
-              developmentResult: result,
-            }) satisfies OverviewExamination,
-        )
-        .reverse();
+  const resultsOfId = groupBy(results, (result) => result.id);
 
-      return [
+  return Object.entries(resultsOfId).map(([id, results]) => {
+    const statistics = computeStatisticsFromResults(results, timestamp);
+    const examinations = results
+      .sort((a, b) => b.timestamp - a.timestamp)
+      .map(
+        (result) =>
+          ({
+            examinedBefore: timestamp - result.timestamp,
+            correctness: result.correctness,
+            wasConfusedWith: (result.wasConfusedWith ?? []).map(
+              getConfusedLabel,
+            ),
+            developmentResult: result,
+          }) satisfies OverviewExamination,
+      );
+
+    return [
+      id,
+      idTaskDescriptionMapping[id],
+      {
         id,
-        idTaskDescriptionMapping[id],
-        {
-          id,
-          label: getLabelFromId(id),
-          mastery: statisticsItem.mastery,
-          lastRepetitionBefore:
-            statisticsItem.lastRepetition === undefined
-              ? Infinity
-              : timestamp - statisticsItem.lastRepetition,
-          numberOfRepetitions: statisticsItem.numberOfRepetitions,
-          learningState: statisticsItem.learningState,
-          lastMastery: statisticsItem.lastMastery,
-          lastCorrectness: statisticsItem.lastCorrectness,
-          examinations,
-        },
-      ] satisfies TaskDescriptionStatisticsTuple<
-        TD,
-        OverviewTaskDescriptionStatisticsItem
-      >;
-    },
-  );
+        label: getLabelFromId(id),
+        mastery: statistics.mastery,
+        lastRepetitionBefore:
+          statistics.lastRepetition === undefined
+            ? Infinity
+            : timestamp - statistics.lastRepetition,
+        numberOfRepetitions: statistics.numberOfRepetitions,
+        learningState: statistics.learningState,
+        lastMastery: statistics.lastMastery,
+        lastCorrectness: statistics.lastCorrectness,
+        examinations,
+      },
+    ] satisfies TaskDescriptionStatisticsTuple<
+      TD,
+      OverviewTaskDescriptionStatisticsItem
+    >;
+  });
 };

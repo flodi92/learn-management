@@ -24,7 +24,7 @@ export const assembleNextSession = <TD extends TaskDescription>({
 
   const statistics: TaskDescriptionWithStatistics[] = taskDescriptions.map(
     (description) => {
-      const resultsOfId = groupedResults[description.id];
+      const resultsOfId = groupedResults[description.id] ?? [];
       return {
         ...description,
         ...computeStatisticsFromResults(resultsOfId, timestamp),
