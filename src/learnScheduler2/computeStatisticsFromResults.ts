@@ -1,12 +1,15 @@
-import { last } from 'lodash';
-import { TimedResult, LearningState } from '../model';
+import { first } from 'lodash';
+import { LearningState, TimedResult } from '../model';
 import { convertTimestampToDay } from '../utils';
 import { getMastery } from './getMastery';
 
-export const getStatistics = (results: TimedResult[], timestamp: number) => {
+export const computeStatisticsFromResults = (
+  results: TimedResult[],
+  timestamp: number,
+) => {
   results = results
     .sort((a, b) => b.timestamp - a.timestamp)
-    .filter((result) => result.timestamp < timestamp);
+    .filter((result) => result.timestamp <= timestamp);
 
   const getMasteryTimestamp = (referenceTimestamp: number) =>
     getMastery(
@@ -18,11 +21,11 @@ export const getStatistics = (results: TimedResult[], timestamp: number) => {
 
   const mastery = getMasteryTimestamp(timestamp);
 
-  const lastRepetition = last(results)?.timestamp ?? 0;
+  const lastRepetition = first(results)?.timestamp;
 
-  const lastCorrectness = last(results)?.correctness;
+  const lastCorrectness = first(results)?.correctness;
 
-  const lastMastery = getMasteryTimestamp(lastRepetition);
+  const lastMastery = lastRepetition && getMasteryTimestamp(lastRepetition);
 
   const numberOfRepetitions = results.length;
 
@@ -31,7 +34,7 @@ export const getStatistics = (results: TimedResult[], timestamp: number) => {
       ? 'notLearned'
       : mastery > 0.7
         ? 'learned'
-        : lastMastery > 0.7
+        : (lastMastery ?? 0) > 0.7
           ? 'forRepeat'
           : 'learning';
 
@@ -42,8 +45,5 @@ export const getStatistics = (results: TimedResult[], timestamp: number) => {
     lastRepetition,
     numberOfRepetitions,
     learningState,
-    isLearned: true,
-    isDue: true,
-    stability: 2,
   };
 };

@@ -1,8 +1,9 @@
 import { groupBy } from 'lodash';
 import { TaskDescription, TimedResult } from '../model';
-import { getStatistics } from './getStatistics';
+import { computeStatisticsFromResults } from './computeStatisticsFromResults';
 import { convertToMap } from './learnScheduler.utils';
 import { prioritize } from './prioritize';
+import { TaskDescriptionWithStatistics } from './learnScheduler.model';
 
 interface AssembleNextSessionProps<TD extends TaskDescription> {
   count: number;
@@ -21,10 +22,15 @@ export const assembleNextSession = <TD extends TaskDescription>({
 
   const taskDescriptionWithIds = convertToMap(taskDescriptions);
 
-  const statistics = taskDescriptions.map((description) => {
-    const resultsOfId = groupedResults[description.id];
-    return { ...description, ...getStatistics(resultsOfId, timestamp) };
-  });
+  const statistics: TaskDescriptionWithStatistics[] = taskDescriptions.map(
+    (description) => {
+      const resultsOfId = groupedResults[description.id];
+      return {
+        ...description,
+        ...computeStatisticsFromResults(resultsOfId, timestamp),
+      };
+    },
+  );
 
   return prioritize(statistics, count).map(
     ({ id }) => taskDescriptionWithIds[id],

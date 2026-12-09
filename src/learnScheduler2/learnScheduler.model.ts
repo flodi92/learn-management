@@ -19,4 +19,8 @@ export type SchedulingState =
 export interface TaskDescriptionWithStatistics extends TaskDescription {
   mastery: number;
   learningState: LearningState;
+  lastMastery?: number;
+  lastCorrectness?: number;
+  lastRepetition?: number;
+  numberOfRepetitions: number;
 }
