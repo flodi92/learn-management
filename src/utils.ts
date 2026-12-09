@@ -13,13 +13,13 @@ export const convertTimestampToDay = (timestamp: number) =>
 export const convertDayToTimestamp = (day: number) => day * millisecondsPerDay;
 
 export const convertMillisecondsToHumanReadable = (milliseconds: number) => {
-  let value = Math.round(milliseconds / millisecondsPerDay);
+  let value = Math.floor(milliseconds / millisecondsPerDay);
   if (value > 0) return value === 1 ? `${value} day` : `${value} days`;
 
-  value = Math.round(milliseconds / millisecondsPerHour);
+  value = Math.floor(milliseconds / millisecondsPerHour);
   if (value > 0) return value === 1 ? `${value} hour` : `${value} hours`;
 
-  value = Math.round(milliseconds / millisecondsPerMinute);
+  value = Math.floor(milliseconds / millisecondsPerMinute);
   if (value > 0) return value === 1 ? `${value} minute` : `${value} minutes`;
 
   return 'less than a minute';
@@ -28,13 +28,13 @@ export const convertMillisecondsToHumanReadable = (milliseconds: number) => {
 export const convertMillisecondsToShortHumanReadable = (
   milliseconds: number,
 ) => {
-  let value = Math.round(milliseconds / millisecondsPerDay);
+  let value = Math.floor(milliseconds / millisecondsPerDay);
   if (value > 0) return `${value}d`;
 
-  value = Math.round(milliseconds / millisecondsPerHour);
+  value = Math.floor(milliseconds / millisecondsPerHour);
   if (value > 0) return `${value}h`;
 
-  value = Math.round(milliseconds / millisecondsPerMinute);
+  value = Math.floor(milliseconds / millisecondsPerMinute);
   if (value > 0) return `${value}m`;
 
   return '<1m';
