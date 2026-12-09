@@ -28,6 +28,7 @@ describe('developmentShiftAllDatesBackView', () => {
       shiftAllTimestampsBack,
       insertResult: vi.fn(),
       changeResultCorrectness: vi.fn(),
+      deleteResult: vi.fn(),
       changeResultTimestamp: vi.fn(),
     };
     actions = new DevelopmentActions(development, vi.fn());

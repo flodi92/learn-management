@@ -10,6 +10,7 @@ describe('developmentParseInput', () => {
     ['dt', { type: 'shiftAllDatesBack' }],
     ['dn', { type: 'insertResult' }],
     ['dc', { type: 'toggleCorrectness' }],
+    ['dx', { type: 'deleteResult' }],
     [
       'dg3d',
       {
@@ -66,7 +67,7 @@ describe('developmentParseInput', () => {
   it('rejects input that can never become a command', () => {
     [
       'x',
-      'dx',
+      'dy',
       'c3x',
       'd101%',
       'dt3',

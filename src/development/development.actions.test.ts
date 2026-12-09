@@ -18,6 +18,7 @@ describe('DevelopmentActions', () => {
       shiftAllTimestampsBack: vi.fn(),
       insertResult: vi.fn(),
       changeResultCorrectness: vi.fn(),
+      deleteResult: vi.fn(),
       changeResultTimestamp: vi.fn(),
     };
     reloadData = vi.fn();
@@ -102,6 +103,18 @@ describe('DevelopmentActions', () => {
       timestamp,
     );
     expect(changed).toEqual({ ...result, timestamp });
+  });
+
+  it('deletes the result', () => {
+    const changed = actions.executeResultCommand(result, {
+      type: 'deleteResult',
+    });
+    expect(development.deleteResult).toHaveBeenCalledWith(
+      'a',
+      result.timestamp,
+    );
+    expect(changed).toBeUndefined();
+    expect(reloadData).toHaveBeenCalled();
   });
 
   it('does not reload the data if the manipulation fails', () => {

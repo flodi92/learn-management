@@ -33,6 +33,7 @@ only active if a `Development` implementation is passed to `Starter` (see
 | `dg3d`   | question prompt, overview       | sets all timestamps back right away, without the extra view (also `dg2h`, `dg5m`)                     |
 | `dn`     | focused examination in overview | inserts a correct result with the same timestamp; on a focused task description: a correct result now |
 | `dc`     | focused examination in overview | toggles its correctness (above 0.5 becomes 0, otherwise 1)                                            |
+| `dx`     | focused examination in overview | deletes its result                                                                                    |
 | `d30%`   | focused examination in overview | sets its correctness to 30%                                                                           |
 | `d3d`    | focused examination in overview | moves it to 3 days before now (also `d2h`, `d4m`)                                                     |
 

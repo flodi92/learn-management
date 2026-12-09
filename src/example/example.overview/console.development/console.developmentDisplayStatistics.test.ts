@@ -48,6 +48,12 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
     insertResult: (id, timestamp, correctness) => {
       results.push({ id, timestamp, correctness });
     },
+    deleteResult: (id, timestamp) => {
+      const index = results.findLastIndex(
+        (result) => result.id === id && result.timestamp === timestamp,
+      );
+      results.splice(index, 1);
+    },
     changeResultCorrectness: (id, timestamp, correctness) => {
       results.findLast(
         (result) => result.id === id && result.timestamp === timestamp,
@@ -175,6 +181,16 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
     expect(examinations()).toEqual(['    > 4 days before: incorrect']);
   });
 
+  it('deletes the focused examination', () => {
+    start();
+    type('dn');
+    type('dx');
+    expect(results).toEqual([
+      { id: 'a', timestamp: daysBefore(4), correctness: 0.3 },
+    ]);
+    expect(examinations()).toEqual(['    > 4 days before: incorrect']);
+  });
+
   it('sets the correctness of the focused examination', () => {
     start();
     type('d80%');
@@ -294,7 +310,7 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
 
   it('ignores invalid input', () => {
     start();
-    type('dx');
+    type('dy');
     type('d101%');
     expect(results).toEqual([
       { id: 'a', timestamp: daysBefore(4), correctness: 0.3 },

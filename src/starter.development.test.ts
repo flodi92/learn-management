@@ -81,6 +81,7 @@ describe('Starter development', () => {
         shiftAllTimestampsBack,
         insertResult: vi.fn(),
         changeResultCorrectness: vi.fn(),
+        deleteResult: vi.fn(),
         changeResultTimestamp: vi.fn(),
       });
       const getStatistics = (statistics: OverviewRecursiveStatistics) =>

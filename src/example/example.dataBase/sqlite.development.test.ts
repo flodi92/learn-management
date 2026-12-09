@@ -92,9 +92,23 @@ describe('SQLiteDevelopment', () => {
     ]);
   });
 
+  it('deletes only the newest of results with equal id and timestamp', () => {
+    dataBase.saveData([
+      { id: 'a', timestamp: 1, correctness: 0 },
+      { id: 'a', timestamp: 1, correctness: 0.2 },
+      { id: 'b', timestamp: 1, correctness: 1 },
+    ]);
+    development.deleteResult('a', 1);
+    expect(dataBase.loadSaveData()).toStrictEqual([
+      { id: 'a', timestamp: 1, correctness: 0 },
+      { id: 'b', timestamp: 1, correctness: 1 },
+    ]);
+  });
+
   it('throws when no result matches the task description and timestamp', () => {
     dataBase.saveData([{ id: 'a', timestamp: 1, correctness: 1 }]);
     expect(() => development.changeResultCorrectness('a', 2, 0)).toThrow();
     expect(() => development.changeResultTimestamp('b', 1, 2)).toThrow();
+    expect(() => development.deleteResult('a', 2)).toThrow();
   });
 });

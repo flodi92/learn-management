@@ -5,6 +5,7 @@ export interface Development {
     timestamp: number,
     correctness: number,
   ): void;
+  deleteResult(taskDescriptionId: string, timestamp: number): void;
   changeResultCorrectness(
     taskDescriptionId: string,
     timestamp: number,

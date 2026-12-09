@@ -43,6 +43,9 @@ export class DevelopmentActions {
           timestamp: result.timestamp,
           correctness: developmentInsertedResultCorrectness,
         });
+      case 'deleteResult':
+        this.development.deleteResult(result.id, result.timestamp);
+        return undefined;
       case 'toggleCorrectness':
         return this.changeCorrectness(
           result,

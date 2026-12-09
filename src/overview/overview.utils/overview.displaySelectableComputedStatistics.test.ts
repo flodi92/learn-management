@@ -215,6 +215,7 @@ describe('OverviewDisplaySelectableComputedStatistics development', () => {
       shiftAllTimestampsBack: vi.fn(),
       insertResult: vi.fn(),
       changeResultCorrectness: vi.fn(),
+      deleteResult: vi.fn(),
       changeResultTimestamp: vi.fn(),
     },
     vi.fn(),

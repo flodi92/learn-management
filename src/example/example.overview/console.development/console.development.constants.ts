@@ -9,6 +9,7 @@ export const developmentFixedInputs: Partial<
   t: { type: 'shiftAllDatesBack' },
   n: { type: 'insertResult' },
   c: { type: 'toggleCorrectness' },
+  x: { type: 'deleteResult' },
 };
 
 export const developmentShiftAllDatesBackQuestion =
@@ -21,7 +22,7 @@ export const developmentInvalidTimespanMessage = 'Invalid timespan.';
 
 export const developmentHelpLines = [
   'development: dt sets all timestamps back (asks for the timespan), dg3d, dg2h or dg5m sets them back right away',
-  'development on a focused examination: dn inserts a correct one with the same time (on a focused taskDescription: now), dc toggles the correctness, d30% sets the correctness, d3d, d2h or d4m sets the time to that long before now',
+  'development on a focused examination: dn inserts a correct one with the same time (on a focused taskDescription: now), dc toggles the correctness, dx deletes the result, d30% sets the correctness, d3d, d2h or d4m sets the time to that long before now',
 ];
 
 export const developmentInputLabel = 'development input: ';

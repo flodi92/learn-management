@@ -10,6 +10,7 @@ describe('developmentHandleAnswer', () => {
       shiftAllTimestampsBack,
       insertResult: vi.fn(),
       changeResultCorrectness: vi.fn(),
+      deleteResult: vi.fn(),
       changeResultTimestamp: vi.fn(),
     } satisfies Development,
     vi.fn(),

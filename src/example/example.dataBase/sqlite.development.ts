@@ -26,6 +26,15 @@ export class SQLiteDevelopment implements Development {
       .run(taskDescriptionId, correctness, timestamp);
   }
 
+  deleteResult(taskDescriptionId: string, timestamp: number) {
+    const { changes } = this.db
+      .prepare(
+        'DELETE FROM results WHERE rowid = (SELECT max(rowid) FROM results WHERE id = ? AND timestamp = ?)',
+      )
+      .run(taskDescriptionId, timestamp);
+    this.assertResultWasFound(changes, taskDescriptionId, timestamp);
+  }
+
   changeResultCorrectness(
     taskDescriptionId: string,
     timestamp: number,

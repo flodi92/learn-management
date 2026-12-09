@@ -30,6 +30,8 @@ result's own taskDescription.
 - `shiftAllTimestampsBack(timespan)` subtracts the timespan in milliseconds
   from every timestamp.
 - `insertResult(taskDescriptionId, timestamp, correctness)` adds a result.
+- `deleteResult(taskDescriptionId, timestamp)` removes the result that has
+  this id and timestamp.
 - `changeResultCorrectness(taskDescriptionId, timestamp, correctness)` and
   `changeResultTimestamp(taskDescriptionId, timestamp, newTimestamp)` change
   the result that has this id and timestamp.
@@ -62,6 +64,7 @@ base. A failing manipulation does not reload.
     manipulate the newest of them, which is the one shown first.
   - `toggleCorrectness` sets the correctness to 0 if it is greater than
     `correctnessThreshold` (0.5, `utils.constants.ts`) and to 1 otherwise.
+  - `deleteResult` deletes the result and returns `undefined`.
   - `changeCorrectness` sets the given correctness.
   - `changeTimestamp` sets the timestamp to now minus `millisecondsBeforeNow`
     (not relative to the old timestamp).

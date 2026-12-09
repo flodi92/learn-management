@@ -32,6 +32,8 @@ text into a `ConsoleDevelopmentInput` or tells that it is `incomplete` or
     result.
   - `dc` toggles the correctness (greater than 0.5: incorrect, otherwise
     correct).
+  - `dx` deletes the result. The focus stays at the same line index, or moves
+    to the last line if that line does not exist anymore.
   - `d30%` sets the correctness to 0.3 (whole percent from 0 to 100).
   - `d3d`, `d2h`, `d4m` set the time of the result to that many days, hours or
     minutes before now.
