@@ -44,8 +44,10 @@ export const isOverviewTaskDescriptionStatisticsItem = (
   statistics: OverviewStatistics,
 ): statistics is OverviewTaskDescriptionStatisticsItem => 'id' in statistics;
 
+const formatPercent = (value: number) => `${Math.round(value * 100)}%`;
+
 const formatLabeledValue = (key: string, value: unknown) =>
-  `${camelCaseToWords(key)}: ${String(value)}`;
+  `${camelCaseToWords(key)}: ${key === 'lastMastery' && typeof value === 'number' ? formatPercent(value) : String(value)}`;
 
 const formatSelectionState = (
   selectionState: SelectionState,
@@ -89,7 +91,7 @@ const formatTaskDescriptionStatistics = (
   isFocused: boolean,
 ): string => {
   const color = learningStateColors[statistics.learningState];
-  const mastery = `${Math.round(statistics.mastery * 100)}%`;
+  const mastery = formatPercent(statistics.mastery);
   if (!isFocused) {
     return Number.isFinite(statistics.lastRepetitionBefore)
       ? `${color(mastery)} ${convertMillisecondsToShortHumanReadable(statistics.lastRepetitionBefore)}`

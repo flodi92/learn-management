@@ -162,7 +162,7 @@ describe('formatStatistics', () => {
 
   it('shows learning state, mastery and repetitions of a taskDescription when focused', () => {
     expect(formatStatistics(taskDescription, true)).toBe(
-      `${forRepeat('for repeat (95%)')} 5x 2 days before, last mastery: 0.5, last correctness: undefined`,
+      `${forRepeat('for repeat (95%)')} 5x 2 days before, last mastery: 50%, last correctness: undefined`,
     );
   });
 
