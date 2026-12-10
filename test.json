@@ -1,0 +1,72 @@
+[
+  {
+    "id": "/xyz/",
+    "correctness": 1,
+    "timestamp": 1796918045497
+  },
+  {
+    "id": "/xyz/",
+    "correctness": 1,
+    "timestamp": 1796918045497
+  },
+  {
+    "id": "/^xyz$/",
+    "correctness": 1,
+    "timestamp": 1796918229903
+  },
+  {
+    "id": "/^xyz$/",
+    "correctness": 1,
+    "timestamp": 1796918229903
+  },
+  {
+    "id": "/^xyz$/",
+    "correctness": 1,
+    "timestamp": 1796918229903
+  },
+  {
+    "id": "/^xyz/",
+    "correctness": 1,
+    "timestamp": 1796659300467
+  },
+  {
+    "id": "/xyz$/",
+    "correctness": 1,
+    "timestamp": 1796918523090
+  },
+  {
+    "id": "/^[xyz]$/",
+    "correctness": 1,
+    "timestamp": 1796832400096
+  },
+  {
+    "id": "/^[xyz]$/",
+    "correctness": 1,
+    "timestamp": 1796746016728
+  },
+  {
+    "id": "/^[xyz]$/",
+    "correctness": 1,
+    "timestamp": 1796659628296
+  },
+  {
+    "id": "/^[^xyz]$/",
+    "correctness": 1,
+    "timestamp": 1796832618606
+  },
+  {
+    "id": "/^[^xyz]$/",
+    "correctness": 1,
+    "timestamp": 1796314224936
+  },
+  {
+    "id": "/^x|y$/",
+    "correctness": 1,
+    "timestamp": 1796832663004
+  },
+  {
+    "id": "/^x|y$/",
+    "correctness": 1,
+    "timestamp": 1796746267277
+  }
+]
