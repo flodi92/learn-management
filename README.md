@@ -8,17 +8,38 @@ tasks.
 
 The core in `src/` is generic. Visualization, task subject and database are
 injected. `src/example/` shows one possible setup: regular expression tasks,
-a console interface and an SQLite database (`regExp.sqlite`).
+a console interface and an SQLite database (`regExp.sqlite`) or, alternatively,
+a JSON file.
 
 ## Getting started
 
 ```
 npm install
 npm run start-regExp     # learn regular expressions in the console
+npm run start-json -- -p my/path.json   # same, saving to a JSON file
 npm run start-overview   # console demo of the statistics overview
 npx vitest run           # tests
 npx tsc                  # type-check
 ```
+
+## Saving to a JSON file
+
+`npm run start-json` runs the regExp example with `JSONDataBase` and
+`JSONDevelopment` instead of the SQLite database. The file is given with `-p`
+(or `--path`, or as a bare path):
+
+```
+npm run start-json -- -p my/path.json
+```
+
+- If the file does not exist, it is created (the folder must already exist). If
+  it exists, its results are loaded and every answer is saved back into it.
+- Use the `--` before `-p`, otherwise npm may take `-p` as its own flag
+  (`--parseable`).
+- The file is a JSON array of results (`id`, `correctness`, `timestamp` and
+  optionally `wasConfusedWith`) in the order they were saved. The development
+  shortcuts below edit the same file.
+- It behaves like the SQLite setup, so only the storage differs.
 
 ## Development shortcuts
 
