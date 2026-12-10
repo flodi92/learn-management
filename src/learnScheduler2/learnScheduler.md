@@ -96,7 +96,7 @@ The learning state can have the following values.
 export const learningStates = [
   'notLearned', // not examined at all or examined long before without ever having learned
   'learning', // in progress of learning, should be repeated regularely until learned
-  'learned', // considered to be learned because the user had enough repetitions with correct results, however this is not final. The more time has spent the more likly it is for the learner to have forgotten and needing a repetition
+  'learned', // considered to be learned because the user had enough repetitions with correct results, however this is not final. The more time has spent the more likely it is for the learner to have forgotten and needing a repetition
   'forRepeat', // learned some time ago, no repetition since then, so unsure of having kept, should be repeated => if repeated incorrectly then again learned state
 ] as const;
 
@@ -106,43 +106,6 @@ export type LearningState = (typeof learningStates)[number];
 ### more statistics
 
 More statistics can be defined when ever necessary to find a good implementation strategy for the optimization targets.
-
-## Implementation strategy
-
-This paragraph is considered to define an implementation strategy for computing the former defined statistics and meeting the optimization targets for scheduling.
-
-### Computation of mastery
-
-@todo not yet described
-
-### Computation of learning state
-
-@todo not yet described
-
-### Scheduling stategies based on statistics
-
-@todo not yet described
-
-The following is just an example of the style to define the scheduling strategy. It should not be taken seriously and it should be replaced by a better definition.
-
-```md
-@ todo remove and find better description
-
-- if compared TaskDescription instances have different categories
-  - if one TaskDescription belongs to a category with no learning in progress and the other one's category has TaskDescriptions with learning in progress prefer the one with learning in progress
-- if compared TaskDescription instances categories have both instances for learning in progress
-  - and if the categories are similar
-    - take the one with higher relevance (smaller number)
-  - and if categories are not similar
-    - take the one with higher percentage of learning in progress instances
-- if compared TaskDescription instances categories have both not learning in progress
-  - and if the categories are similar
-    - take the one with higher relevance (smaller number)
-  - and if the categories are not similar
-    - take the one with higher percentage of not learned instances
-
-if category of TaskDescription has already learning in progress then prefer that
-```
 
 ## interface
 
@@ -157,7 +120,3 @@ The method nextSession requests a subset of the given TaskDescription instances 
 ### recordResults
 
 The method recordResults is invoked once a session is done. The parameter results maps each TaskDescription to the result of examining that task. The result can be understood as level of correctness. It is a number between 0 and 1.
-
-### get mastery
-
-Returns the current level of mastery for each of the given TaskDescription instances
