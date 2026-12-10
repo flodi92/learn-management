@@ -15,9 +15,10 @@ export interface TaskDescription {
 }
 export interface TaskDescriptionStatisticsItem {
   mastery: number;
-  lastRepetition?: number;
+  learningState: LearningState;
   lastMastery?: number;
   lastCorrectness?: number;
+  lastRepetition?: number;
   numberOfRepetitions: number;
 }
 

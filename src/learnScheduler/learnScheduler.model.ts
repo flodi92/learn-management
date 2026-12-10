@@ -1,4 +1,4 @@
-import { TaskDescription, LearningState } from '../model';
+import { TaskDescription, TaskDescriptionStatisticsItem } from '../model';
 
 export interface Priorization {
   scheduled: TaskDescriptionWithStatistics[];
@@ -16,11 +16,5 @@ export type SortingFunctionCreator = (
 export type SchedulingState =
   'toFewScheduled' | 'toMuchScheduled' | 'enoughScheduled';
 
-export interface TaskDescriptionWithStatistics extends TaskDescription {
-  mastery: number;
-  learningState: LearningState;
-  lastMastery?: number;
-  lastCorrectness?: number;
-  lastRepetition?: number;
-  numberOfRepetitions: number;
-}
+export interface TaskDescriptionWithStatistics
+  extends TaskDescription, TaskDescriptionStatisticsItem {}
