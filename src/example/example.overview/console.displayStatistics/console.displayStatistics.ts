@@ -55,6 +55,7 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
   private resolveDisplay?: () => void;
   private readonly showSelectionIndicators: boolean;
   private readonly taskDescriptionSelection: TaskDescriptionSelection;
+  private showFullHelp = false;
 
   constructor(
     private readonly formatStatistics: StatisticsFormatter<Statistics>,
@@ -177,28 +178,32 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
 
   protected render() {
     console.clear();
-    console.log(helpColor('↑/↓: move the focus'));
-    console.log(
-      helpColor(
-        '→: expand the focused entry and jump into it (on a statistics line: next group type)',
-      ),
-    );
-    console.log(
-      helpColor(
-        '←: jump to the parent entry and collapse its expansion (on a statistics line: previous group type)',
-      ),
-    );
-    if (this.showSelectionIndicators) {
+    if (this.showFullHelp) {
+      console.log(helpColor('↑/↓: move the focus'));
       console.log(
         helpColor(
-          'space: toggle the focused group or taskDescription selection',
+          '→: expand the focused entry and jump into it (on a statistics line: next group type)',
         ),
       );
+      console.log(
+        helpColor(
+          '←: jump to the parent entry and collapse its expansion (on a statistics line: previous group type)',
+        ),
+      );
+      if (this.showSelectionIndicators) {
+        console.log(
+          helpColor(
+            'space: toggle the focused group or taskDescription selection',
+          ),
+        );
+      }
+      console.log(helpColor('enter: quit or accept current selection'));
+      this.developmentGetHelpLines().forEach((line) =>
+        console.log(helpColor(line)),
+      );
+    } else {
+      console.log(helpColor('Write "m" to learn about possible commands.'));
     }
-    console.log(helpColor('enter: quit or accept current selection'));
-    this.developmentGetHelpLines().forEach((line) =>
-      console.log(helpColor(line)),
-    );
     console.log();
 
     for (const line of this.lines) {
@@ -403,6 +408,10 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
         break;
       case 'space':
         this.toggleFocusedSelection();
+        break;
+      case 'm':
+        this.showFullHelp = !this.showFullHelp;
+        this.render();
         break;
     }
   }

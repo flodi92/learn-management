@@ -65,6 +65,9 @@ describe('ConsoleDisplayStatistics', () => {
   });
 
   it('explains the keys', () => {
+    expect(output[0]).toContain('Write "m" to learn about possible commands.');
+    output = [];
+    process.stdin.emit('keypress', 'm', { name: 'm' });
     expect(output.slice(0, 4).join('\n')).toMatch(/↑\/↓.*\n.*→.*\n.*←.*\n.*q/);
   });
 
