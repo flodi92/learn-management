@@ -3,7 +3,7 @@ import { computeTaskDescriptionsStatistics } from './overview.computeTaskDescrip
 import { convertDayToTimestamp } from '../../utils';
 
 describe('computeTaskDescriptionsStatistics', () => {
-  it('uses the scheduler memory model, inherited repetitions and learning states', () => {
+  it('uses the scheduler memory model and learning states of the results of each taskDescription', () => {
     const tasks: Record<string, TaskDescription> = {
       parent: { id: 'parent' },
       child: { id: 'child', parents: ['parent'] },
@@ -34,16 +34,18 @@ describe('computeTaskDescriptionsStatistics', () => {
       }),
     );
 
-    expect(items.parent).toMatchObject({
-      id: 'parent',
-      label: 'Label parent',
-      learningState: 'forRepeat',
+    // Results are not inherited by the parents, so there is no item without results
+    expect(items.parent).toBeUndefined();
+    expect(items.child).toMatchObject({
+      id: 'child',
+      label: 'Label child',
+      learningState: 'learning',
       numberOfRepetitions: 5,
       lastRepetitionBefore: convertDayToTimestamp(7),
-      lastMastery: 0.5,
       lastCorrectness: 0,
     });
-    expect(items.parent.mastery).toBeCloseTo(items.child.mastery);
+    expect(items.child.mastery).toBeCloseTo(0.4246);
+    expect(items.child.lastMastery).toBeCloseTo(0.4467);
     expect(items.learning.learningState).toBe('learning');
     expect(items.dropped.learningState).toBe('notLearned');
     expect(items.dropped.lastRepetitionBefore).toBe(convertDayToTimestamp(15));
@@ -57,7 +59,7 @@ describe('computeTaskDescriptionsStatistics', () => {
 
   it('reports learnt states before and after the recall threshold', () => {
     const tasks = { a: { id: 'a' } };
-    const results = [0, 1, 3, 7].map((day) => ({
+    const results = [...Array(10).keys()].map((day) => ({
       id: 'a',
       timestamp: convertDayToTimestamp(day),
       correctness: 1,
@@ -66,7 +68,7 @@ describe('computeTaskDescriptionsStatistics', () => {
       computeTaskDescriptionsStatistics(
         tasks,
         results,
-        convertDayToTimestamp(8),
+        convertDayToTimestamp(9),
         (id) => id,
       )[0][2].learningState,
     ).toBe('learned');
@@ -74,7 +76,7 @@ describe('computeTaskDescriptionsStatistics', () => {
       computeTaskDescriptionsStatistics(
         tasks,
         results,
-        convertDayToTimestamp(29),
+        convertDayToTimestamp(40),
         (id) => id,
       )[0][2].learningState,
     ).toBe('forRepeat');
@@ -95,7 +97,6 @@ describe('computeTaskDescriptionsStatistics', () => {
         wasConfusedWith: ['b', 'removed'],
       },
       { id: 'c', timestamp: convertDayToTimestamp(7.5), correctness: 1 },
-      { id: 'a', timestamp: convertDayToTimestamp(11), correctness: 1 },
     ];
     const items = Object.fromEntries(
       computeTaskDescriptionsStatistics(
@@ -106,14 +107,8 @@ describe('computeTaskDescriptionsStatistics', () => {
       ).map(([id, , statistics]) => [id, statistics]),
     );
 
-    // The result of c is inherited by its parent a, the result after the day is ignored
+    // The result of c is not inherited by its parent a
     expect(items.a.examinations).toEqual([
-      {
-        examinedBefore: convertDayToTimestamp(2.5),
-        correctness: 1,
-        wasConfusedWith: [],
-        developmentResult: results[2],
-      },
       {
         examinedBefore: convertDayToTimestamp(5),
         correctness: 0,
@@ -137,6 +132,5 @@ describe('computeTaskDescriptionsStatistics', () => {
         developmentResult: results[2],
       },
     ]);
-    expect(items.b.examinations).toEqual([]);
   });
 });

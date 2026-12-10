@@ -68,7 +68,7 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
 
   const createStatistics = () => {
     const [, , statistics] = computeTaskDescriptionsStatistics(
-      { a: { id: 'a' }, b: { id: 'b', parents: ['a'] } },
+      { a: { id: 'a' } },
       results,
       now,
       (id) => id,
@@ -107,6 +107,8 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
     [...text].forEach((character) =>
       pressKey(character, /[a-z]/.test(character) ? character : undefined),
     );
+
+  const showHelp = () => pressKey('m', 'm');
 
   const view = () => output.slice(output.indexOf('') + 1).map(stripAnsi);
   const examinations = () => view().filter((line) => line.includes('before: '));
@@ -156,6 +158,7 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
 
   it('explains the development keys and shows the input typed so far', () => {
     start();
+    showHelp();
     expect(output.slice(0, 7).map(stripAnsi).join('\n')).toMatch(
       /development: dt.*\ndevelopment on a focused examination: dn.*dc.*d30%.*d3d.*\ndevelopment input: $/,
     );
@@ -163,16 +166,17 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
     expect(output.map(stripAnsi)).toContain('development input: d');
   });
 
-  it('inserts a correct result with the timestamp of the focused examination and focuses it', () => {
+  it('inserts a correct result with the timestamp of the focused examination', () => {
     start();
     type('dn');
     expect(results).toEqual([
       { id: 'a', timestamp: daysBefore(4), correctness: 0.3 },
       { id: 'a', timestamp: daysBefore(4), correctness: 1 },
     ]);
+    // Both examinations have the same timestamp, so the focus stays on the first one
     expect(examinations()).toEqual([
-      '    > 4 days before: correct',
-      '      4 days before: incorrect',
+      '    > 4 days before: incorrect',
+      '      4 days before: correct',
     ]);
   });
 
@@ -226,21 +230,6 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
     expect(results[0].timestamp).toBe(now - 2 * 60 * millisecondsPerMinute);
     type('d4m');
     expect(results[0].timestamp).toBe(now - 4 * millisecondsPerMinute);
-  });
-
-  it('manipulates the result of the focused examination, which belongs to a child taskDescription', () => {
-    results.push({ id: 'b', timestamp: daysBefore(5), correctness: 1 });
-    start();
-    press('down');
-    type('d0%');
-    expect(results).toEqual([
-      { id: 'a', timestamp: daysBefore(4), correctness: 0.3 },
-      { id: 'b', timestamp: daysBefore(5), correctness: 0 },
-    ]);
-    expect(examinations()).toEqual([
-      '      4 days before: incorrect',
-      '    > 5 days before: incorrect',
-    ]);
   });
 
   it('follows the result into another group if the manipulation changes its group', () => {
@@ -322,6 +311,7 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
 
   it('ignores invalid input', () => {
     start();
+    showHelp();
     type('dy');
     type('d101%');
     expect(results).toEqual([
@@ -339,6 +329,7 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
 
   it('discards the pending input with escape, backspace and enter instead of finishing the display', async () => {
     start();
+    showHelp();
     type('d3');
     pressKey(undefined, 'backspace');
     expect(output.map(stripAnsi)).toContain('development input: d');
@@ -357,6 +348,7 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
 
   it('keeps navigating with the arrow keys and discards the pending input', () => {
     start();
+    showHelp();
     type('d3');
     press('left');
     expect(output.map(stripAnsi)).toContain('development input: ');

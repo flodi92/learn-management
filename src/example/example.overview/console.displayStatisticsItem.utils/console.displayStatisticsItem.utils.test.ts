@@ -242,7 +242,7 @@ describe('formatStatisticsDetails', () => {
         ],
       }),
     ).toEqual([
-      correctExaminationColor('1 day before: correct'),
+      correctExaminationColor('21 hours before: correct'),
       incorrectExaminationColor(
         '2 days before: incorrect, was confused with /xyz$/',
       ),

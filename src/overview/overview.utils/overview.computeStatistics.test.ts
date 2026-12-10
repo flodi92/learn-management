@@ -12,12 +12,11 @@ const tasks: Record<string, TaskDescription> = {
   dropped: { id: 'dropped', categories: ['b'] },
 };
 const results: TimedResult[] = [
-  ...[0, 1, 3, 7].map((day) => ({
+  ...[...Array(10).keys()].map((day) => ({
     id: 'repeat',
     timestamp: convertDayToTimestamp(day),
     correctness: 1,
   })),
-  { id: 'repeat', timestamp: convertDayToTimestamp(8), correctness: 0 },
   { id: 'learning', timestamp: convertDayToTimestamp(14), correctness: 1 },
   { id: 'dropped', timestamp: convertDayToTimestamp(0), correctness: 1 },
 ];

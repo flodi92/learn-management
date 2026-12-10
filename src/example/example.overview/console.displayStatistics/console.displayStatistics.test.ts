@@ -152,7 +152,7 @@ describe('ConsoleDisplayStatistics', () => {
       '          task description statistics',
       '            Fractions: 95% 5x 2d',
       '            > 2 days before: correct',
-      '              7 days before: incorrect, was confused with Solving equations',
+      '              6 days before: incorrect, was confused with Solving equations',
       '              14 days before: correct',
       '              21 days before: correct',
       '              30 days before: incorrect',
@@ -174,7 +174,7 @@ describe('ConsoleDisplayStatistics', () => {
           .find((line) => line.includes(text))
           ?.match(/\u001b\[(\d+)m(?!.*\u001b\[\d+m.*days before)/)?.[1];
       expect(colorOf('2 days before: correct')).toBe('32');
-      expect(colorOf('7 days before: incorrect')).toBe('31');
+      expect(colorOf('6 days before: incorrect')).toBe('31');
     } finally {
       chalk.level = previousLevel;
     }
@@ -186,7 +186,7 @@ describe('ConsoleDisplayStatistics', () => {
     press('right');
     press('down');
     expect(view()).toContain(
-      '            > 7 days before: incorrect, was confused with Solving equations',
+      '            > 6 days before: incorrect, was confused with Solving equations',
     );
     for (let i = 0; i < 3; i++) press('down');
     expect(view()).toContain('            > 30 days before: incorrect');

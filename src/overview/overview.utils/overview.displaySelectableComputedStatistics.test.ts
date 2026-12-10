@@ -7,7 +7,7 @@ import {
   OverviewRecursiveStatistics,
   OverviewSelectionPath,
 } from '../overview.model';
-import { TaskDescription } from '../../model';
+import { TaskDescription, TimedResult } from '../../model';
 import { computeAggregatedStatistics } from './overview.computeAggregatedStatistics';
 import { computeStatistics } from './overview.computeStatistics';
 import { computeTaskDescriptionsStatistics } from './overview.computeTaskDescriptionsStatistics';
@@ -146,6 +146,13 @@ describe('OverviewDisplaySelectableComputedStatistics selectionState group toggl
     c: { id: 'c', categories: ['y'] },
   };
 
+  // Only taskDescriptions with results appear in the statistics
+  const results: TimedResult[] = Object.keys(tasks).map((id) => ({
+    id,
+    timestamp: 0,
+    correctness: 1,
+  }));
+
   const groupTypes: OverviewGroupType[] = ['category'];
   const optionalGroupTypes: OverviewGroupType[] = ['selectionState'];
 
@@ -159,7 +166,7 @@ describe('OverviewDisplaySelectableComputedStatistics selectionState group toggl
       (getSelectedIds, getGroupSelection) =>
         computeStatistics(
           tasks,
-          [],
+          results,
           0,
           (id) => id,
           groupTypes,

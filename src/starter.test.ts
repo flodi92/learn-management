@@ -15,7 +15,7 @@ describe('Starter', () => {
         { id: 'a', categories: ['category'] },
         { id: 'b', categories: ['category'] },
       ];
-      const saved = [0, 1, 3, 7].map((day) => ({
+      const saved = [...Array(10).keys()].map((day) => ({
         id: 'a',
         timestamp: convertDayToTimestamp(day),
         correctness: 1,
@@ -69,8 +69,8 @@ describe('Starter', () => {
       expect(presenter.start).toHaveBeenCalledWith(tasks);
       const statistics = overview.displayComputedStatistics.mock.calls[0][0];
       expect(statistics.statistics).toMatchObject({
-        selected: 2,
-        notLearned: 1,
+        selected: 1,
+        notLearned: 0,
         forRepeat: 1,
         learning: 0,
         learned: 0,
@@ -81,13 +81,11 @@ describe('Starter', () => {
         .getChildren('taskDescription');
       expect(children?.a.statistics).toMatchObject({
         learningState: 'forRepeat',
-        numberOfRepetitions: 4,
-        lastRepetitionBefore: convertDayToTimestamp(22),
+        numberOfRepetitions: 10,
+        lastRepetitionBefore: convertDayToTimestamp(20),
       });
-      expect(children?.b.statistics).toMatchObject({
-        learningState: 'notLearned',
-        numberOfRepetitions: 0,
-      });
+      // taskDescriptions without results have no statistics
+      expect(children?.b).toBeUndefined();
       expect(saveDataBase.saveData).toHaveBeenCalledWith([
         ...saved,
         { id: 'a', timestamp: convertDayToTimestamp(29), correctness: 0.8 },
