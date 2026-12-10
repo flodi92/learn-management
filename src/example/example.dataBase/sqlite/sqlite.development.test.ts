@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { millisecondsPerDay } from '../../utils.constants';
+import { millisecondsPerDay } from '../../../utils.constants';
 import { SQLiteDataBase } from './sqlite.dataBase';
 import { SQLiteDevelopment } from './sqlite.development';
 

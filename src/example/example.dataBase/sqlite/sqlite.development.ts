@@ -1,5 +1,5 @@
 import Database from 'better-sqlite3';
-import { Development } from '../../development/development';
+import { Development } from '../../../development/development';
 
 export class SQLiteDevelopment implements Development {
   private db: Database.Database;

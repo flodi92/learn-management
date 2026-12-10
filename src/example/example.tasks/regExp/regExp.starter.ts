@@ -1,8 +1,8 @@
 import { Starter } from '../../../starter';
 import { ConsoleOverview } from '../../example.overview/console.overview';
 import { RegExpTaskPresenter } from './regExp.taskPresenter/regExp.taskPresenter';
-import { SQLiteDataBase } from '../../example.dataBase/sqlite.dataBase';
-import { SQLiteDevelopment } from '../../example.dataBase/sqlite.development';
+import { SQLiteDataBase } from '../../example.dataBase/sqlite/sqlite.dataBase';
+import { SQLiteDevelopment } from '../../example.dataBase/sqlite/sqlite.development';
 import { taskDescriptions } from './regExp.tasks/regExp.taskDescriptions';
 import { RegExpTaskDescription } from './regExp.tasks/regExp.model';
 

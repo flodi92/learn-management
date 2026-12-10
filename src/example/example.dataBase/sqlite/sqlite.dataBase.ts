@@ -1,5 +1,5 @@
 import Database from 'better-sqlite3';
-import { SaveData, SaveDataBase, TimedResult } from '../../model';
+import { SaveData, SaveDataBase, TimedResult } from '../../../model';
 
 type ResultRow = Omit<TimedResult, 'wasConfusedWith'> & {
   wasConfusedWith: string | null;
