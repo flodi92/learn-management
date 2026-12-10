@@ -24,42 +24,45 @@ export const computeTaskDescriptionsStatistics = <TD extends TaskDescription>(
 
   const resultsOfId = groupBy(results, (result) => result.id);
 
-  return Object.entries(resultsOfId).map(([id, results]) => {
-    const statistics = computeStatisticsFromResults(results, timestamp);
-    const examinations = results
-      .sort((a, b) => b.timestamp - a.timestamp)
-      .map(
-        (result) =>
-          ({
-            examinedBefore: timestamp - result.timestamp,
-            correctness: result.correctness,
-            wasConfusedWith: (result.wasConfusedWith ?? []).map(
-              getConfusedLabel,
-            ),
-            developmentResult: result,
-          }) satisfies OverviewExamination,
-      );
+  return Object.entries(idTaskDescriptionMapping).map(
+    ([id, taskDescription]) => {
+      const results = resultsOfId[id] ?? [];
+      const statistics = computeStatisticsFromResults(results, timestamp);
+      const examinations = results
+        .sort((a, b) => b.timestamp - a.timestamp)
+        .map(
+          (result) =>
+            ({
+              examinedBefore: timestamp - result.timestamp,
+              correctness: result.correctness,
+              wasConfusedWith: (result.wasConfusedWith ?? []).map(
+                getConfusedLabel,
+              ),
+              developmentResult: result,
+            }) satisfies OverviewExamination,
+        );
 
-    return [
-      id,
-      idTaskDescriptionMapping[id],
-      {
+      return [
         id,
-        label: getLabelFromId(id),
-        mastery: statistics.mastery,
-        lastRepetitionBefore:
-          statistics.lastRepetition === undefined
-            ? Infinity
-            : timestamp - statistics.lastRepetition,
-        numberOfRepetitions: statistics.numberOfRepetitions,
-        learningState: statistics.learningState,
-        lastMastery: statistics.lastMastery,
-        lastCorrectness: statistics.lastCorrectness,
-        examinations,
-      },
-    ] satisfies TaskDescriptionStatisticsTuple<
-      TD,
-      OverviewTaskDescriptionStatisticsItem
-    >;
-  });
+        taskDescription,
+        {
+          id,
+          label: getLabelFromId(id),
+          mastery: statistics.mastery,
+          lastRepetitionBefore:
+            statistics.lastRepetition === undefined
+              ? Infinity
+              : timestamp - statistics.lastRepetition,
+          numberOfRepetitions: statistics.numberOfRepetitions,
+          learningState: statistics.learningState,
+          lastMastery: statistics.lastMastery,
+          lastCorrectness: statistics.lastCorrectness,
+          examinations,
+        },
+      ] satisfies TaskDescriptionStatisticsTuple<
+        TD,
+        OverviewTaskDescriptionStatisticsItem
+      >;
+    },
+  );
 };
