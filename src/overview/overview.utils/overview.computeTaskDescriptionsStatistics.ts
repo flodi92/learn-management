@@ -8,7 +8,7 @@ import {
   TaskDescriptionStatisticsTuple,
   TaskDescriptionStatisticsTuples,
 } from './overview.computeStatistics.model';
-import { computeStatisticsFromResults } from '../../learnScheduler2/computeStatisticsFromResults';
+import { computeStatisticsFromResults } from '../../learnScheduler/computeStatisticsFromResults';
 
 export const computeTaskDescriptionsStatistics = <TD extends TaskDescription>(
   idTaskDescriptionMapping: Record<string, TD>,
