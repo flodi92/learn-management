@@ -1,3 +1,5 @@
+import { first } from 'lodash';
+
 export interface MasteryResult {
   beforeDays: number;
   correctness: number; /* [0, 1] */
@@ -33,17 +35,21 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
   });
 
   let halfTime = enrichedResults.reduce(
-    (acc, { correctness, daysBetween, beforeDays }, idx) => {
+    (acc, { correctness, daysBetween, beforeDays }, idx, arr) => {
+      const beforeDaysOfFirst = first(arr)!.beforeDays;
       const a =
         daysBetween === undefined
-          ? 0.5
-          : daysBetween / (daysBetween + beforeDays);
+          ? 0
+          : daysBetween / (daysBetween + beforeDays - beforeDaysOfFirst);
 
       const b = 1 - a;
 
-      return (
-        (a * (daysBetween ?? 0) * correctness + b * acc) * (1 + a * correctness)
-      );
+      const iterationBonus =
+        daysBetween === undefined
+          ? 1 + 0.25 * correctness
+          : 1 + a * 0.5 * correctness;
+
+      return (a * (daysBetween ?? 0) * correctness + b * acc) * iterationBonus;
     },
     1,
   );
