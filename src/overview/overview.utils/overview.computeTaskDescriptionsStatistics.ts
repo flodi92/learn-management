@@ -48,22 +48,14 @@ export const computeTaskDescriptionsStatistics = <TD extends TaskDescription>(
         {
           id,
           label: getLabelFromId(id),
-          mastery: statistics.mastery,
           lastRepetitionBefore:
             statistics.lastRepetition === undefined
               ? Infinity
               : timestamp - statistics.lastRepetition,
-          numberOfRepetitions: statistics.numberOfRepetitions,
-          learningState: statistics.learningState,
-          lastMastery: statistics.lastMastery,
-          lastCorrectness: statistics.lastCorrectness,
-          halfTime: statistics.halfTime,
           examinations,
+          ...statistics,
         },
-      ] satisfies TaskDescriptionStatisticsTuple<
-        TD,
-        OverviewTaskDescriptionStatisticsItem
-      >;
+      ] satisfies TaskDescriptionStatisticsTuple<TD, object>;
     },
   );
 };

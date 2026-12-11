@@ -1,12 +1,11 @@
 import { first } from 'lodash';
 import { LearningState, TimedResult } from '../model';
 import { convertTimestampToDay } from '../utils';
-import { getMasteryAndHalftime } from './getMasteryAndHalftime';
 import {
-  correctnessThreshold,
   halfTimeDaysThresholdForRepeat,
   notLearnedThreshold,
 } from '../utils.constants';
+import { getMasteryAndHalftime } from './getMasteryAndHalftime';
 
 export const computeStatisticsFromResults = (
   results: TimedResult[],
@@ -24,7 +23,8 @@ export const computeStatisticsFromResults = (
       })),
     );
 
-  const { mastery, halfTime } = getMasteryTimestamp(timestamp);
+  const { mastery, halfTime, ...otherStatistics } =
+    getMasteryTimestamp(timestamp);
 
   const lastRepetition = first(results)?.timestamp;
 
@@ -38,11 +38,9 @@ export const computeStatisticsFromResults = (
   const learningState: LearningState =
     mastery < notLearnedThreshold
       ? 'notLearned'
-      : mastery <= correctnessThreshold &&
-          halfTime > halfTimeDaysThresholdForRepeat
+      : mastery <= 0.55 && halfTime > halfTimeDaysThresholdForRepeat
         ? 'forRepeat'
-        : mastery <= correctnessThreshold &&
-            halfTime <= halfTimeDaysThresholdForRepeat
+        : mastery <= 0.55 && halfTime <= halfTimeDaysThresholdForRepeat
           ? 'learning'
           : 'learned';
 
@@ -54,5 +52,6 @@ export const computeStatisticsFromResults = (
     numberOfRepetitions,
     learningState,
     halfTime,
+    ...otherStatistics,
   };
 };

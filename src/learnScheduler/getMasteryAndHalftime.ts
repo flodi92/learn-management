@@ -24,7 +24,7 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
     const daysBetween =
       earlier === undefined
         ? undefined
-        : earlier.beforeDays - current.beforeDays;
+        : Math.abs(earlier.beforeDays - current.beforeDays);
 
     return {
       ...current,
@@ -33,16 +33,19 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
   });
 
   let halfTime = enrichedResults.reduce(
-    (acc, { correctness, daysBetween }, idx) => {
-      if (daysBetween === undefined) {
-        return acc;
-      }
+    (acc, { correctness, daysBetween, beforeDays }, idx) => {
+      const a =
+        daysBetween === undefined
+          ? 0.5
+          : daysBetween / (daysBetween + beforeDays);
 
-      const weighedHalfTime = correctness * daysBetween;
+      const b = 1 - a;
 
-      return (weighedHalfTime * Math.pow(2, idx) + acc) / 2;
+      return (
+        (a * (daysBetween ?? 0) * correctness + b * acc) * (1 + a * correctness)
+      );
     },
-    0,
+    1,
   );
 
   halfTime = halfTime === 0 ? 1 : halfTime;
