@@ -27,6 +27,7 @@ export interface OverviewTaskDescriptionStatisticsItem extends Omit<
   learningState: LearningState;
   // All examinations counted in numberOfRepetitions, the most recent first.
   examinations: OverviewExamination[];
+  halfTime: number;
 }
 
 export type SelectionState =

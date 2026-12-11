@@ -57,6 +57,7 @@ export const computeTaskDescriptionsStatistics = <TD extends TaskDescription>(
           learningState: statistics.learningState,
           lastMastery: statistics.lastMastery,
           lastCorrectness: statistics.lastCorrectness,
+          halfTime: statistics.halfTime,
           examinations,
         },
       ] satisfies TaskDescriptionStatisticsTuple<

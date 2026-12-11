@@ -1,7 +1,12 @@
 import { first } from 'lodash';
 import { LearningState, TimedResult } from '../model';
 import { convertTimestampToDay } from '../utils';
-import { getMastery } from './getMastery';
+import { getMasteryAndHalftime } from './getMasteryAndHalftime';
+import {
+  correctnessThreshold,
+  halfTimeDaysThresholdForRepeat,
+  notLearnedThreshold,
+} from '../utils.constants';
 
 export const computeStatisticsFromResults = (
   results: TimedResult[],
@@ -12,31 +17,34 @@ export const computeStatisticsFromResults = (
     .filter((result) => result.timestamp <= timestamp);
 
   const getMasteryTimestamp = (referenceTimestamp: number) =>
-    getMastery(
+    getMasteryAndHalftime(
       results.map(({ timestamp, correctness }) => ({
         beforeDays: convertTimestampToDay(referenceTimestamp - timestamp),
         correctness,
       })),
     );
 
-  const mastery = getMasteryTimestamp(timestamp);
+  const { mastery, halfTime } = getMasteryTimestamp(timestamp);
 
   const lastRepetition = first(results)?.timestamp;
 
   const lastCorrectness = first(results)?.correctness;
 
-  const lastMastery = lastRepetition && getMasteryTimestamp(lastRepetition);
+  const lastMastery =
+    lastRepetition && getMasteryTimestamp(lastRepetition).mastery;
 
   const numberOfRepetitions = results.length;
 
   const learningState: LearningState =
-    mastery < 0.1
+    mastery < notLearnedThreshold
       ? 'notLearned'
-      : mastery > 0.7
-        ? 'learned'
-        : (lastMastery ?? 0) > 0.7
-          ? 'forRepeat'
-          : 'learning';
+      : mastery <= correctnessThreshold &&
+          halfTime > halfTimeDaysThresholdForRepeat
+        ? 'forRepeat'
+        : mastery <= correctnessThreshold &&
+            halfTime <= halfTimeDaysThresholdForRepeat
+          ? 'learning'
+          : 'learned';
 
   return {
     mastery,
@@ -45,5 +53,6 @@ export const computeStatisticsFromResults = (
     lastRepetition,
     numberOfRepetitions,
     learningState,
+    halfTime,
   };
 };
