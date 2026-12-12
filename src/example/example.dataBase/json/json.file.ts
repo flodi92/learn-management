@@ -1,14 +1,51 @@
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { SaveData } from '../../../model';
+import { SaveData, TimedResult } from '../../../model';
+import { flatMap, flatten, groupBy } from 'lodash';
+import { millisecondsPerDay } from '../../../utils.constants';
 
-// Results are kept in insertion order, like the rowid order of the sqlite table.
-export function readResults(path: string): SaveData {
+interface ResultOfRelativeTime extends Omit<TimedResult, 'timestamp'> {
+  daysBefore: number;
+}
+
+type GroupedResults = Record<string, ResultOfRelativeTime[]>;
+
+interface JSONSave {
+  referenceTimestamp: number;
+  groupedResults: GroupedResults;
+}
+
+export const readResults = (path: string): SaveData => {
   const content = readFileSync(path, 'utf-8');
-  return content.trim() === '' ? [] : JSON.parse(content);
-}
+  const jsonSave: JSONSave = content.trim() === '' ? [] : JSON.parse(content);
+  const resultsWithRelativeTime = flatten(flatMap(jsonSave.groupedResults));
 
-export function writeResults(path: string, results: SaveData): void {
+  return resultsWithRelativeTime.map(({ daysBefore, ...results }) => ({
+    timestamp: Math.round(
+      jsonSave.referenceTimestamp - daysBefore * millisecondsPerDay,
+    ),
+    ...results,
+  }));
+};
+
+export const writeResults = (path: string, results: SaveData): void => {
   const temporaryPath = `${path}.tmp`;
-  writeFileSync(temporaryPath, JSON.stringify(results, null, 2));
+
+  const referenceTimestamp = Date.now();
+  const resultsWithRelativeTime = results.map(({ timestamp, ...result }) => ({
+    daysBefore: Number(
+      ((referenceTimestamp - timestamp) / millisecondsPerDay).toFixed(5),
+    ),
+    ...result,
+  }));
+
+  const groupedResults: GroupedResults = groupBy(
+    resultsWithRelativeTime,
+    (result) => result.id,
+  );
+
+  writeFileSync(
+    temporaryPath,
+    JSON.stringify({ groupedResults, referenceTimestamp }, null, 2),
+  );
   renameSync(temporaryPath, path);
-}
+};

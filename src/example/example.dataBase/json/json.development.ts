@@ -63,7 +63,8 @@ export class JSONDevelopment implements Development {
   ): number {
     const index = results.findLastIndex(
       (result) =>
-        result.id === taskDescriptionId && result.timestamp === timestamp,
+        result.id === taskDescriptionId &&
+        Math.abs(result.timestamp - timestamp) < 100,
     );
     if (index === -1) {
       throw new Error(
