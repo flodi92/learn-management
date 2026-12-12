@@ -34,7 +34,7 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
     };
   });
 
-  let halfTime = enrichedResults.reduce(
+  const halfTime = enrichedResults.reduce(
     (acc, { correctness, daysBetween, beforeDays }, idx, arr) => {
       const beforeDaysOfFirst = first(arr)!.beforeDays;
       const a =
@@ -53,8 +53,6 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
     },
     0.8,
   );
-
-  halfTime = halfTime === 0 ? 1 : halfTime;
 
   const lastGoodRepetitionBeforeDays = enrichedResults.find(
     (result) => result.correctness > 0.5,
