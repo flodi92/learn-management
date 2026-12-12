@@ -1,0 +1,60 @@
+{
+  "/^xyz$/": {
+    "mastery": 0.75,
+    "halfTime": 3.05547,
+    "results": [
+      {
+        "daysBefore": 1.00052,
+        "id": "/^xyz$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 2.00044,
+        "id": "/^xyz$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 4.0004,
+        "id": "/^xyz$/",
+        "correctness": 1
+      }
+    ]
+  },
+  "/^xyz/": {
+    "mastery": 0.71,
+    "halfTime": 2.44437,
+    "results": [
+      {
+        "daysBefore": 1.00011,
+        "id": "/^xyz/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 2.00008,
+        "id": "/^xyz/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 4.00002,
+        "id": "/^xyz/",
+        "correctness": 0
+      }
+    ]
+  },
+  "/xyz/": {
+    "mastery": 0.65,
+    "halfTime": 1.87494,
+    "results": [
+      {
+        "daysBefore": 1.00068,
+        "id": "/xyz/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 2.00065,
+        "id": "/xyz/",
+        "correctness": 1
+      }
+    ]
+  }
+}
