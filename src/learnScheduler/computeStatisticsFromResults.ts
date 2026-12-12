@@ -23,7 +23,7 @@ export const computeStatisticsFromResults = (
       })),
     );
 
-  const { mastery, halfTime, ...otherStatistics } =
+  const { mastery, halfTimeDays, ...otherStatistics } =
     getMasteryTimestamp(timestamp);
 
   const lastRepetition = first(results)?.timestamp;
@@ -38,9 +38,9 @@ export const computeStatisticsFromResults = (
   const learningState: LearningState =
     mastery < notLearnedThreshold
       ? 'notLearned'
-      : mastery <= 0.55 && halfTime > halfTimeDaysThresholdForRepeat
+      : mastery <= 0.55 && halfTimeDays > halfTimeDaysThresholdForRepeat
         ? 'forRepeat'
-        : mastery <= 0.55 && halfTime <= halfTimeDaysThresholdForRepeat
+        : mastery <= 0.55 && halfTimeDays <= halfTimeDaysThresholdForRepeat
           ? 'learning'
           : 'learned';
 
@@ -51,7 +51,7 @@ export const computeStatisticsFromResults = (
     lastRepetition,
     numberOfRepetitions,
     learningState,
-    halfTime,
+    halfTimeDays,
     ...otherStatistics,
   };
 };

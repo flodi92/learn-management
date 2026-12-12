@@ -42,7 +42,7 @@ const computeSnapshotData = (data: DataWithGroupedResults): SnapshotData => {
       return acc;
     }
 
-    const { mastery, halfTime } = getMasteryAndHalftime(
+    const { mastery, halfTimeDays } = getMasteryAndHalftime(
       sortedByDaysBeforeAsc.map(({ daysBefore, correctness }) => ({
         beforeDays: daysBefore,
         correctness,
@@ -51,7 +51,7 @@ const computeSnapshotData = (data: DataWithGroupedResults): SnapshotData => {
 
     acc[id] = {
       mastery: Number(mastery.toFixed(2)),
-      halfTime: Number(halfTime.toFixed(5)),
+      halfTimeDays: Number(halfTimeDays.toFixed(5)),
       results: sortedByDaysBeforeAsc,
     };
 

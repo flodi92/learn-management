@@ -1,7 +1,7 @@
 {
   "/^(x|y)$/": {
     "mastery": 0.53,
-    "halfTime": 2.22222,
+    "halfTimeDays": 2.22222,
     "results": [
       {
         "daysBefore": 1.00099,
@@ -22,7 +22,7 @@
   },
   "/^[^xyz]$/": {
     "mastery": 0.65,
-    "halfTime": 1.87481,
+    "halfTimeDays": 1.87481,
     "results": [
       {
         "daysBefore": 0.00271,
@@ -38,7 +38,7 @@
   },
   "/^[xyz]$/": {
     "mastery": 0.75,
-    "halfTime": 3.05492,
+    "halfTimeDays": 3.05492,
     "results": [
       {
         "daysBefore": 1.00479,
@@ -59,7 +59,7 @@
   },
   "/^x*$/": {
     "mastery": 0.6,
-    "halfTime": 1.49994,
+    "halfTimeDays": 1.49994,
     "results": [
       {
         "daysBefore": 1.00013,
@@ -80,7 +80,7 @@
   },
   "/^xyz$/": {
     "mastery": 0.33,
-    "halfTime": 1,
+    "halfTimeDays": 1,
     "results": [
       {
         "daysBefore": 2.00628,
@@ -91,7 +91,7 @@
   },
   "/^xyz/": {
     "mastery": 0.65,
-    "halfTime": 1.87489,
+    "halfTimeDays": 1.87489,
     "results": [
       {
         "daysBefore": 1.00602,
@@ -107,7 +107,7 @@
   },
   "/^x|y$/": {
     "mastery": 0.25,
-    "halfTime": 0.33333,
+    "halfTimeDays": 0.33333,
     "results": [
       {
         "daysBefore": 1.00182,
@@ -128,7 +128,7 @@
   },
   "/xyz$/": {
     "mastery": 0.66,
-    "halfTime": 1.95293,
+    "halfTimeDays": 1.95293,
     "results": [
       {
         "daysBefore": 1.00527,
@@ -149,7 +149,7 @@
   },
   "/xyz/": {
     "mastery": 0.5,
-    "halfTime": 1,
+    "halfTimeDays": 1,
     "results": [
       {
         "daysBefore": 1.00656,

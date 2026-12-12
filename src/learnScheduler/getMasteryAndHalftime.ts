@@ -37,7 +37,7 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
 
   let console = '';
 
-  const halfTime = enrichedResults.reduce(
+  const halfTimeDays = enrichedResults.reduce(
     (
       acc,
       { correctness, beforeDays, daysBetween, nextCorrectness },
@@ -101,7 +101,7 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
   const mastery =
     lastGoodRepetitionBeforeDaysAtLeast1 === undefined
       ? 0
-      : converge0(halfTime, lastGoodRepetitionBeforeDaysAtLeast1);
+      : converge0(halfTimeDays, lastGoodRepetitionBeforeDaysAtLeast1);
 
-  return { mastery, halfTime, console };
+  return { mastery, halfTimeDays, console };
 };

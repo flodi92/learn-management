@@ -1,7 +1,7 @@
 {
   "/^xyz$/": {
     "mastery": 0.75,
-    "halfTime": 3.05547,
+    "halfTimeDays": 3.05547,
     "results": [
       {
         "daysBefore": 1.00052,
@@ -22,7 +22,7 @@
   },
   "/^xyz/": {
     "mastery": 0.6,
-    "halfTime": 1.49995,
+    "halfTimeDays": 1.49995,
     "results": [
       {
         "daysBefore": 1.00011,
@@ -43,7 +43,7 @@
   },
   "/xyz/": {
     "mastery": 0.65,
-    "halfTime": 1.87494,
+    "halfTimeDays": 1.87494,
     "results": [
       {
         "daysBefore": 1.00068,
