@@ -7,7 +7,8 @@
     "start-regExpOld": "tsx src/example/example.tasks/regExpOld/regExp.main.ts",
     "start-overview": "tsx src/example/example.overview/console.displayStatistics/console.displayStatistics.main.ts",
     "mastery-snapshots": "UPDATE_SNAPSHOTS=1 vitest run src/learnScheduler/getMasteryAndHalftime.snapshots.test.ts",
-    "new-mastery-snapshots": "tsx src/example/example.tasks/regExp/commands/newMasterySnapshots.ts"
+    "new-mastery-snapshots": "tsx src/example/example.tasks/regExp/commands/newMasterySnapshots.ts",
+    "open-mastery-snapshots": "tsx src/example/example.tasks/regExp/commands/openMasterySnapshots.ts"
   },
   "dependencies": {
     "better-sqlite3": "^13.0.3",
