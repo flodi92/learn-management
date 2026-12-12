@@ -34,5 +34,9 @@ export interface DataWithGroupedResults {
 }
 
 export interface SnapshotData {
-  [id: string]: ResultOfRelativeTime & { mastery: number; halfTime: number };
+  [id: string]: {
+    mastery: number;
+    halfTime: number;
+    results: ResultOfRelativeTime[];
+  };
 }

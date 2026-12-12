@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 
 import type {
   DataWithGroupedResults,
-  ResultOfRelativeTime,
   SnapshotData,
 } from './learnScheduler.model';
 import { getMasteryAndHalftime } from './getMasteryAndHalftime';
@@ -39,8 +38,7 @@ const computeSnapshotData = (data: DataWithGroupedResults): SnapshotData => {
       (a, b) => a.daysBefore - b.daysBefore,
     );
 
-    const latest = sortedByDaysBeforeAsc[0];
-    if (!latest) {
+    if (sortedByDaysBeforeAsc.length === 0) {
       return acc;
     }
 
@@ -51,11 +49,7 @@ const computeSnapshotData = (data: DataWithGroupedResults): SnapshotData => {
       })),
     );
 
-    acc[id] = {
-      ...(latest as ResultOfRelativeTime),
-      mastery,
-      halfTime,
-    };
+    acc[id] = { mastery, halfTime, results: sortedByDaysBeforeAsc };
 
     return acc;
   }, {});
