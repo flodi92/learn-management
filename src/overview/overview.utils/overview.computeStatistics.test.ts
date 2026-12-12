@@ -53,13 +53,8 @@ describe('computeStatistics with optional group types', () => {
   it('groups by the learning state of the task descriptions', () => {
     const groups = createStatistics().getChildren('learningState')!;
 
-    expect(Object.keys(groups).sort()).toEqual([
-      'forRepeat',
-      'learning',
-      'notLearned',
-    ]);
-    expect(groups.forRepeat.statistics).toMatchObject({ forRepeat: 1 });
-    expect(groups.learning.statistics).toMatchObject({ learning: 1 });
+    expect(Object.keys(groups).sort()).toEqual(['learning', 'notLearned']);
+    expect(groups.learning.statistics).toMatchObject({ learning: 2 });
     expect(groups.notLearned.statistics).toMatchObject({ notLearned: 1 });
   });
 
@@ -75,7 +70,7 @@ describe('computeStatistics with optional group types', () => {
     });
     expect(groups.notSelected.statistics).toMatchObject({
       selected: 0,
-      forRepeat: 1,
+      learning: 1,
       notLearned: 1,
     });
   });
@@ -153,6 +148,7 @@ describe('computeStatistics with optional group types', () => {
     const root = createStatistics();
 
     expect(root.getChildrenIds!([['learningState', 'learning']])).toEqual([
+      'repeat',
       'learning',
     ]);
     expect(

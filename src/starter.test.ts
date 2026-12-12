@@ -66,12 +66,14 @@ describe('Starter', () => {
       const presenter = new TestPresenter(tasks);
       const starter = new Starter(presenter, tasks, saveDataBase, overview);
       await expect(starter.start()).rejects.toBe(stop);
-      expect(presenter.start).toHaveBeenCalledWith(tasks);
+
+      const session = presenter.start.mock.calls[0][0];
+      expect(session.map(({ id }) => id).sort()).toEqual(['a', 'b']);
       const statistics = overview.displayComputedStatistics.mock.calls[0][0];
       expect(statistics.statistics).toMatchObject({
-        selected: 1,
-        notLearned: 0,
-        forRepeat: 1,
+        selected: 2,
+        notLearned: 2,
+        forRepeat: 0,
         learning: 0,
         learned: 0,
       });
@@ -80,15 +82,19 @@ describe('Starter', () => {
         ?.category.getChildren('relevance')?.[1]
         .getChildren('taskDescription');
       expect(children?.a.statistics).toMatchObject({
-        learningState: 'forRepeat',
+        learningState: 'notLearned',
         numberOfRepetitions: 10,
         lastRepetitionBefore: convertDayToTimestamp(20),
       });
-      // taskDescriptions without results have no statistics
-      expect(children?.b).toBeUndefined();
+      expect(children?.b.statistics).toMatchObject({
+        learningState: 'notLearned',
+        numberOfRepetitions: 0,
+        mastery: 0,
+        lastRepetitionBefore: Infinity,
+      });
       expect(saveDataBase.saveData).toHaveBeenCalledWith([
         ...saved,
-        { id: 'a', timestamp: convertDayToTimestamp(29), correctness: 0.8 },
+        { id: session[0].id, timestamp: convertDayToTimestamp(29), correctness: 0.8 },
       ]);
     } finally {
       vi.useRealTimers();
