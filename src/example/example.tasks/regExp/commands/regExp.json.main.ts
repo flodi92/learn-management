@@ -1,4 +1,4 @@
-import { RegExpStarter } from './regExp.json.starter';
+import { RegExpStarter } from '../regExp.json.starter';
 
 // Accepts `-p <path>`, `--path <path>` or a bare `<path>`.
 const args = process.argv.slice(2);

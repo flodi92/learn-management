@@ -1,4 +1,8 @@
-import { TaskDescription, TaskDescriptionStatisticsItem } from '../model';
+import {
+  TaskDescription,
+  TaskDescriptionStatisticsItem,
+  TimedResult,
+} from '../model';
 
 export interface Priorization {
   scheduled: TaskDescriptionWithStatistics[];
@@ -18,3 +22,17 @@ export type SchedulingState =
 
 export interface TaskDescriptionWithStatistics
   extends TaskDescription, TaskDescriptionStatisticsItem {}
+
+export interface ResultOfRelativeTime extends Omit<TimedResult, 'timestamp'> {
+  daysBefore: number;
+}
+
+export type GroupedResults = Record<string, ResultOfRelativeTime[]>;
+
+export interface DataWithGroupedResults {
+  groupedResults: GroupedResults;
+}
+
+export interface SnapshotData {
+  [id: string]: ResultOfRelativeTime & { mastery: number; halfTime: number };
+}

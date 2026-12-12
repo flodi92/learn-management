@@ -2,16 +2,13 @@ import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { SaveData, TimedResult } from '../../../model';
 import { flatMap, flatten, groupBy } from 'lodash';
 import { millisecondsPerDay } from '../../../utils.constants';
+import {
+  DataWithGroupedResults,
+  GroupedResults,
+} from '../../../learnScheduler/learnScheduler.model';
 
-interface ResultOfRelativeTime extends Omit<TimedResult, 'timestamp'> {
-  daysBefore: number;
-}
-
-type GroupedResults = Record<string, ResultOfRelativeTime[]>;
-
-interface JSONSave {
+interface JSONSave extends DataWithGroupedResults {
   referenceTimestamp: number;
-  groupedResults: GroupedResults;
 }
 
 export const readResults = (path: string): SaveData => {

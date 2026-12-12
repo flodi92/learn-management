@@ -1,0 +1,27 @@
+{
+  "groupedResults": {
+    "/xyz/": [
+      {
+        "daysBefore": 3.04719,
+        "id": "/xyz/",
+        "correctness": 0
+      },
+      {
+        "daysBefore": 6.04703,
+        "id": "/xyz/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 9.04651,
+        "id": "/xyz/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 15.02325,
+        "id": "/xyz/",
+        "correctness": 1
+      }
+    ]
+  },
+  "referenceTimestamp": 1797071370023
+}
