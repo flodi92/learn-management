@@ -31,20 +31,31 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
     return {
       ...current,
       daysBetween,
+      nextCorrectness: earlier === undefined ? undefined : earlier.correctness,
     };
   });
 
+  let console = '';
+
   const halfTime = enrichedResults.reduce(
-    (acc, { correctness, daysBetween, beforeDays }, idx, arr) => {
+    (
+      acc,
+      { correctness, beforeDays, daysBetween, nextCorrectness },
+      _,
+      arr,
+    ) => {
       const beforeDaysOfFirst = first(arr)!.beforeDays;
+
       const quotientA =
         daysBetween === undefined
           ? 0
           : daysBetween + beforeDays - beforeDaysOfFirst;
       const a =
-        daysBetween === undefined || quotientA === 0
+        daysBetween === undefined ||
+        nextCorrectness === undefined ||
+        quotientA === 0
           ? 0
-          : daysBetween / quotientA;
+          : (daysBetween * nextCorrectness) / quotientA;
 
       const b = 1 - a;
 
@@ -53,7 +64,27 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
           ? 1 + 0.25 * correctness
           : 1 + a * 0.5 * correctness;
 
-      return (a * (daysBetween ?? 0) * correctness + b * acc) * iterationBonus;
+      const buffer =
+        (a * (daysBetween ?? 0) * correctness + b * acc) * iterationBonus;
+
+      // console +=
+      //   '\n' +
+      //   JSON.stringify(
+      //     Object.fromEntries(
+      //       Object.entries({
+      //         correctness,
+      //         daysBetween,
+      //         beforeDays,
+      //         iterationBonus,
+      //         a,
+      //         b,
+      //         acc,
+      //         buffer,
+      //       }).map(([key, value]) => [key, Number(value?.toFixed(4))]),
+      //     ),
+      //   );
+
+      return buffer;
     },
     0.8,
   );
@@ -72,5 +103,5 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
       ? 0
       : converge0(halfTime, lastGoodRepetitionBeforeDaysAtLeast1);
 
-  return { mastery, halfTime };
+  return { mastery, halfTime, console };
 };

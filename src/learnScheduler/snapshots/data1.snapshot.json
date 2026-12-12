@@ -58,8 +58,8 @@
     ]
   },
   "/^x*$/": {
-    "mastery": 0.71,
-    "halfTime": 2.44438,
+    "mastery": 0.6,
+    "halfTime": 1.49994,
     "results": [
       {
         "daysBefore": 1.00013,
@@ -106,8 +106,8 @@
     ]
   },
   "/^x|y$/": {
-    "mastery": 0.38,
-    "halfTime": 0.62495,
+    "mastery": 0.25,
+    "halfTime": 0.33333,
     "results": [
       {
         "daysBefore": 1.00182,
