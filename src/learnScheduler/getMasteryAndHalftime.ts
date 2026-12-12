@@ -37,10 +37,14 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
   const halfTime = enrichedResults.reduce(
     (acc, { correctness, daysBetween, beforeDays }, idx, arr) => {
       const beforeDaysOfFirst = first(arr)!.beforeDays;
-      const a =
+      const quotientA =
         daysBetween === undefined
           ? 0
-          : daysBetween / (daysBetween + beforeDays - beforeDaysOfFirst);
+          : daysBetween + beforeDays - beforeDaysOfFirst;
+      const a =
+        daysBetween === undefined || quotientA === 0
+          ? 0
+          : daysBetween / quotientA;
 
       const b = 1 - a;
 
