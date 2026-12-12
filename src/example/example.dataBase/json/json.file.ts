@@ -1,11 +1,11 @@
-import { readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { SaveData, TimedResult } from '../../../model';
 import { flatMap, flatten, groupBy } from 'lodash';
-import { millisecondsPerDay } from '../../../utils.constants';
+import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import {
   DataWithGroupedResults,
   GroupedResults,
 } from '../../../learnScheduler/learnScheduler.model';
+import { SaveData } from '../../../model';
+import { millisecondsPerDay } from '../../../utils.constants';
 
 interface JSONSave extends DataWithGroupedResults {
   referenceTimestamp: number;
