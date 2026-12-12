@@ -58,6 +58,7 @@ const taskDescription: OverviewTaskDescriptionStatisticsItem = {
   lastMastery: 0.5,
   lastCorrectness: undefined,
   examinations: [],
+  halfTimeDays: 0.33333,
 };
 
 describe('camelCaseToWords', () => {
@@ -197,13 +198,13 @@ describe('formatStatistics', () => {
 
   it('shows only the colored mastery of a taskDescription when not focused', () => {
     expect(formatStatistics(taskDescription, false)).toBe(
-      `${forRepeat('95%')} 5x 2d`,
+      `${forRepeat('95%')} 5x 2d ht=0.3d`,
     );
   });
 
   it('shows learning state, mastery and repetitions of a taskDescription when focused', () => {
     expect(formatStatistics(taskDescription, true)).toBe(
-      `${forRepeat('for repeat (95%)')} 5x 2 days before, last mastery: 50%, last correctness: undefined`,
+      `${forRepeat('for repeat (95%)')} 5x 2 days before, half time: 0.3 days, last mastery: 50%, last correctness: undefined`,
     );
   });
 

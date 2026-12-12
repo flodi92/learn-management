@@ -70,12 +70,16 @@ colon colored by `getStatisticsColor`.
   example `2x`) and
   `convertMillisecondsToShortHumanReadable(lastRepetitionBefore)` (for example
   `10h`). The last repetition is omitted if `lastRepetitionBefore` is infinite.
+  Finally, the short form appends the rounded half-time in days as
+  `ht=${Number(halfTimeDays.toFixed(1))}d` (for example `ht=0.3d`).
 - The focused form contains
   `${learningState} (${Math.round(mastery * 100)}%)`, all colored by the
   learning state, followed by
   `${numberOfRepetitions}x ${convertMillisecondsToHumanReadable(lastRepetitionBefore)} before`.
   If `lastRepetitionBefore` is infinite, only `${numberOfRepetitions}x` is
-  shown. Other values, such as `lastMastery` and `lastCorrectness`, are
+  shown. Then it shows `half time: ${Number(halfTimeDays.toFixed(1))} days`
+  (`day` for a value of `1`). Other values, such as `lastMastery` and
+  `lastCorrectness`, are
   appended as `name: value`, with camel-case names transformed into separate
   words, for example `last mastery: 0.5`.
 - `examinations` is not part of the focused form. Instead

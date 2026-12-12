@@ -31,6 +31,7 @@ const summarizedTaskDescriptionKeys = new Set<string>([
   'numberOfRepetitions',
   'learningState',
   'examinations',
+  'halfTimeDays',
 ]);
 
 export const isCamelCaseKey = (text: string) => /^[a-z][a-zA-Z\d]*$/.test(text);
@@ -113,11 +114,31 @@ const formatTaskDescriptionStatistics = (
   const color = learningStateColors[statistics.learningState];
   const mastery = formatPercent(statistics.mastery);
   if (!isFocused) {
-    const shortRepetitions = `${color(mastery)} ${statistics.numberOfRepetitions}x`;
-    return Number.isFinite(statistics.lastRepetitionBefore)
-      ? `${shortRepetitions} ${convertMillisecondsToShortHumanReadable(statistics.lastRepetitionBefore)}`
-      : shortRepetitions;
+    const shortHalfTimeDays = Number.isFinite(statistics.halfTimeDays)
+      ? Number(statistics.halfTimeDays.toFixed(1))
+      : undefined;
+    const halfTimeDaysText =
+      shortHalfTimeDays === undefined ? undefined : `ht=${shortHalfTimeDays}d`;
+    const lastRepetitionText = Number.isFinite(statistics.lastRepetitionBefore)
+      ? convertMillisecondsToShortHumanReadable(statistics.lastRepetitionBefore)
+      : undefined;
+    return [
+      color(mastery),
+      `${statistics.numberOfRepetitions}x`,
+      lastRepetitionText,
+      halfTimeDaysText,
+    ]
+      .filter(Boolean)
+      .join(' ');
   }
+
+  const halfTimeDays = Number.isFinite(statistics.halfTimeDays)
+    ? Number(statistics.halfTimeDays.toFixed(1))
+    : undefined;
+  const halfTimeText =
+    halfTimeDays === undefined
+      ? undefined
+      : `half time: ${halfTimeDays} ${halfTimeDays === 1 ? 'day' : 'days'}`;
 
   const repetitions = Number.isFinite(statistics.lastRepetitionBefore)
     ? `${statistics.numberOfRepetitions}x ${convertMillisecondsToHumanReadable(statistics.lastRepetitionBefore)} before`
@@ -129,7 +150,7 @@ const formatTaskDescriptionStatistics = (
   const otherValues = Object.entries(statistics)
     .filter(([key]) => !summarizedTaskDescriptionKeys.has(key))
     .map(([key, value]) => formatLabeledValue(key, value));
-  return [summary, ...otherValues].join(', ');
+  return [summary, halfTimeText, ...otherValues].filter(Boolean).join(', ');
 };
 
 export const formatStatistics = (

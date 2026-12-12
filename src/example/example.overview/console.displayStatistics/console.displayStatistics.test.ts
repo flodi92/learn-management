@@ -124,8 +124,8 @@ describe('ConsoleDisplayStatistics', () => {
     expect(view().slice(4, 8)).toEqual([
       '        1:     0 0 2 0 Σ 2 2d',
       '          task description statistics',
-      '          > Fractions: learned (95%) 5x 2 days before',
-      '            Solving equations: 90% 4x 3d',
+      '          > Fractions: learned (95%) 5x 2 days before, half time: 0.3 days',
+      '            Solving equations: 90% 4x 3d ht=1d',
     ]);
   });
 
@@ -140,7 +140,7 @@ describe('ConsoleDisplayStatistics', () => {
     press('space');
     expect(view()).toEqual(before);
     expect(view()).toContain(
-      '          > Solving equations: learned (90%) 4x 3 days before',
+      '          > Solving equations: learned (90%) 4x 3 days before, half time: 1 day',
     );
   });
 
@@ -150,13 +150,13 @@ describe('ConsoleDisplayStatistics', () => {
     press('right');
     expect(view().slice(5, 14)).toEqual([
       '          task description statistics',
-      '            Fractions: 95% 5x 2d',
+      '            Fractions: 95% 5x 2d ht=0.3d',
       '            > 2 days before: correct',
       '              6 days before: incorrect, was confused with Solving equations',
       '              14 days before: correct',
       '              21 days before: correct',
       '              30 days before: incorrect',
-      '            Solving equations: 90% 4x 3d',
+      '            Solving equations: 90% 4x 3d ht=1d',
       '        3:     1 0 1 0 Σ 2 1d',
     ]);
   });
@@ -192,7 +192,7 @@ describe('ConsoleDisplayStatistics', () => {
     expect(view()).toContain('            > 30 days before: incorrect');
     press('down');
     expect(view()).toContain(
-      '          > Solving equations: learned (90%) 4x 3 days before',
+      '          > Solving equations: learned (90%) 4x 3 days before, half time: 1 day',
     );
     press('up');
     expect(view()).toContain('            > 30 days before: incorrect');
@@ -217,7 +217,7 @@ describe('ConsoleDisplayStatistics', () => {
     press('left');
     expect(view().join('\n')).not.toContain('days before: ');
     expect(view()).toContain(
-      '          > Fractions: learned (95%) 5x 2 days before',
+      '          > Fractions: learned (95%) 5x 2 days before, half time: 0.3 days',
     );
     expect(view()).toContain('          task description statistics');
   });
