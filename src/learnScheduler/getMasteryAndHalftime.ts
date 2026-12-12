@@ -5,8 +5,8 @@ export interface MasteryResult {
   correctness: number; /* [0, 1] */
 }
 
-const converge0 = (halfTime: number, val: number) =>
-  halfTime / (val + halfTime);
+const converge0 = (halfValue: number, val: number) =>
+  halfValue / (val + halfValue);
 
 export const getMasteryAndHalftime = (results: MasteryResult[]) => {
   results.forEach((result) => {
@@ -51,7 +51,7 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
 
       return (a * (daysBetween ?? 0) * correctness + b * acc) * iterationBonus;
     },
-    1,
+    0.8,
   );
 
   halfTime = halfTime === 0 ? 1 : halfTime;
@@ -60,10 +60,15 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
     (result) => result.correctness > 0.5,
   )?.beforeDays;
 
-  const mastery =
+  const lastGoodRepetitionBeforeDaysAtLeast1 =
     lastGoodRepetitionBeforeDays === undefined
+      ? undefined
+      : Math.max(1, lastGoodRepetitionBeforeDays);
+
+  const mastery =
+    lastGoodRepetitionBeforeDaysAtLeast1 === undefined
       ? 0
-      : converge0(halfTime, lastGoodRepetitionBeforeDays);
+      : converge0(halfTime, lastGoodRepetitionBeforeDaysAtLeast1);
 
   return { mastery, halfTime };
 };
