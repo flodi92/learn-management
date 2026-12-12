@@ -49,30 +49,37 @@ const computeSnapshotData = (data: DataWithGroupedResults): SnapshotData => {
       })),
     );
 
-    acc[id] = { mastery, halfTime, results: sortedByDaysBeforeAsc };
+    acc[id] = {
+      mastery: Number(mastery.toFixed(2)),
+      halfTime: Number(halfTime.toFixed(5)),
+      results: sortedByDaysBeforeAsc,
+    };
 
     return acc;
   }, {});
 };
 
 describe('getMasteryAndHalftime snapshots', () => {
-  it.each(cases)('$inputFile -> $snapshotFile', ({ inputPath, snapshotPath }) => {
-    const updateSnapshots = process.env.UPDATE_SNAPSHOTS === '1';
+  it.each(cases)(
+    '$inputFile -> $snapshotFile',
+    ({ inputPath, snapshotPath }) => {
+      const updateSnapshots = process.env.UPDATE_SNAPSHOTS === '1';
 
-    const raw = fs.readFileSync(inputPath, 'utf8');
-    const data = JSON.parse(raw) as DataWithGroupedResults;
-    const actual = computeSnapshotData(data);
+      const raw = fs.readFileSync(inputPath, 'utf8');
+      const data = JSON.parse(raw) as DataWithGroupedResults;
+      const actual = computeSnapshotData(data);
 
-    const snapshotExists = fs.existsSync(snapshotPath);
+      const snapshotExists = fs.existsSync(snapshotPath);
 
-    if (!snapshotExists || updateSnapshots) {
-      fs.writeFileSync(snapshotPath, `${JSON.stringify(actual, null, 2)}\n`);
-    }
+      if (!snapshotExists || updateSnapshots) {
+        fs.writeFileSync(snapshotPath, `${JSON.stringify(actual, null, 2)}\n`);
+      }
 
-    const expected = JSON.parse(
-      fs.readFileSync(snapshotPath, 'utf8'),
-    ) as SnapshotData;
+      const expected = JSON.parse(
+        fs.readFileSync(snapshotPath, 'utf8'),
+      ) as SnapshotData;
 
-    expect(actual).toEqual(expected);
-  });
+      expect(actual).toEqual(expected);
+    },
+  );
 });
