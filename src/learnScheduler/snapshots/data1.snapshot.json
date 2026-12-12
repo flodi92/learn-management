@@ -1,25 +1,158 @@
 {
-  "/xyz/": {
-    "mastery": 0.5,
-    "halfTime": 6.12546,
+  "/^(x|y)$/": {
+    "mastery": 0.53,
+    "halfTime": 2.22222,
     "results": [
       {
-        "daysBefore": 3.04719,
-        "id": "/xyz/",
+        "daysBefore": 1.00099,
+        "id": "/^(x|y)$/",
         "correctness": 0
       },
       {
-        "daysBefore": 6.04703,
-        "id": "/xyz/",
+        "daysBefore": 2.00094,
+        "id": "/^(x|y)$/",
         "correctness": 1
       },
       {
-        "daysBefore": 9.04651,
-        "id": "/xyz/",
+        "daysBefore": 4.00091,
+        "id": "/^(x|y)$/",
+        "correctness": 1
+      }
+    ]
+  },
+  "/^[^xyz]$/": {
+    "mastery": 0.65,
+    "halfTime": 1.87481,
+    "results": [
+      {
+        "daysBefore": 0.00271,
+        "id": "/^[^xyz]$/",
         "correctness": 1
       },
       {
-        "daysBefore": 15.02325,
+        "daysBefore": 1.00261,
+        "id": "/^[^xyz]$/",
+        "correctness": 1
+      }
+    ]
+  },
+  "/^[xyz]$/": {
+    "mastery": 0.75,
+    "halfTime": 3.05492,
+    "results": [
+      {
+        "daysBefore": 1.00479,
+        "id": "/^[xyz]$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 2.00445,
+        "id": "/^[xyz]$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 4.00407,
+        "id": "/^[xyz]$/",
+        "correctness": 1
+      }
+    ]
+  },
+  "/^x*$/": {
+    "mastery": 0.71,
+    "halfTime": 2.44438,
+    "results": [
+      {
+        "daysBefore": 1.00013,
+        "id": "/^x*$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 2.00009,
+        "id": "/^x*$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 4.00004,
+        "id": "/^x*$/",
+        "correctness": 0
+      }
+    ]
+  },
+  "/^xyz$/": {
+    "mastery": 0.33,
+    "halfTime": 1,
+    "results": [
+      {
+        "daysBefore": 2.00628,
+        "id": "/^xyz$/",
+        "correctness": 1
+      }
+    ]
+  },
+  "/^xyz/": {
+    "mastery": 0.65,
+    "halfTime": 1.87489,
+    "results": [
+      {
+        "daysBefore": 1.00602,
+        "id": "/^xyz/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 2.00596,
+        "id": "/^xyz/",
+        "correctness": 1
+      }
+    ]
+  },
+  "/^x|y$/": {
+    "mastery": 0.38,
+    "halfTime": 0.62495,
+    "results": [
+      {
+        "daysBefore": 1.00182,
+        "id": "/^x|y$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 2.00177,
+        "id": "/^x|y$/",
+        "correctness": 0
+      },
+      {
+        "daysBefore": 4.00174,
+        "id": "/^x|y$/",
+        "correctness": 1
+      }
+    ]
+  },
+  "/xyz$/": {
+    "mastery": 0.66,
+    "halfTime": 1.95293,
+    "results": [
+      {
+        "daysBefore": 1.00527,
+        "id": "/xyz$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 2.00515,
+        "id": "/xyz$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 3.00508,
+        "id": "/xyz$/",
+        "correctness": 1
+      }
+    ]
+  },
+  "/xyz/": {
+    "mastery": 0.5,
+    "halfTime": 1,
+    "results": [
+      {
+        "daysBefore": 1.00656,
         "id": "/xyz/",
         "correctness": 1
       }

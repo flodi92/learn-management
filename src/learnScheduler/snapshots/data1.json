@@ -2,26 +2,127 @@
   "groupedResults": {
     "/xyz/": [
       {
-        "daysBefore": 3.04719,
-        "id": "/xyz/",
-        "correctness": 0
-      },
-      {
-        "daysBefore": 6.04703,
-        "id": "/xyz/",
-        "correctness": 1
-      },
-      {
-        "daysBefore": 9.04651,
-        "id": "/xyz/",
-        "correctness": 1
-      },
-      {
-        "daysBefore": 15.02325,
+        "daysBefore": 1.00656,
         "id": "/xyz/",
         "correctness": 1
       }
+    ],
+    "/^xyz$/": [
+      {
+        "daysBefore": 2.00628,
+        "id": "/^xyz$/",
+        "correctness": 1
+      }
+    ],
+    "/^xyz/": [
+      {
+        "daysBefore": 1.00602,
+        "id": "/^xyz/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 2.00596,
+        "id": "/^xyz/",
+        "correctness": 1
+      }
+    ],
+    "/xyz$/": [
+      {
+        "daysBefore": 1.00527,
+        "id": "/xyz$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 2.00515,
+        "id": "/xyz$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 3.00508,
+        "id": "/xyz$/",
+        "correctness": 1
+      }
+    ],
+    "/^[xyz]$/": [
+      {
+        "daysBefore": 1.00479,
+        "id": "/^[xyz]$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 2.00445,
+        "id": "/^[xyz]$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 4.00407,
+        "id": "/^[xyz]$/",
+        "correctness": 1
+      }
+    ],
+    "/^[^xyz]$/": [
+      {
+        "daysBefore": 0.00271,
+        "id": "/^[^xyz]$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 1.00261,
+        "id": "/^[^xyz]$/",
+        "correctness": 1
+      }
+    ],
+    "/^x|y$/": [
+      {
+        "daysBefore": 4.00174,
+        "id": "/^x|y$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 2.00177,
+        "id": "/^x|y$/",
+        "correctness": 0
+      },
+      {
+        "daysBefore": 1.00182,
+        "id": "/^x|y$/",
+        "correctness": 1
+      }
+    ],
+    "/^(x|y)$/": [
+      {
+        "daysBefore": 1.00099,
+        "id": "/^(x|y)$/",
+        "correctness": 0
+      },
+      {
+        "daysBefore": 2.00094,
+        "id": "/^(x|y)$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 4.00091,
+        "id": "/^(x|y)$/",
+        "correctness": 1
+      }
+    ],
+    "/^x*$/": [
+      {
+        "daysBefore": 1.00013,
+        "id": "/^x*$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 2.00009,
+        "id": "/^x*$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 4.00004,
+        "id": "/^x*$/",
+        "correctness": 0
+      }
     ]
   },
-  "referenceTimestamp": 1797071370023
+  "referenceTimestamp": 1797107508425
 }
