@@ -6,10 +6,11 @@ export const learningStateColors: Record<
   LearningState,
   (text: string) => string
 > = {
-  notLearned: chalk.red,
-  learning: chalk.magenta,
-  learned: chalk.green,
-  forRepeat: chalk.cyan,
+  notLearned: chalk.dim,
+  learningForRepeat: chalk.hex('#b52aa9'),
+  learning: chalk.hex('#4042ad'),
+  forRepeat: chalk.hex('#00b59d'),
+  learned: chalk.hex('#2f8c3a'),
 };
 
 export const headingColor = chalk.bold.italic;

@@ -29,11 +29,13 @@ const determineSelectionState = (
 
 // A group counts as learning as soon as any item is learning or it mixes learned and notLearned items.
 export const determineAggregatedLearningState = ({
-  notLearned,
-  learned,
+  learningForRepeat,
   learning,
   forRepeat,
+  learned,
+  notLearned,
 }: Record<LearningState, number>): LearningState => {
+  if (learningForRepeat > 0) return 'learningForRepeat';
   if (learning > 0) return 'learning';
   if (forRepeat > 0) return 'forRepeat';
   if (learned > 0) return notLearned > 0 ? 'learning' : 'learned';
@@ -51,6 +53,7 @@ export const computeAggregatedStatistics = (
   const selected = selectedItems.length;
   const selectedByLearningState = {
     notLearned: 0,
+    learningForRepeat: 0,
     learning: 0,
     learned: 0,
     forRepeat: 0,
@@ -69,6 +72,9 @@ export const computeAggregatedStatistics = (
   const learningStatesCounts = {
     notLearned: statisticsItems.filter(
       (item) => item.learningState === 'notLearned',
+    ).length,
+    learningForRepeat: statisticsItems.filter(
+      (item) => item.learningState === 'learningForRepeat',
     ).length,
     learning: statisticsItems.filter(
       (item) => item.learningState === 'learning',

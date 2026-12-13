@@ -15,6 +15,7 @@ const createItem = (id: string): OverviewTaskDescriptionStatisticsItem => ({
   learningState: 'learning',
   lastMastery: 0.5,
   lastCorrectness: 0.5,
+  halfTimeDays: 3,
   examinations: [],
 });
 
@@ -63,6 +64,7 @@ describe('computeAggregatedStatistics', () => {
     expect(statistics.selected).toBe(2);
     expect(statistics.selectedByLearningState).toEqual({
       notLearned: 0,
+      learningForRepeat: 0,
       learning: 1,
       learned: 1,
       forRepeat: 0,
@@ -97,12 +99,76 @@ describe('computeAggregatedStatistics', () => {
 
 describe('determineAggregatedLearningState', () => {
   it.each([
-    [{ notLearned: 2, learning: 1, learned: 3, forRepeat: 1 }, 'learning'],
-    [{ notLearned: 2, learning: 0, learned: 3, forRepeat: 1 }, 'forRepeat'],
-    [{ notLearned: 2, learning: 0, learned: 3, forRepeat: 0 }, 'learning'],
-    [{ notLearned: 0, learning: 0, learned: 3, forRepeat: 0 }, 'learned'],
-    [{ notLearned: 2, learning: 0, learned: 0, forRepeat: 0 }, 'notLearned'],
-    [{ notLearned: 0, learning: 0, learned: 0, forRepeat: 0 }, 'notLearned'],
+    [
+      {
+        notLearned: 2,
+        learningForRepeat: 0,
+        learning: 1,
+        learned: 3,
+        forRepeat: 1,
+      },
+      'learning',
+    ],
+    [
+      {
+        notLearned: 2,
+        learningForRepeat: 0,
+        learning: 0,
+        learned: 3,
+        forRepeat: 1,
+      },
+      'forRepeat',
+    ],
+    [
+      {
+        notLearned: 2,
+        learningForRepeat: 0,
+        learning: 0,
+        learned: 3,
+        forRepeat: 0,
+      },
+      'learning',
+    ],
+    [
+      {
+        notLearned: 0,
+        learningForRepeat: 0,
+        learning: 0,
+        learned: 3,
+        forRepeat: 0,
+      },
+      'learned',
+    ],
+    [
+      {
+        notLearned: 2,
+        learningForRepeat: 0,
+        learning: 0,
+        learned: 0,
+        forRepeat: 0,
+      },
+      'notLearned',
+    ],
+    [
+      {
+        notLearned: 0,
+        learningForRepeat: 0,
+        learning: 0,
+        learned: 0,
+        forRepeat: 0,
+      },
+      'notLearned',
+    ],
+    [
+      {
+        notLearned: 0,
+        learningForRepeat: 1,
+        learning: 0,
+        learned: 3,
+        forRepeat: 0,
+      },
+      'learningForRepeat',
+    ],
   ] as const)('derives the state from the counts %j as %s', (counts, state) => {
     expect(determineAggregatedLearningState(counts)).toBe(state);
   });

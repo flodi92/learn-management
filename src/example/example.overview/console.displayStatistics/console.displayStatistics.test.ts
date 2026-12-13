@@ -47,12 +47,12 @@ describe('ConsoleDisplayStatistics', () => {
 
   it('shows only the first layer initially with the first child focused', () => {
     expect(view()).toEqual([
-      '      not learned: 6, learning: 5, learned: 9, for repeat: 4, Σ 24, 1 day before',
+      '      not learned: 6, learning for repeat: 5, learning: 5, learned: 9, for repeat: 4, Σ 29, 1 day before',
       '  category statistics',
-      '  > Mathematics:     not learned: 1, learning: 1, learned: 3, for repeat: 1, Σ 6, 1 day before',
-      '    Physics:     1 1 3 1 Σ 6 2d',
-      '    History:     2 1 2 1 Σ 6 1d',
-      '    Chemistry:     2 2 1 1 Σ 6 1d',
+      '  > Mathematics:     not learned: 1, learning for repeat: 1, learning: 1, learned: 3, for repeat: 1, Σ 7, 1 day before',
+      '    Physics:     1 4 1 3 1 Σ 10 2d',
+      '    History:     2 3 1 2 1 Σ 9 1d',
+      '    Chemistry:     2 3 2 1 1 Σ 9 1d',
     ]);
   });
 
@@ -83,14 +83,14 @@ describe('ConsoleDisplayStatistics', () => {
   it('expands the focused child with the right arrow key and focuses its first child', () => {
     press('right');
     expect(view().slice(2)).toEqual([
-      '    Mathematics:     1 1 3 1 Σ 6 1d',
+      '    Mathematics:     1 1 1 3 1 Σ 7 1d',
       '      relevance statistics',
-      '      > 1:     not learned: 0, learning: 0, learned: 2, for repeat: 0, Σ 2, 2 days before',
-      '        3:     1 0 1 0 Σ 2 1d',
-      '        2:     0 1 0 1 Σ 2 5d',
-      '    Physics:     1 1 3 1 Σ 6 2d',
-      '    History:     2 1 2 1 Σ 6 1d',
-      '    Chemistry:     2 2 1 1 Σ 6 1d',
+      '      > 1:     not learned: 0, learning for repeat: 2, learning: 0, learned: 2, for repeat: 0, Σ 4, 2 days before',
+      '        3:     1 3 0 1 0 Σ 5 1d',
+      '        2:     0 3 1 0 1 Σ 5 5d',
+      '    Physics:     1 4 1 3 1 Σ 10 2d',
+      '    History:     2 3 1 2 1 Σ 9 1d',
+      '    Chemistry:     2 3 2 1 1 Σ 9 1d',
     ]);
   });
 
@@ -113,16 +113,16 @@ describe('ConsoleDisplayStatistics', () => {
     press('right');
     press('down');
     expect(view()).toContain(
-      '      > 3:     not learned: 1, learning: 0, learned: 1, for repeat: 0, Σ 2, 1 day before',
+      '      > 3:     not learned: 1, learning for repeat: 3, learning: 0, learned: 1, for repeat: 0, Σ 5, 1 day before',
     );
-    expect(view()).toContain('    Mathematics:     1 1 3 1 Σ 6 1d');
+    expect(view()).toContain('    Mathematics:     1 1 1 3 1 Σ 7 1d');
   });
 
   it('shows the statistics of leaves without expanding them', () => {
     press('right');
     press('right');
     expect(view().slice(4, 8)).toEqual([
-      '        1:     0 0 2 0 Σ 2 2d',
+      '        1:     0 2 0 2 0 Σ 4 2d',
       '          task description statistics',
       '          > Fractions: learned (95%) 5x 2 days before, half time: 0.3 days',
       '            Solving equations: 90% 4x 3d ◒ 1d',
@@ -157,7 +157,7 @@ describe('ConsoleDisplayStatistics', () => {
       '              21 days before: correct',
       '              30 days before: incorrect',
       '            Solving equations: 90% 4x 3d ◒ 1d',
-      '        3:     1 0 1 0 Σ 2 1d',
+      '        3:     1 3 0 1 0 Σ 5 1d',
     ]);
   });
 
@@ -263,10 +263,10 @@ describe('ConsoleDisplayStatistics', () => {
     press('right');
     press('left');
     expect(view().slice(2, 6)).toEqual([
-      '    Mathematics:     1 1 3 1 Σ 6 1d',
+      '    Mathematics:     1 1 1 3 1 Σ 7 1d',
       '      relevance statistics',
-      '      > 1:     not learned: 0, learning: 0, learned: 2, for repeat: 0, Σ 2, 2 days before',
-      '        3:     1 0 1 0 Σ 2 1d',
+      '      > 1:     not learned: 0, learning for repeat: 2, learning: 0, learned: 2, for repeat: 0, Σ 4, 2 days before',
+      '        3:     1 3 0 1 0 Σ 5 1d',
     ]);
   });
 
@@ -276,7 +276,7 @@ describe('ConsoleDisplayStatistics', () => {
     press('down');
     expect(view()).toHaveLength(before.length);
     expect(view()).toContain(
-      '  > Physics:     not learned: 1, learning: 1, learned: 3, for repeat: 1, Σ 6, 2 days before',
+      '  > Physics:     not learned: 1, learning for repeat: 4, learning: 1, learned: 3, for repeat: 1, Σ 10, 2 days before',
     );
   });
 
@@ -296,12 +296,14 @@ const aggregated = {
   selected: 0,
   selectedByLearningState: {
     notLearned: 0,
+    learningForRepeat: 0,
     learning: 0,
     learned: 0,
     forRepeat: 0,
   },
   selectionState: 'implicitNoSelection',
   notLearned: 1,
+  learningForRepeat: 0,
   learning: 0,
   learned: 0,
   forRepeat: 0,

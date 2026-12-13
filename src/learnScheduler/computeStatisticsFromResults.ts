@@ -38,11 +38,13 @@ export const computeStatisticsFromResults = (
   const learningState: LearningState =
     mastery < notLearnedThreshold
       ? 'notLearned'
-      : mastery <= 0.55 && halfTimeDays > halfTimeDaysThresholdForRepeat
-        ? 'forRepeat'
-        : mastery <= 0.55 && halfTimeDays <= halfTimeDaysThresholdForRepeat
-          ? 'learning'
-          : 'learned';
+			: mastery <= 0.55
+				? halfTimeDays > halfTimeDaysThresholdForRepeat
+					? 'forRepeat'
+					: 'learning'
+				: halfTimeDays > halfTimeDaysThresholdForRepeat
+					? 'learned'
+					: 'learningForRepeat';
 
   return {
     mastery,

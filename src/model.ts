@@ -29,9 +29,10 @@ export type TaskDescriptionStatistics = Record<
 
 export const learningStates = [
   'notLearned',
+  'learningForRepeat',
   'learning',
-  'learned',
   'forRepeat',
+  'learned',
 ] as const;
 
 export type LearningState = (typeof learningStates)[number];

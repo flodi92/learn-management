@@ -36,12 +36,14 @@ const aggregated: OverviewAggregatedStatisticsItem = {
   selected: 3,
   selectedByLearningState: {
     notLearned: 1,
+    learningForRepeat: 0,
     learning: 2,
     learned: 0,
     forRepeat: 0,
   },
   selectionState: 'implicitSelection',
   notLearned: 6,
+  learningForRepeat: 0,
   learning: 5,
   learned: 9,
   forRepeat: 4,
@@ -103,15 +105,17 @@ describe('isOverviewTaskDescriptionStatisticsItem', () => {
 });
 
 describe('formatStatistics', () => {
-  const { notLearned, learning, learned, forRepeat } = learningStateColors;
+  const { notLearned, learningForRepeat, learning, learned, forRepeat } =
+    learningStateColors;
   const unfocusedSelection = (text: string) => unfocusedSelectionColor(text);
 
-  // selected values of the fixture: 1/6, 2/5, 0/9 (shown as 9), 0/4 (shown as 4), sum 3/24
+  // selected values of the fixture: 1/6, 0/0, 2/5, 0/9 (shown as 9), 0/4 (shown as 4), sum 3/24
   const italic = selectedColor;
   const counts = (isFocused: boolean) => {
     const label = (text: string) => (isFocused ? text : '');
     return [
       notLearned(`${label('not learned: ')}${italic('1')}/6`),
+      learningForRepeat(`${label('learning for repeat: ')}0`),
       learning(`${label('learning: ')}${italic('2')}/5`),
       learned(`${label('learned: ')}9`),
       forRepeat(`${label('for repeat: ')}4`),
@@ -124,16 +128,16 @@ describe('formatStatistics', () => {
     );
 
   it('shows only the colored numbers of aggregated statistics, the last repetition last', () => {
-    const [a, b, c, d] = counts(false);
+    const [a, b, c, d, e] = counts(false);
     expect(formatStatistics(aggregated, false)).toBe(
-      `${unfocusedSelection('[*]')} ${a} ${b} ${c} ${d} ${sum()} 19d`,
+      `${unfocusedSelection('[*]')} ${a} ${b} ${c} ${d} ${e} ${sum()} 19d`,
     );
   });
 
   it('adds the labels and commas to aggregated statistics when focused, coloring them like their numbers', () => {
-    const [a, b, c, d] = counts(true);
+    const [a, b, c, d, e] = counts(true);
     expect(formatStatistics(aggregated, true)).toBe(
-      `[*] ${a}${notLearned(',')} ${b}${learning(',')} ${c}${learned(',')} ${d}${forRepeat(',')} ${sum(true)} 19 days before`,
+      `[*] ${a}${notLearned(',')} ${b}${learningForRepeat(',')} ${c}${learning(',')} ${d}${learned(',')} ${e}${forRepeat(',')} ${sum(true)} 19 days before`,
     );
   });
 
@@ -143,13 +147,14 @@ describe('formatStatistics', () => {
       selected: 0,
       selectedByLearningState: {
         notLearned: 0,
+        learningForRepeat: 0,
         learning: 0,
         learned: 0,
         forRepeat: 0,
       },
     };
     expect(formatStatistics(unselected, false)).toBe(
-      `${unfocusedSelection('[*]')} ${notLearned('6')} ${learning('5')} ${learned('9')} ${forRepeat('4')} ${sumColor('Σ 24')} 19d`,
+      `${unfocusedSelection('[*]')} ${notLearned('6')} ${learningForRepeat('0')} ${learning('5')} ${learned('9')} ${forRepeat('4')} ${sumColor('Σ 24')} 19d`,
     );
   });
 
@@ -158,9 +163,9 @@ describe('formatStatistics', () => {
       ...aggregated,
       lastRepetitionBefore: undefined,
     };
-    const [a, b, c, d] = counts(false);
+    const [a, b, c, d, e] = counts(false);
     expect(formatStatistics(untrained, false)).toBe(
-      `${unfocusedSelection('[*]')} ${a} ${b} ${c} ${d} ${sum()}`,
+      `${unfocusedSelection('[*]')} ${a} ${b} ${c} ${d} ${e} ${sum()}`,
     );
     expect(formatStatistics(untrained, true)).toMatch(/ never trained$/);
   });
@@ -340,17 +345,20 @@ describe('sortChildren', () => {
       selected: 0,
       selectedByLearningState: {
         notLearned: 0,
+        learningForRepeat: 0,
         learning: 0,
         learned: 0,
         forRepeat: 0,
       },
       selectionState: 'implicitNoSelection',
       notLearned: counts[0],
+      learningForRepeat: 0,
       learning: counts[1],
       learned: counts[2],
       forRepeat: counts[3],
       learningState: determineAggregatedLearningState({
         notLearned: counts[0],
+        learningForRepeat: 0,
         learning: counts[1],
         learned: counts[2],
         forRepeat: counts[3],

@@ -79,7 +79,7 @@ describe('computeTaskDescriptionsStatistics', () => {
         convertDayToTimestamp(9),
         (id) => id,
       )[0][2].learningState,
-    ).toBe('learned');
+    ).toBe('learningForRepeat');
     expect(
       computeTaskDescriptionsStatistics(
         tasks,

@@ -9,11 +9,14 @@ import { isOverviewTaskDescriptionStatisticsItem } from './console.formatStatist
 const learningStateShares = (
   statistics: OverviewAggregatedStatisticsItem,
 ): Record<LearningState, number> => {
-  const sum = learningStates.reduce((acc, state) => acc + statistics[state], 0);
+  const sum = learningStates.reduce(
+    (acc, state) => acc + (statistics[state] ?? 0),
+    0,
+  );
   return Object.fromEntries(
     learningStates.map((state) => [
       state,
-      sum === 0 ? 0 : statistics[state] / sum,
+      sum === 0 ? 0 : (statistics[state] ?? 0) / sum,
     ]),
   ) as Record<LearningState, number>;
 };
@@ -24,9 +27,11 @@ const compareAggregatedStatistics = (
 ): number => {
   const sharesA = learningStateShares(a);
   const sharesB = learningStateShares(b);
+  const learningShareA = sharesA.learning + sharesA.learningForRepeat;
+  const learningShareB = sharesB.learning + sharesB.learningForRepeat;
   return (
     sharesB.learned - sharesA.learned ||
-    sharesB.learning - sharesA.learning ||
+    learningShareB - learningShareA ||
     sharesA.notLearned - sharesB.notLearned
   );
 };

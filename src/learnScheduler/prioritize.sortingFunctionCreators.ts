@@ -35,10 +35,11 @@ export const createParentSortingFunction: SortingFunctionCreator = ({
 export const createLearningStateSortingFunction: SortingFunctionCreator =
   () => {
     const learningStateValues: Record<LearningState, number> = {
+      learningForRepeat: 2,
       forRepeat: 2,
       learning: 2,
-      learned: 0,
       notLearned: 1,
+      learned: 0,
     };
     return (a, b): number =>
       learningStateValues[b.learningState] -
@@ -52,7 +53,11 @@ export const createLinkedSortingFunction: SortingFunctionCreator = ({
   const relevantForLinkingMap = {
     ...convertToMap(scheduled),
     ...convertToMap(
-      all.filter((description) => description.learningState === 'learning'),
+      all.filter(
+        (description) =>
+          description.learningState === 'learning' ||
+          description.learningState === 'learningForRepeat',
+      ),
     ),
   };
   const countLinks = (description: TaskDescriptionWithStatistics) =>
@@ -111,7 +116,9 @@ export const createCategorySortingFunction: SortingFunctionCreator = ({
   all,
 }) => {
   const learning = all.filter(
-    (description) => description.learningState === 'learning',
+    (description) =>
+      description.learningState === 'learning' ||
+      description.learningState === 'learningForRepeat',
   );
   const learningAndScheduledCategories = uniq(
     [...scheduled, ...learning].flatMap(

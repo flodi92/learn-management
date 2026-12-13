@@ -75,15 +75,15 @@ const formatAggregatedStatistics = (
     .map((state) => {
       const color = learningStateColors[state];
       const count = formatSelectedOfTotal(
-        statistics.selectedByLearningState[state],
-        statistics[state],
+        statistics.selectedByLearningState[state] ?? 0,
+        statistics[state] ?? 0,
       );
       const comma = isFocused ? color(',') : '';
       return `${color(isFocused ? `${camelCaseToWords(state)}: ${count}` : count)}${comma}`;
     })
     .join(' ');
   const total = learningStates.reduce(
-    (sum, state) => sum + statistics[state],
+    (sum, state) => sum + (statistics[state] ?? 0),
     0,
   );
   const sumValue =
