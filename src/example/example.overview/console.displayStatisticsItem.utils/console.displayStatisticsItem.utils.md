@@ -71,7 +71,7 @@ colon colored by `getStatisticsColor`.
   `convertMillisecondsToShortHumanReadable(lastRepetitionBefore)` (for example
   `10h`). The last repetition is omitted if `lastRepetitionBefore` is infinite.
   Finally, the short form appends the rounded half-time in days as
-  `ht=${Number(halfTimeDays.toFixed(1))}d` (for example `ht=0.3d`).
+  `◒ ${Number(halfTimeDays.toFixed(1))}d` (for example `◒ 0.3d`).
 - The focused form contains
   `${learningState} (${Math.round(mastery * 100)}%)`, all colored by the
   learning state, followed by

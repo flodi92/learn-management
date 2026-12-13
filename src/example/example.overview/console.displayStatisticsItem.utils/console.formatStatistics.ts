@@ -118,7 +118,7 @@ const formatTaskDescriptionStatistics = (
       ? Number(statistics.halfTimeDays.toFixed(1))
       : undefined;
     const halfTimeDaysText =
-      shortHalfTimeDays === undefined ? undefined : `ht=${shortHalfTimeDays}d`;
+      shortHalfTimeDays === undefined ? undefined : `◒ ${shortHalfTimeDays}d`;
     const lastRepetitionText = Number.isFinite(statistics.lastRepetitionBefore)
       ? convertMillisecondsToShortHumanReadable(statistics.lastRepetitionBefore)
       : undefined;

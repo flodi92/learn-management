@@ -125,7 +125,7 @@ describe('ConsoleDisplayStatistics', () => {
       '        1:     0 0 2 0 Σ 2 2d',
       '          task description statistics',
       '          > Fractions: learned (95%) 5x 2 days before, half time: 0.3 days',
-      '            Solving equations: 90% 4x 3d ht=1d',
+      '            Solving equations: 90% 4x 3d ◒ 1d',
     ]);
   });
 
@@ -150,13 +150,13 @@ describe('ConsoleDisplayStatistics', () => {
     press('right');
     expect(view().slice(5, 14)).toEqual([
       '          task description statistics',
-      '            Fractions: 95% 5x 2d ht=0.3d',
+      '            Fractions: 95% 5x 2d ◒ 0.3d',
       '            > 2 days before: correct',
       '              6 days before: incorrect, was confused with Solving equations',
       '              14 days before: correct',
       '              21 days before: correct',
       '              30 days before: incorrect',
-      '            Solving equations: 90% 4x 3d ht=1d',
+      '            Solving equations: 90% 4x 3d ◒ 1d',
       '        3:     1 0 1 0 Σ 2 1d',
     ]);
   });

@@ -95,7 +95,7 @@ caller. This keeps the display tree independent of any particular statistics
 model. The overview-specific sorting and formatting functions are documented
 in `console.displayStatisticsItem.utils.md`.
 The short form of a taskDescription line also includes a rounded
-`ht=<halfTimeDays>` value.
+`◒ <halfTimeDays>` value.
 
 ### Opacity
 
