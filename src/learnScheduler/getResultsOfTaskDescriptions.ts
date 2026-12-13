@@ -1,41 +1,66 @@
 import { flatten, groupBy, uniq } from 'lodash';
 import { TaskDescription, TimedResult } from '../model';
-import { convertToMap } from './learnScheduler.utils';
 import { isNotUndefined } from '../utils';
 
-const getIdAndParentIds = (
+interface TaskDescriptionWithChildren extends TaskDescription {
+  children: string[];
+}
+
+const getTaskDescriptionsWithChildren = (
+  taskDescriptionsMap: Record<string, TaskDescription>,
+): Record<string, TaskDescriptionWithChildren> => {
+  const taskDescriptionWithChildren = Object.fromEntries(
+    Object.entries(taskDescriptionsMap).map(([id, description]) => [
+      id,
+      { ...description, children: [] } as TaskDescriptionWithChildren,
+    ]),
+  );
+
+  Object.values(taskDescriptionWithChildren).forEach((description) => {
+    description.parents?.forEach((parentId) =>
+      taskDescriptionWithChildren[parentId]?.children.push(description.id),
+    );
+  });
+  return taskDescriptionWithChildren;
+};
+
+const getIdAndChildrenIds = (
   id: string,
-  taskDescriptions: Record<string, TaskDescription>,
+  taskDescriptions: Record<string, TaskDescriptionWithChildren>,
 ): string[] => {
-  const getIdAndParentIds = (
+  const getIdAndChildrenIds = (
     id: string,
-    taskDescriptions: Record<string, TaskDescription>,
+    taskDescriptions: Record<string, TaskDescriptionWithChildren>,
   ): string[] => {
-    const taskDescription = taskDescriptions[id] as TaskDescription | undefined;
+    const taskDescription = taskDescriptions[id] as
+      TaskDescriptionWithChildren | undefined;
     return taskDescription === undefined
       ? []
       : [
           taskDescription.id,
           ...flatten(
-            (taskDescription.parents ?? []).map((parentId) =>
-              getIdAndParentIds(parentId, taskDescriptions),
+            taskDescription.children.map((childId) =>
+              getIdAndChildrenIds(childId, taskDescriptions),
             ),
           ),
         ];
   };
-  return uniq(getIdAndParentIds(id, taskDescriptions));
+  return uniq(getIdAndChildrenIds(id, taskDescriptions));
 };
 
 export const getResultsOfTaskDescriptions = (
   results: TimedResult[],
   taskDescriptionsMap: Record<string, TaskDescription>,
 ) => {
+  const taskDescriptionsWithChildrenMap =
+    getTaskDescriptionsWithChildren(taskDescriptionsMap);
+
   const groupedResults = groupBy(results, (result) => result.id);
 
   const getRelevantResults = (taskDescription: TaskDescription) => {
-    const relevantIds = getIdAndParentIds(
+    const relevantIds = getIdAndChildrenIds(
       taskDescription.id,
-      taskDescriptionsMap,
+      taskDescriptionsWithChildrenMap,
     );
 
     return flatten(
