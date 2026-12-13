@@ -287,7 +287,7 @@ describe('formatStatisticsDetails', () => {
         },
       ],
     });
-    expect(correct).toBe(chalk.green('1 day before: correct: /^xyz$/'));
+    expect(correct).toBe(chalk.green('1 day before: correct by /^xyz$/'));
   });
 
   it('shows no details for a taskDescription without examinations or aggregated statistics', () => {

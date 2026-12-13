@@ -35,15 +35,15 @@ describe('computeTaskDescriptionsStatistics', () => {
     );
 
     // Results are not inherited by the parents, so there is no item without results
-		expect(items.parent).toMatchObject({
-			id: 'parent',
-			label: 'Label parent',
-			learningState: 'notLearned',
-			numberOfRepetitions: 0,
-			mastery: 0,
-			lastRepetitionBefore: Infinity,
-			examinations: [],
-		});
+    expect(items.parent).toMatchObject({
+      id: 'parent',
+      label: 'Label parent',
+      learningState: 'notLearned',
+      numberOfRepetitions: 0,
+      mastery: 0,
+      lastRepetitionBefore: Infinity,
+      examinations: [],
+    });
     expect(items.child).toMatchObject({
       id: 'child',
       label: 'Label child',
@@ -87,7 +87,7 @@ describe('computeTaskDescriptionsStatistics', () => {
         convertDayToTimestamp(40),
         (id) => id,
       )[0][2].learningState,
-		).toBe('notLearned');
+    ).toBe('notLearned');
   });
 
   it('lists the examinations counted as repetitions, the most recent first, with the confusions as labels', () => {
@@ -115,20 +115,26 @@ describe('computeTaskDescriptionsStatistics', () => {
       ).map(([id, , statistics]) => [id, statistics]),
     );
 
-    // The result of c is not inherited by its parent a
+    // The result of c is inherited by its parent a
     expect(items.a.examinations).toEqual([
+      {
+        examinedBefore: convertDayToTimestamp(2.5),
+        correctness: 1,
+        wasConfusedWith: [],
+        result: results[2],
+      },
       {
         examinedBefore: convertDayToTimestamp(5),
         correctness: 0,
         // The id of a taskDescription that does not exist anymore has no label
         wasConfusedWith: ['Label b', 'removed'],
-        developmentResult: results[1],
+        result: results[1],
       },
       {
         examinedBefore: convertDayToTimestamp(9),
         correctness: 1,
         wasConfusedWith: [],
-        developmentResult: results[0],
+        result: results[0],
       },
     ]);
     expect(items.a.examinations).toHaveLength(items.a.numberOfRepetitions);
@@ -137,7 +143,7 @@ describe('computeTaskDescriptionsStatistics', () => {
         examinedBefore: convertDayToTimestamp(2.5),
         correctness: 1,
         wasConfusedWith: [],
-        developmentResult: results[2],
+        result: results[2],
       },
     ]);
   });
