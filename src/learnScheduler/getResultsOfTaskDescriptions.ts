@@ -1,6 +1,7 @@
 import { flatten, groupBy, uniq } from 'lodash';
 import { TaskDescription, TimedResult } from '../model';
 import { convertToMap } from './learnScheduler.utils';
+import { isNotUndefined } from '../utils';
 
 const getIdAndParentIds = (
   id: string,
@@ -38,7 +39,9 @@ export const getResultsOfTaskDescriptions = (
       taskDescriptionMap,
     );
 
-    return flatten(relevantIds.map((id) => groupedResults[id]));
+    return flatten(
+      relevantIds.map((id) => groupedResults[id]).filter(isNotUndefined),
+    );
   };
 
   return Object.fromEntries(
