@@ -28,15 +28,14 @@ const getIdAndParentIds = (
 
 export const getResultsOfTaskDescriptions = (
   results: TimedResult[],
-  taskDescriptions: TaskDescription[],
+  taskDescriptionsMap: Record<string, TaskDescription>,
 ) => {
   const groupedResults = groupBy(results, (result) => result.id);
-  const taskDescriptionMap = convertToMap(taskDescriptions);
 
   const getRelevantResults = (taskDescription: TaskDescription) => {
     const relevantIds = getIdAndParentIds(
       taskDescription.id,
-      taskDescriptionMap,
+      taskDescriptionsMap,
     );
 
     return flatten(
@@ -47,7 +46,7 @@ export const getResultsOfTaskDescriptions = (
   return Object.fromEntries(
     Object.keys(groupedResults).map((id) => [
       id,
-      getRelevantResults(taskDescriptionMap[id]),
+      getRelevantResults(taskDescriptionsMap[id]),
     ]),
   );
 };

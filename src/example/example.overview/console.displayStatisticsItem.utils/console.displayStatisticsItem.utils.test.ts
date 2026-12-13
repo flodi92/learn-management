@@ -273,6 +273,23 @@ describe('formatStatisticsDetails', () => {
     expect(incorrect).toBe(chalk.red('2 days before: incorrect'));
   });
 
+  it('shows the result taskDescription id when it differs from the grouped taskDescription id', () => {
+    const [correct] = formatStatisticsDetails({
+      ...taskDescription,
+      id: '/xyz/',
+      label: '/xyz/',
+      examinations: [
+        {
+          examinedBefore: convertDayToTimestamp(1),
+          correctness: 1,
+          wasConfusedWith: [],
+          result: { id: '/^xyz$/', timestamp: 0, correctness: 1 },
+        },
+      ],
+    });
+    expect(correct).toBe(chalk.green('1 day before: correct: /^xyz$/'));
+  });
+
   it('shows no details for a taskDescription without examinations or aggregated statistics', () => {
     expect(formatStatisticsDetails(taskDescription)).toEqual([]);
     expect(formatStatisticsDetails(aggregated)).toEqual([]);

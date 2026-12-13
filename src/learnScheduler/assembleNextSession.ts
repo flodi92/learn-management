@@ -20,7 +20,7 @@ export const assembleNextSession = <TD extends TaskDescription>({
 }: AssembleNextSessionProps<TD>): TD[] => {
   const resultsOfTaskDescriptions = getResultsOfTaskDescriptions(
     results,
-    taskDescriptions,
+    convertToMap(taskDescriptions),
   );
 
   const taskDescriptionWithIds = convertToMap(taskDescriptions);

@@ -161,19 +161,25 @@ export const formatStatistics = (
     ? formatTaskDescriptionStatistics(statistics, isFocused)
     : formatAggregatedStatistics(statistics, isFocused);
 
-const formatExamination = ({
-  examinedBefore,
-  correctness,
-  wasConfusedWith,
-}: OverviewExamination): string => {
+const formatExamination = (
+  { examinedBefore, correctness, wasConfusedWith, result }: OverviewExamination,
+  taskDescriptionId?: string,
+): string => {
   const isCorrect = correctness >= correctnessThreshold;
   const confusion =
     wasConfusedWith.length > 0
       ? `, was confused with ${wasConfusedWith.join(', ')}`
       : '';
+  const resultTaskDescriptionId = result?.id;
+  const resultIdSuffix =
+    resultTaskDescriptionId !== undefined &&
+    taskDescriptionId !== undefined &&
+    resultTaskDescriptionId !== taskDescriptionId
+      ? ` by ${resultTaskDescriptionId}`
+      : '';
   const color = isCorrect ? correctExaminationColor : incorrectExaminationColor;
   return color(
-    `${convertMillisecondsToHumanReadable(examinedBefore)} before: ${isCorrect ? 'correct' : 'incorrect'}${confusion}`,
+    `${convertMillisecondsToHumanReadable(examinedBefore)} before: ${isCorrect ? 'correct' : 'incorrect'}${resultIdSuffix}${confusion}`,
   );
 };
 
@@ -182,5 +188,7 @@ export const formatStatisticsDetails = (
   statistics: OverviewStatistics,
 ): string[] =>
   isOverviewTaskDescriptionStatisticsItem(statistics)
-    ? statistics.examinations.map(formatExamination)
+    ? statistics.examinations.map((examination) =>
+        formatExamination(examination, statistics.id),
+      )
     : [];

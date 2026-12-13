@@ -14,7 +14,7 @@ export interface OverviewExamination {
   correctness: number;
   // The labels of the taskDescriptions, not their ids.
   wasConfusedWith: string[];
-  developmentResult?: TimedResult;
+  result?: TimedResult;
 }
 
 export interface OverviewTaskDescriptionStatisticsItem extends Omit<

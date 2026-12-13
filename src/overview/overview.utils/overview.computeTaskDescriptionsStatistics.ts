@@ -9,6 +9,7 @@ import {
   TaskDescriptionStatisticsTuples,
 } from './overview.computeStatistics.model';
 import { computeStatisticsFromResults } from '../../learnScheduler/computeStatisticsFromResults';
+import { getResultsOfTaskDescriptions } from '../../learnScheduler/getResultsOfTaskDescriptions';
 
 export const computeTaskDescriptionsStatistics = <TD extends TaskDescription>(
   idTaskDescriptionMapping: Record<string, TD>,
@@ -22,7 +23,10 @@ export const computeTaskDescriptionsStatistics = <TD extends TaskDescription>(
   const getConfusedLabel = (id: string) =>
     idTaskDescriptionMapping[id] ? getLabelFromId(id) : id;
 
-  const resultsOfId = groupBy(results, (result) => result.id);
+  const resultsOfId = getResultsOfTaskDescriptions(
+    results,
+    idTaskDescriptionMapping,
+  );
 
   return Object.entries(idTaskDescriptionMapping).map(
     ([id, taskDescription]) => {
@@ -38,7 +42,7 @@ export const computeTaskDescriptionsStatistics = <TD extends TaskDescription>(
               wasConfusedWith: (result.wasConfusedWith ?? []).map(
                 getConfusedLabel,
               ),
-              developmentResult: result,
+              result,
             }) satisfies OverviewExamination,
         );
 

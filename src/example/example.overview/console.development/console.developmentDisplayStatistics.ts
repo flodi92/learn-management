@@ -201,7 +201,7 @@ export class ConsoleDevelopmentDisplayStatistics extends ConsoleDisplayStatistic
 
     const statistics = getNode(root, focus.path)?.statistics;
     return statistics && isOverviewTaskDescriptionStatisticsItem(statistics)
-      ? statistics.examinations[focus.detailIndex]?.developmentResult
+      ? statistics.examinations[focus.detailIndex]?.result
       : undefined;
   }
 
@@ -216,7 +216,7 @@ export class ConsoleDevelopmentDisplayStatistics extends ConsoleDisplayStatistic
       const { statistics } = node;
       const detailIndex = isOverviewTaskDescriptionStatisticsItem(statistics)
         ? statistics.examinations.findIndex(
-            ({ developmentResult }) =>
+            ({ result: developmentResult }) =>
               developmentResult?.id === result.id &&
               developmentResult.timestamp === result.timestamp,
           )
