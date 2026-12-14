@@ -179,12 +179,16 @@ describe('prioritize.sortingFunctionCreators', () => {
 
     it('treats forRepeat and learning as equal and keeps their order', () => {
       const tasks = [
-        createTaskDescription('learning1', 'learning'),
+        createTaskDescription('learningForRepeat1', 'learningForRepeat'),
         createTaskDescription('forRepeat1', 'forRepeat'),
-        createTaskDescription('learning2', 'learning'),
+        createTaskDescription('learningForRepeat2', 'learningForRepeat'),
       ];
 
-      expect(sortIds(tasks)).toEqual(['learning1', 'forRepeat1', 'learning2']);
+      expect(sortIds(tasks)).toEqual([
+        'learningForRepeat1',
+        'forRepeat1',
+        'learningForRepeat2',
+      ]);
     });
 
     it('returns 0 for equal learning states', () => {

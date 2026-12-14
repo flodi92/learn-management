@@ -35,8 +35,8 @@ export const createParentSortingFunction: SortingFunctionCreator = ({
 export const createLearningStateSortingFunction: SortingFunctionCreator =
   () => {
     const learningStateValues: Record<LearningState, number> = {
-      learningForRepeat: 2,
-      forRepeat: 2,
+      learningForRepeat: 3,
+      forRepeat: 3,
       learning: 2,
       notLearned: 1,
       learned: 0,
