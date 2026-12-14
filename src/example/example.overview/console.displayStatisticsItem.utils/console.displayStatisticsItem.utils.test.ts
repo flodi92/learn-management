@@ -109,7 +109,7 @@ describe('formatStatistics', () => {
     learningStateColors;
   const unfocusedSelection = (text: string) => unfocusedSelectionColor(text);
 
-  // selected values of the fixture: 1/6, 0/0, 2/5, 0/9 (shown as 9), 0/4 (shown as 4), sum 3/24
+  // selected values of the fixture: 1/6, 0/0, 2/5, 0/4 (shown as 4), 0/9 (shown as 9), sum 3/24
   const italic = selectedColor;
   const counts = (isFocused: boolean) => {
     const label = (text: string) => (isFocused ? text : '');
@@ -117,8 +117,8 @@ describe('formatStatistics', () => {
       notLearned(`${label('not learned: ')}${italic('1')}/6`),
       learningForRepeat(`${label('learning for repeat: ')}0`),
       learning(`${label('learning: ')}${italic('2')}/5`),
-      learned(`${label('learned: ')}9`),
       forRepeat(`${label('for repeat: ')}4`),
+      learned(`${label('learned: ')}9`),
     ];
   };
   // chalk.level is only set in beforeAll, so the colors are applied lazily
@@ -137,7 +137,7 @@ describe('formatStatistics', () => {
   it('adds the labels and commas to aggregated statistics when focused, coloring them like their numbers', () => {
     const [a, b, c, d, e] = counts(true);
     expect(formatStatistics(aggregated, true)).toBe(
-      `[*] ${a}${notLearned(',')} ${b}${learningForRepeat(',')} ${c}${learning(',')} ${d}${learned(',')} ${e}${forRepeat(',')} ${sum(true)} 19 days before`,
+      `[*] ${a}${notLearned(',')} ${b}${learningForRepeat(',')} ${c}${learning(',')} ${d}${forRepeat(',')} ${e}${learned(',')} ${sum(true)} 19 days before`,
     );
   });
 
@@ -154,7 +154,7 @@ describe('formatStatistics', () => {
       },
     };
     expect(formatStatistics(unselected, false)).toBe(
-      `${unfocusedSelection('[*]')} ${notLearned('6')} ${learningForRepeat('0')} ${learning('5')} ${learned('9')} ${forRepeat('4')} ${sumColor('Σ 24')} 19d`,
+      `${unfocusedSelection('[*]')} ${notLearned('6')} ${learningForRepeat('0')} ${learning('5')} ${forRepeat('4')} ${learned('9')} ${sumColor('Σ 24')} 19d`,
     );
   });
 
