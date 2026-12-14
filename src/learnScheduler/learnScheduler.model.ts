@@ -40,3 +40,28 @@ export interface SnapshotData {
     results: ResultOfRelativeTime[];
   };
 }
+export type SelectResults = (
+  id: string,
+  taskDescriptionsMap: Record<string, TaskDescription>,
+  results: TimedResult[],
+) => TimedResult[];
+
+export const schedulingRuleIds = [
+  'noInstructionForKnownSubjects',
+  'learnParentsAfterChildren',
+  'prioritizeLearningStates',
+  'instructionFirst',
+  'prioritizeByRelevance',
+  'learnLinkedDescriptionsTogether',
+  'learnCategoriesTogether',
+  'prioritizeByComplexity',
+] as const;
+
+export type SchedulingRuleId = (typeof schedulingRuleIds)[number];
+
+export interface SchedulingRule {
+  id: SchedulingRuleId;
+  selectResults?: SelectResults;
+  sortingFunctionCreator: SortingFunctionCreator;
+  hasLessPriorityThan?: SchedulingRuleId[];
+}
