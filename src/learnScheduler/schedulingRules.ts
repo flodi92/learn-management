@@ -1,10 +1,13 @@
-import { flatten, intersection, uniq } from 'lodash';
-import { LearningState } from '../model';
+import { flatten, groupBy, intersection, uniq } from 'lodash';
+import { LearningState, TaskDescription, TimedResult } from '../model';
 import {
   SchedulingRule,
   TaskDescriptionWithStatistics,
 } from './learnScheduler.model';
 import { convertToMap } from './learnScheduler.utils';
+import { getTaskDescriptionsWithChildren } from './learnScheduler.utils/getTaskDescriptionsWithChildren';
+import { getIdAndChildrenIds } from './learnScheduler.utils/getIdAndChildrenIds';
+import { isNotUndefined } from '../utils';
 
 export const noInstructionForKnownSubjects: SchedulingRule = {
   id: 'noInstructionForKnownSubjects',
@@ -149,6 +152,38 @@ export const prioritizeByComplexity: SchedulingRule = {
     (a.complexity ?? 0) - (b.complexity ?? 0),
   hasLessPriorityThan: ['learnCategoriesTogether'],
 };
+
+export const computeMasteryWithResultsOfChildren: SchedulingRule = {
+  id: 'computeMasteryWithResultsOfChildren',
+  selectResults: (
+    results: TimedResult[],
+    taskDescriptionsMap: Record<string, TaskDescription>,
+  ) => {
+    const taskDescriptionsWithChildrenMap =
+      getTaskDescriptionsWithChildren(taskDescriptionsMap);
+
+    const groupedResults = groupBy(results, (result) => result.id);
+
+    const getRelevantResults = (taskDescription: TaskDescription) => {
+      const relevantIds = getIdAndChildrenIds(
+        taskDescription.id,
+        taskDescriptionsWithChildrenMap,
+      );
+
+      return flatten(
+        relevantIds.map((id) => groupedResults[id]).filter(isNotUndefined),
+      );
+    };
+
+    return Object.fromEntries(
+      Object.keys(groupedResults).map((id) => [
+        id,
+        getRelevantResults(taskDescriptionsMap[id]),
+      ]),
+    );
+  },
+};
+
 export const schedulingRules: SchedulingRule[] = [
   noInstructionForKnownSubjects,
   learnParentsAfterChildren,
@@ -158,4 +193,5 @@ export const schedulingRules: SchedulingRule[] = [
   learnLinkedDescriptionsTogether,
   learnCategoriesTogether,
   prioritizeByComplexity,
+  computeMasteryWithResultsOfChildren,
 ];

@@ -41,10 +41,9 @@ export interface SnapshotData {
   };
 }
 export type SelectResults = (
-  id: string,
-  taskDescriptionsMap: Record<string, TaskDescription>,
   results: TimedResult[],
-) => TimedResult[];
+  taskDescriptionsMap: Record<string, TaskDescription>,
+) => Record<string, TimedResult[]>;
 
 export const schedulingRuleIds = [
   'noInstructionForKnownSubjects',
@@ -55,6 +54,7 @@ export const schedulingRuleIds = [
   'learnLinkedDescriptionsTogether',
   'learnCategoriesTogether',
   'prioritizeByComplexity',
+  'computeMasteryWithResultsOfChildren',
 ] as const;
 
 export type SchedulingRuleId = (typeof schedulingRuleIds)[number];
@@ -62,6 +62,9 @@ export type SchedulingRuleId = (typeof schedulingRuleIds)[number];
 export interface SchedulingRule {
   id: SchedulingRuleId;
   selectResults?: SelectResults;
-  sortingFunctionCreator: SortingFunctionCreator;
+  sortingFunctionCreator?: SortingFunctionCreator;
   hasLessPriorityThan?: SchedulingRuleId[];
+}
+export interface TaskDescriptionWithChildren extends TaskDescription {
+  children: string[];
 }
