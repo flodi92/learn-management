@@ -10,6 +10,7 @@ import {
 import { getStatisticsColor } from '../console.displayStatisticsItem.utils/console.getStatisticsColor';
 import { sortChildren } from '../console.displayStatisticsItem.utils/console.sortChildren';
 import { convertDayToTimestamp } from '../../../utils';
+import { toRecursiveStatistics } from '../../../overview/overview.utils/overview.toRecursiveStatistics';
 
 const stripAnsi = (text: string) => text.replace(/\u001b\[[0-9;]*m/g, '');
 
@@ -54,6 +55,64 @@ describe('ConsoleDisplayStatistics', () => {
       '    History:     2 3 1 1 2 Σ 9 1d',
       '    Chemistry:     2 3 2 1 1 Σ 9 1d',
     ]);
+  });
+
+  it('inserts root global statistics as an extra line below the root statistics', () => {
+    process.stdin.emit('keypress', 'return', { name: 'return' });
+    output = [];
+
+    new ConsoleDisplayStatistics(
+      formatStatistics,
+      formatStatisticsDetails,
+      getStatisticsColor,
+      sortChildren,
+      undefined,
+      undefined,
+    ).display(
+      toRecursiveStatistics({
+        defaultGroupType: 'category',
+        statistics: {
+          lastRepetitionBefore: convertDayToTimestamp(1),
+          selected: 1,
+          selectedByLearningState: {
+            notLearned: 1,
+            learningForRepeat: 0,
+            learning: 0,
+            learned: 0,
+            forRepeat: 0,
+          },
+          globalStatistics: {
+            maximizeTowards1: [['scheduledOfLearning', 0.25]],
+            keep0: [['learnedScheduledOfScheduled', 0]],
+          },
+          selectionState: 'implicitSelection',
+          learningState: 'notLearned',
+          notLearned: 1,
+          learningForRepeat: 0,
+          learning: 0,
+          learned: 0,
+          forRepeat: 0,
+        },
+        children: {
+          test: {
+            defaultGroupType: 'taskDescription',
+            statistics: {
+              id: 'test',
+              label: 'test',
+              mastery: 0,
+              numberOfRepetitions: 0,
+              lastRepetitionBefore: Infinity,
+              learningState: 'notLearned',
+              examinations: [],
+              halfTimeDays: Infinity,
+            },
+          },
+        },
+      }),
+    );
+
+    expect(view()[1]).toContain('global statistics:');
+    expect(view()[2]).toBe('  category statistics');
   });
 
   it('exits the process on Ctrl+C', () => {

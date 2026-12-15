@@ -1,3 +1,4 @@
+import chalk from 'chalk';
 import { learningStates } from '../../../model';
 import {
   OverviewAggregatedStatisticsItem,
@@ -6,6 +7,7 @@ import {
   OverviewTaskDescriptionStatisticsItem,
   SelectionState,
 } from '../../../overview/overview.model';
+import { isNotUndefined } from '../../../utils';
 import { correctnessThreshold } from '../../../utils.constants';
 import {
   convertMillisecondsToHumanReadable,
@@ -58,6 +60,60 @@ const formatSelectionState = (
   const { text, isHighlighted } = selectionStateIndicators[selectionState];
   const highlighted = isHighlighted ? selectionHighlightColor(text) : text;
   return isFocused ? highlighted : unfocusedSelectionColor(highlighted);
+};
+
+const formatGlobalPercent = (value: number): string => {
+  if (Number.isFinite(value)) return `${Math.round(value * 100)}%`;
+  if (value === Infinity) return '∞%';
+  if (value === -Infinity) return '-∞%';
+  return 'NaN%';
+};
+
+const colorMaximizeTowards1Percent = (value: number, text: string): string => {
+  if (Number.isNaN(value)) return chalk.red(text);
+  if (!Number.isFinite(value)) {
+    return value > 1 ? chalk.green(text) : chalk.red(text);
+  }
+
+  const clamped = Math.max(0, Math.min(1, value));
+  const red = Math.round((1 - clamped) * 255);
+  const green = Math.round(clamped * 255);
+  return chalk.rgb(red, green, 0)(text);
+};
+
+const colorKeep0Percent = (value: number, text: string): string =>
+  value === 0 ? chalk.green(text) : chalk.red(text);
+
+const formatGlobalStatistics = (
+  statistics: OverviewAggregatedStatisticsItem,
+): string | undefined => {
+  const { globalStatistics } = statistics;
+  if (!globalStatistics) return undefined;
+
+  const maximizeTowards1 = globalStatistics.maximizeTowards1
+    .map(([id, value]) => {
+      const percent = formatGlobalPercent(value);
+      return `${camelCaseToWords(id)}: ${colorMaximizeTowards1Percent(value, percent)}`;
+    })
+    .join(', ');
+
+  const keep0 = globalStatistics.keep0
+    .map(([id, value]) => {
+      const percent = formatGlobalPercent(value);
+      return `${camelCaseToWords(id)}: ${colorKeep0Percent(value, percent)}`;
+    })
+    .join(', ');
+
+  const sections = [
+    maximizeTowards1
+      ? `${camelCaseToWords('maximizeTowards1')}: ${maximizeTowards1}`
+      : undefined,
+    keep0 ? `${camelCaseToWords('keep0')}: ${keep0}` : undefined,
+  ].filter(isNotUndefined);
+
+  return sections.length
+    ? `global statistics: ${sections.join(' | ')}`
+    : undefined;
 };
 
 // "0/5" is shortened to "5", the number of selected values is always italic.
@@ -183,7 +239,7 @@ const formatExamination = (
   );
 };
 
-// One line per examination of a taskDescription, aggregated statistics have no details.
+// One line per examination of a taskDescription.
 export const formatStatisticsDetails = (
   statistics: OverviewStatistics,
 ): string[] =>
@@ -191,4 +247,4 @@ export const formatStatisticsDetails = (
     ? statistics.examinations.map((examination) =>
         formatExamination(examination, statistics.id),
       )
-    : [];
+    : [formatGlobalStatistics(statistics)].filter(isNotUndefined);

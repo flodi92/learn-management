@@ -152,12 +152,20 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
 
   private rebuildLines() {
     if (!this.root) return;
+    const rootDetails = this.formatStatisticsDetails(this.root.statistics).map(
+      (text) => ({
+        depth: 0,
+        nodePath: [],
+        text,
+      }),
+    );
     this.lines = [
       {
         depth: 0,
         nodePath: [],
         text: this.formatStatistics(this.root.statistics, true),
       },
+      ...rootDetails,
       ...this.buildLines(this.root, [], 0),
     ];
   }

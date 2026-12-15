@@ -8,6 +8,7 @@ import {
   GroupTypeOrTaskDescription,
   OverviewRecursiveUndeterminedStatistics,
 } from './overview.utils/overview.computeStatistics.model';
+import type { EvaluationValues } from '../learnScheduler/computeEvaluationValues';
 
 export interface OverviewExamination {
   examinedBefore: number;
@@ -43,6 +44,7 @@ export type OverviewAggregatedStatisticsItem = {
   // Number of selected taskDescriptions in total and per learning state.
   selected: number;
   selectedByLearningState: Record<LearningState, number>;
+  globalStatistics?: EvaluationValues;
   selectionState: SelectionState;
   learningState: LearningState;
 } & Record<LearningState, number>;

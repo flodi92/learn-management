@@ -77,6 +77,10 @@ describe('Starter', () => {
         learning: 0,
         learned: 0,
       });
+      expect(statistics.statistics).toHaveProperty(
+        'globalStatistics.maximizeTowards1',
+      );
+      expect(statistics.statistics).toHaveProperty('globalStatistics.keep0');
       const children = statistics
         .getChildren('category')
         ?.category.getChildren('relevance')?.[1]
@@ -94,7 +98,11 @@ describe('Starter', () => {
       });
       expect(saveDataBase.saveData).toHaveBeenCalledWith([
         ...saved,
-        { id: session[0].id, timestamp: convertDayToTimestamp(29), correctness: 0.8 },
+        {
+          id: session[0].id,
+          timestamp: convertDayToTimestamp(29),
+          correctness: 0.8,
+        },
       ]);
     } finally {
       vi.useRealTimers();

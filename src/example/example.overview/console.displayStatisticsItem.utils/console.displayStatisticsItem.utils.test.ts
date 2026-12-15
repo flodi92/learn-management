@@ -31,6 +31,8 @@ beforeAll(() => {
   chalk.level = 1;
 });
 
+const stripAnsi = (text: string) => text.replace(/\u001b\[[0-9;]*m/g, '');
+
 const aggregated: OverviewAggregatedStatisticsItem = {
   lastRepetitionBefore: convertDayToTimestamp(19),
   selected: 3,
@@ -298,6 +300,56 @@ describe('formatStatisticsDetails', () => {
   it('shows no details for a taskDescription without examinations or aggregated statistics', () => {
     expect(formatStatisticsDetails(taskDescription)).toEqual([]);
     expect(formatStatisticsDetails(aggregated)).toEqual([]);
+  });
+
+  it('shows global evaluation statistics in one root-only line', () => {
+    const [line] = formatStatisticsDetails({
+      ...aggregated,
+      globalStatistics: {
+        maximizeTowards1: [
+          ['scheduledOfLearning', 0],
+          ['scheduledForRepeatOfAllForRepeat', 0.5],
+          ['learningOfScheduled', 1.25],
+        ],
+        keep0: [
+          ['learnedScheduledOfScheduled', 0],
+          ['customKeep0Statistic', 0.1],
+        ],
+      },
+    });
+
+    expect(stripAnsi(line)).toBe(
+      'global statistics: maximize towards1: scheduled of learning: 0%, scheduled for repeat of all for repeat: 50%, learning of scheduled: 125% | keep0: learned scheduled of scheduled: 0%, custom keep0 statistic: 10%',
+    );
+  });
+
+  it('colors maximizeTowards1 and keep0 percentages by their rules', () => {
+    const previousLevel = chalk.level;
+    chalk.level = 3;
+    try {
+      const [line] = formatStatisticsDetails({
+        ...aggregated,
+        globalStatistics: {
+          maximizeTowards1: [
+            ['minValue', 0],
+            ['middleValue', 0.5],
+            ['maxValue', 1.2],
+          ],
+          keep0: [
+            ['perfectKeep0', 0],
+            ['failedKeep0', 0.3],
+          ],
+        },
+      });
+
+      expect(line).toContain(chalk.rgb(255, 0, 0)('0%'));
+      expect(line).toContain(chalk.rgb(128, 128, 0)('50%'));
+      expect(line).toContain(chalk.rgb(0, 255, 0)('120%'));
+      expect(line).toContain(chalk.green('0%'));
+      expect(line).toContain(chalk.red('30%'));
+    } finally {
+      chalk.level = previousLevel;
+    }
   });
 
   it('does not repeat the examinations in the focused statistics of a taskDescription', () => {

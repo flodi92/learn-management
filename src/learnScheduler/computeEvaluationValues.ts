@@ -30,12 +30,17 @@ interface ComputeEvaluationValuesProps {
   results: TimedResult[];
 }
 
+export interface EvaluationValues {
+  maximizeTowards1: [string, number][];
+  keep0: [string, number][];
+}
+
 export const computeEvaluationValues = ({
   scheduled,
   all,
   timestamp,
   results,
-}: ComputeEvaluationValuesProps) => {
+}: ComputeEvaluationValuesProps): EvaluationValues => {
   const resultsOfTaskDescriptions = getResultsOfTaskDescriptions(
     results,
     convertToMap(all),
