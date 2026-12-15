@@ -104,16 +104,9 @@ const formatGlobalStatistics = (
     })
     .join(', ');
 
-  const sections = [
-    maximizeTowards1
-      ? `${camelCaseToWords('maximizeTowards1')}: ${maximizeTowards1}`
-      : undefined,
-    keep0 ? `${camelCaseToWords('keep0')}: ${keep0}` : undefined,
-  ].filter(isNotUndefined);
+  const sections = [maximizeTowards1, keep0].filter(isNotUndefined);
 
-  return sections.length
-    ? `global statistics: ${sections.join(' | ')}`
-    : undefined;
+  return sections.length ? sections.join(', ') : undefined;
 };
 
 // "0/5" is shortened to "5", the number of selected values is always italic.
