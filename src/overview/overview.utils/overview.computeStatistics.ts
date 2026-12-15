@@ -8,6 +8,30 @@ import {
   GroupTypeOrTaskDescription,
 } from './overview.computeStatistics.model';
 
+interface StatisticsComputationProps<
+  TD extends TaskDescription,
+  GroupType extends string,
+  TaskDescriptionStatistics extends object,
+  AggregatedStatistics extends object,
+> {
+  taskDescriptionStatisticsTuples: TaskDescriptionStatisticsTuples<
+    TD,
+    TaskDescriptionStatistics
+  >;
+  groupTypes: GroupType[];
+  optionalGroupTypes: GroupType[];
+  getGroups: GetGroups<TD, TaskDescriptionStatistics, GroupType>;
+  computeAggregatedStatistics: ComputeAggregatedStatistics<
+    TaskDescriptionStatistics,
+    AggregatedStatistics
+  >;
+  getSelectedIds: () => string[];
+  getGroupSelection: (
+    parentGroups: readonly (readonly [GroupType, string | number])[],
+  ) => boolean | undefined;
+  parentGroups: [GroupType, string | number][];
+}
+
 class StatisticsComputation<
   TD extends TaskDescription,
   GroupType extends string,
@@ -18,43 +42,40 @@ class StatisticsComputation<
   GroupTypeOrTaskDescription<GroupType>
 > {
   constructor(
-    private taskDescriptionStatisticsTuples: TaskDescriptionStatisticsTuples<
+    private props: StatisticsComputationProps<
       TD,
-      TaskDescriptionStatistics
-    >,
-    private groupTypes: GroupType[],
-    private optionalGroupTypes: GroupType[],
-    private getGroups: GetGroups<TD, TaskDescriptionStatistics, GroupType>,
-    private computeAggregatedStatistics: ComputeAggregatedStatistics<
+      GroupType,
       TaskDescriptionStatistics,
       AggregatedStatistics
     >,
-    private getSelectedIds: () => string[],
-    private getGroupSelection: (
-      parentGroups: readonly (readonly [GroupType, string | number])[],
-    ) => boolean | undefined,
-    public readonly parentGroups: (readonly [
-      GroupType,
-      string | number,
-    ])[] = [],
   ) {}
 
   public get defaultGroupType(): GroupTypeOrTaskDescription<GroupType> {
-    return this.groupTypes.length ? this.groupTypes[0] : 'taskDescription';
+    return this.props.groupTypes.length
+      ? this.props.groupTypes[0]
+      : 'taskDescription';
   }
 
   public get statistics(): AggregatedStatistics {
-    return this.computeAggregatedStatistics(
-      this.taskDescriptionStatisticsTuples.map(
+    return this.props.computeAggregatedStatistics(
+      this.props.taskDescriptionStatisticsTuples.map(
         ([id, taskDescription, progressItem]) => progressItem,
       ),
-      this.getSelectedIds(),
-      this.getGroupSelection(this.parentGroups),
+      this.props.getSelectedIds(),
+      this.props.getGroupSelection(this.props.parentGroups),
     );
   }
 
   public get possibleGroupTypes(): GroupTypeOrTaskDescription<GroupType>[] {
-    return [...this.groupTypes, ...this.optionalGroupTypes, 'taskDescription'];
+    return [
+      ...this.props.groupTypes,
+      ...this.props.optionalGroupTypes,
+      'taskDescription',
+    ];
+  }
+
+  public get parentGroups() {
+    return this.props.parentGroups;
   }
 
   private cachedChildren = new Map<
@@ -80,7 +101,9 @@ class StatisticsComputation<
       GroupTypeOrTaskDescription<GroupType>
     >
   > {
-    const selectionKey = JSON.stringify([...this.getSelectedIds()].sort());
+    const selectionKey = JSON.stringify(
+      [...this.props.getSelectedIds()].sort(),
+    );
     if (selectionKey !== this.cachedSelectionKey) {
       this.cachedChildren.clear();
       this.cachedSelectionKey = selectionKey;
@@ -94,7 +117,7 @@ class StatisticsComputation<
   }
 
   private computeChildren(groupType = this.defaultGroupType) {
-    const { taskDescriptionStatisticsTuples } = this;
+    const { taskDescriptionStatisticsTuples } = this.props;
 
     if (groupType === 'taskDescription') {
       return Object.fromEntries(
@@ -115,18 +138,18 @@ class StatisticsComputation<
     if (!this.possibleGroupTypes.includes(groupType)) {
       throw new Error(`Unknown group type "${groupType}"`);
     }
-    const childrensGroupTypes = this.groupTypes.filter(
+    const childrensGroupTypes = this.props.groupTypes.filter(
       (type) => type !== groupType,
     );
-    const childrensOptionalGroupTypes = this.optionalGroupTypes.filter(
+    const childrensOptionalGroupTypes = this.props.optionalGroupTypes.filter(
       (type) => type !== groupType,
     );
 
-    const selectedIds = this.getSelectedIds();
+    const selectedIds = this.props.getSelectedIds();
     const groupedTuples = taskDescriptionStatisticsTuples.reduce(
       (acc, tuple) => {
         const [id, taskDescription, progressItem] = tuple;
-        const groups = this.getGroups(
+        const groups = this.props.getGroups(
           groupType,
           taskDescription,
           progressItem,
@@ -149,16 +172,21 @@ class StatisticsComputation<
     return Object.fromEntries(
       Object.entries(groupedTuples).map(([group, tuples]) => [
         group,
-        new StatisticsComputation(
-          tuples,
-          childrensGroupTypes,
-          childrensOptionalGroupTypes,
-          this.getGroups,
-          this.computeAggregatedStatistics,
-          this.getSelectedIds,
-          this.getGroupSelection,
-          [...this.parentGroups, [groupType, group]],
-        ),
+        new StatisticsComputation<
+          TD,
+          GroupType,
+          TaskDescriptionStatistics,
+          AggregatedStatistics
+        >({
+          taskDescriptionStatisticsTuples: tuples,
+          groupTypes: childrensGroupTypes,
+          optionalGroupTypes: childrensOptionalGroupTypes,
+          getGroups: this.props.getGroups,
+          computeAggregatedStatistics: this.props.computeAggregatedStatistics,
+          getSelectedIds: this.props.getSelectedIds,
+          getGroupSelection: this.props.getGroupSelection,
+          parentGroups: [...this.props.parentGroups, [groupType, group]],
+        }),
       ]),
     );
   }
@@ -167,7 +195,7 @@ class StatisticsComputation<
     path: [GroupTypeOrTaskDescription<GroupType>, string | number][],
   ): string[] {
     if (path.length === 0) {
-      return this.taskDescriptionStatisticsTuples.map(([id]) => id);
+      return this.props.taskDescriptionStatisticsTuples.map(([id]) => id);
     }
 
     const [[groupType, group], ...restPath] = path;
@@ -206,7 +234,7 @@ export const computeStatistics = <
     TD,
     TaskDescriptionStatistics
   >,
-  aggregateStatistics: ComputeAggregatedStatistics<
+  computeAggregatedStatistics: ComputeAggregatedStatistics<
     TaskDescriptionStatistics,
     AggregatedStatistics
   >,
@@ -218,19 +246,26 @@ export const computeStatistics = <
   TaskDescriptionStatistics | AggregatedStatistics,
   GroupTypeOrTaskDescription<GroupType>
 > => {
-  const statistics = computeTaskDescriptionsStatistics(
+  const taskDescriptionStatisticsTuples = computeTaskDescriptionsStatistics(
     idTaskDescriptionMapping,
     results,
     timestamp,
     getLabelFromId,
   );
-  return new StatisticsComputation(
-    statistics,
+
+  return new StatisticsComputation<
+    TD,
+    GroupType,
+    TaskDescriptionStatistics,
+    AggregatedStatistics
+  >({
+    taskDescriptionStatisticsTuples,
     groupTypes,
     optionalGroupTypes,
     getGroups,
-    aggregateStatistics,
+    computeAggregatedStatistics,
     getSelectedIds,
     getGroupSelection,
-  );
+    parentGroups: [],
+  });
 };
