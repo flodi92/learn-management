@@ -59,11 +59,18 @@ export const schedulingRuleIds = [
 
 export type SchedulingRuleId = (typeof schedulingRuleIds)[number];
 
+export type EvaluationValue = (props: {
+  scheduled: TaskDescriptionWithStatistics[];
+  all: TaskDescriptionWithStatistics[];
+}) => number;
+
 export interface SchedulingRule {
   id: SchedulingRuleId;
   selectResults?: SelectResults;
   sortingFunctionCreator?: SortingFunctionCreator;
   hasLessPriorityThan?: SchedulingRuleId[];
+  maximizeTowards1?: Record<string, EvaluationValue>;
+  keep0?: Record<string, EvaluationValue>;
 }
 export interface TaskDescriptionWithChildren extends TaskDescription {
   children: string[];

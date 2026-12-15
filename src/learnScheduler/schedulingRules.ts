@@ -11,6 +11,7 @@ import { isNotUndefined } from '../utils';
 
 export const noInstructionForKnownSubjects: SchedulingRule = {
   id: 'noInstructionForKnownSubjects',
+  hasLessPriorityThan: [],
   sortingFunctionCreator: ({ scheduled }) => {
     const knownSubjects = scheduled
       .filter((description) => description.learningState !== 'notLearned')
@@ -30,11 +31,11 @@ export const noInstructionForKnownSubjects: SchedulingRule = {
       return 0;
     };
   },
-  hasLessPriorityThan: [],
 };
 
 export const learnParentsAfterChildren: SchedulingRule = {
   id: 'learnParentsAfterChildren',
+  hasLessPriorityThan: ['noInstructionForKnownSubjects'],
   sortingFunctionCreator: ({ scheduled, all }) => {
     const scheduledMap = convertToMap(scheduled);
     const notLearnedMap = convertToMap(
@@ -57,11 +58,11 @@ export const learnParentsAfterChildren: SchedulingRule = {
               ? -1
               : 0;
   },
-  hasLessPriorityThan: ['noInstructionForKnownSubjects'],
 };
 
 export const prioritizeLearningStates: SchedulingRule = {
   id: 'prioritizeLearningStates',
+  hasLessPriorityThan: ['learnParentsAfterChildren'],
   sortingFunctionCreator: () => {
     const learningStateValues: Record<LearningState, number> = {
       learningForRepeat: 3,
@@ -74,11 +75,43 @@ export const prioritizeLearningStates: SchedulingRule = {
       learningStateValues[b.learningState] -
       learningStateValues[a.learningState];
   },
-  hasLessPriorityThan: ['learnParentsAfterChildren'],
+  maximizeTowards1: {
+    scheduledOfLearning: ({ scheduled, all }) =>
+      scheduled.length /
+      all.filter(
+        (d) =>
+          d.learningState === 'learning' ||
+          d.learningState === 'learningForRepeat',
+      ).length,
+
+    learningOfScheduled: ({ scheduled, all }) =>
+      all.filter(
+        (d) =>
+          d.learningState === 'learning' ||
+          d.learningState === 'learningForRepeat',
+      ).length / scheduled.length,
+
+    scheduledForRepeatOfAllForRepeat: ({ scheduled, all }) => {
+      const scheduledForRepeat = scheduled.filter(
+        (d) => d.learningState === 'forRepeat',
+      ).length;
+      const allForRepeat = all.filter(
+        (d) => d.learningState === 'forRepeat',
+      ).length;
+
+      return allForRepeat === 0 ? 1 : scheduledForRepeat / allForRepeat;
+    },
+  },
+  keep0: {
+    learnedScheduledOfScheduled: ({ scheduled }) =>
+      scheduled.filter((d) => d.learningState === 'learned').length /
+      scheduled.length,
+  },
 };
 
 export const instructionFirst: SchedulingRule = {
   id: 'instructionFirst',
+  hasLessPriorityThan: ['prioritizeLearningStates'],
   sortingFunctionCreator: () => (a, b) => {
     if (a.isIntroduction) {
       if (a.subjects?.every((subject) => b.subjects?.includes(subject))) {
@@ -92,18 +125,18 @@ export const instructionFirst: SchedulingRule = {
 
     return 0;
   },
-  hasLessPriorityThan: ['prioritizeLearningStates'],
 };
 
 export const prioritizeByRelevance: SchedulingRule = {
   id: 'prioritizeByRelevance',
+  hasLessPriorityThan: ['instructionFirst'],
   sortingFunctionCreator: () => (a, b) =>
     (a.relevance ?? 0) - (b.relevance ?? 0),
-  hasLessPriorityThan: ['instructionFirst'],
 };
 
 export const learnLinkedDescriptionsTogether: SchedulingRule = {
   id: 'learnLinkedDescriptionsTogether',
+  hasLessPriorityThan: ['prioritizeByRelevance'],
   sortingFunctionCreator: ({ scheduled, all }) => {
     const relevantForLinkingMap = {
       ...convertToMap(scheduled),
@@ -122,11 +155,11 @@ export const learnLinkedDescriptionsTogether: SchedulingRule = {
       ]).filter((value) => relevantForLinkingMap[value]).length;
     return (a, b): number => countLinks(b) - countLinks(a);
   },
-  hasLessPriorityThan: ['prioritizeByRelevance'],
 };
 
 export const learnCategoriesTogether: SchedulingRule = {
   id: 'learnCategoriesTogether',
+  hasLessPriorityThan: ['learnLinkedDescriptionsTogether'],
   sortingFunctionCreator: ({ scheduled, all }) => {
     const learning = all.filter(
       (description) =>
@@ -143,14 +176,13 @@ export const learnCategoriesTogether: SchedulingRule = {
       intersection(b.categories ?? [], learningAndScheduledCategories).length -
       intersection(a.categories ?? [], learningAndScheduledCategories).length;
   },
-  hasLessPriorityThan: ['learnLinkedDescriptionsTogether'],
 };
 
 export const prioritizeByComplexity: SchedulingRule = {
   id: 'prioritizeByComplexity',
+  hasLessPriorityThan: ['learnCategoriesTogether'],
   sortingFunctionCreator: () => (a, b) =>
     (a.complexity ?? 0) - (b.complexity ?? 0),
-  hasLessPriorityThan: ['learnCategoriesTogether'],
 };
 
 export const computeMasteryWithResultsOfChildren: SchedulingRule = {

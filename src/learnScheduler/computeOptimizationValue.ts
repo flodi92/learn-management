@@ -1,66 +1,71 @@
 import { TaskDescriptionWithStatistics } from './learnScheduler.model';
 
-export const computeOptimizationValue1 = (
-  scheduled: TaskDescriptionWithStatistics[],
-  all: TaskDescriptionWithStatistics[],
-) => {
-  return {
-    value: Math.min(
-      1,
-      scheduled.length /
-        all.filter((d) => d.learningState === 'learning').length,
-    ),
+interface OptimizationProps {
+  scheduled: TaskDescriptionWithStatistics[];
+  all: TaskDescriptionWithStatistics[];
+}
 
-    goal: 'maximizeTowards1',
-  };
-};
+// export const computeOptimizationValue1 = ({
+//   scheduled,
+//   all,
+// }: OptimizationProps) => {
+//   return {
+//     value: Math.min(
+//       1,
+//       scheduled.length /
+//         all.filter((d) => d.learningState === 'learning').length,
+//     ),
 
-export const computeOptimizationValue2 = (
-  scheduled: TaskDescriptionWithStatistics[],
-  all: TaskDescriptionWithStatistics[],
-) => {
-  return {
-    value: Math.min(
-      1,
-      all.filter((d) => d.learningState === 'learning').length /
-        scheduled.length,
-    ),
-    goal: 'maximizeTowards1',
-  };
-};
+//     goal: 'maximizeTowards1',
+//   };
+// };
 
-export const computeOptimizationValue3 = (
-  scheduled: TaskDescriptionWithStatistics[],
-  all: TaskDescriptionWithStatistics[],
-) => {
-  return {
-    value:
-      scheduled.filter((d) => d.learningState === 'learned').length /
-      scheduled.length,
-    goal: 'keep0',
-  };
-};
+// export const computeOptimizationValue2 = ({
+//   scheduled,
+//   all,
+// }: OptimizationProps) => {
+//   return {
+//     value: Math.min(
+//       1,
+//       all.filter((d) => d.learningState === 'learning').length /
+//         scheduled.length,
+//     ),
+//     goal: 'maximizeTowards1',
+//   };
+// };
 
-export const computeOptimizationValue4 = (
-  scheduled: TaskDescriptionWithStatistics[],
-  all: TaskDescriptionWithStatistics[],
-) => {
-  const scheduledForRepeat = scheduled.filter(
-    (d) => d.learningState === 'forRepeat',
-  ).length;
-  const allForRepeat = all.filter(
-    (d) => d.learningState === 'forRepeat',
-  ).length;
-  return {
-    value: allForRepeat === 0 ? 1 : scheduledForRepeat / allForRepeat,
-    goal: 'maximizeTowards1',
-  };
-};
+// export const computeOptimizationValue3 = ({
+//   scheduled,
+//   all,
+// }: OptimizationProps) => {
+//   return {
+//     value:
+//       scheduled.filter((d) => d.learningState === 'learned').length /
+//       scheduled.length,
+//     goal: 'keep0',
+//   };
+// };
 
-export const computeOptimizationValue5 = (
-  scheduled: TaskDescriptionWithStatistics[],
-  all: TaskDescriptionWithStatistics[],
-) => {
+// export const computeOptimizationValue4 = ({
+//   scheduled,
+//   all,
+// }: OptimizationProps) => {
+//   const scheduledForRepeat = scheduled.filter(
+//     (d) => d.learningState === 'forRepeat',
+//   ).length;
+//   const allForRepeat = all.filter(
+//     (d) => d.learningState === 'forRepeat',
+//   ).length;
+//   return {
+//     value: allForRepeat === 0 ? 1 : scheduledForRepeat / allForRepeat,
+//     goal: 'maximizeTowards1',
+//   };
+// };
+
+export const computeOptimizationValue5 = ({
+  scheduled,
+  all,
+}: OptimizationProps) => {
   const scheduledLearningOrForRepeat = Object.fromEntries(
     scheduled
       .filter(
