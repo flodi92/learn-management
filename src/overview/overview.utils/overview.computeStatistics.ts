@@ -217,11 +217,43 @@ class StatisticsComputation<
   }
 }
 
+class GlobalStatisticsComputation<
+  TD extends TaskDescription,
+  GroupType extends string,
+  TaskDescriptionStatistics extends object,
+  AggregatedStatistics extends object,
+  GlobalStatistics extends object,
+> extends StatisticsComputation<
+  TD,
+  GroupType,
+  TaskDescriptionStatistics,
+  AggregatedStatistics
+> {
+  constructor(
+    private propsWithGlobal: StatisticsComputationProps<
+      TD,
+      GroupType,
+      TaskDescriptionStatistics,
+      AggregatedStatistics
+    > & { globalStatistics: GlobalStatistics },
+  ) {
+    super(propsWithGlobal);
+  }
+
+  get statistics() {
+    return {
+      ...super.statistics,
+      globalStatistics: this.propsWithGlobal.globalStatistics,
+    };
+  }
+}
+
 export const computeStatistics = <
   TD extends TaskDescription,
   GroupType extends string,
   TaskDescriptionStatistics extends object,
   AggregatedStatistics extends object,
+  GlobalStatistics extends object,
 >(
   idTaskDescriptionMapping: Record<string, TD>,
   results: TimedResult[],
@@ -242,6 +274,7 @@ export const computeStatistics = <
   getGroupSelection: (
     parentGroups: readonly (readonly [GroupType, string | number])[],
   ) => boolean | undefined,
+  globalStatistics: GlobalStatistics,
 ): OverviewRecursiveUndeterminedStatistics<
   TaskDescriptionStatistics | AggregatedStatistics,
   GroupTypeOrTaskDescription<GroupType>
@@ -253,11 +286,12 @@ export const computeStatistics = <
     getLabelFromId,
   );
 
-  return new StatisticsComputation<
+  return new GlobalStatisticsComputation<
     TD,
     GroupType,
     TaskDescriptionStatistics,
-    AggregatedStatistics
+    AggregatedStatistics,
+    GlobalStatistics
   >({
     taskDescriptionStatisticsTuples,
     groupTypes,
@@ -267,5 +301,6 @@ export const computeStatistics = <
     getSelectedIds,
     getGroupSelection,
     parentGroups: [],
+    globalStatistics,
   });
 };

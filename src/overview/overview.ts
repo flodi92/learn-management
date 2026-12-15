@@ -1,19 +1,14 @@
 import { DevelopmentActions } from '../development/development.actions';
+import { computeEvaluationValues } from '../learnScheduler/computeEvaluationValues';
 import { TaskDescription, TimedResult } from '../model';
-import {
-  OverviewAggregatedStatisticsItem,
-  OverviewGroupType,
-  OverviewRecursiveStatistics,
-} from './overview.model';
+import { isNotUndefined } from '../utils';
+import { DisplayComputedStatistics, OverviewGroupType } from './overview.model';
 import { computeAggregatedStatistics } from './overview.utils/overview.computeAggregatedStatistics';
 import { computeStatistics } from './overview.utils/overview.computeStatistics';
 import { computeTaskDescriptionsStatistics } from './overview.utils/overview.computeTaskDescriptionsStatistics';
 import { displaySelectableComputedStatistics } from './overview.utils/overview.displaySelectableComputedStatistics';
-import { DisplayComputedStatistics } from './overview.model';
 import { getOverviewGroups } from './overview.utils/overview.getOverviewGroups';
 import { getSelectionKey } from './overview.utils/overview.getSelectionKey';
-import { computeEvaluationValues } from '../learnScheduler/computeEvaluationValues';
-import { isNotUndefined } from '../utils';
 
 export abstract class Overview<TD extends TaskDescription> {
   public developmentActions?: DevelopmentActions;
@@ -31,23 +26,17 @@ export abstract class Overview<TD extends TaskDescription> {
     const selectedItems = await displaySelectableComputedStatistics(
       this.displayComputedStatistics.bind(this),
       (getSelectedIds, getGroupSelection) => {
-        const timestamp = Date.now();
-        const allTaskDescriptions = Object.values(idTaskDescriptionMapping);
         const results = getResults();
-        const selectedTaskDescriptions = getSelectedIds()
-          .map((id) => idTaskDescriptionMapping[id])
-          .filter(isNotUndefined);
-        const evaluationValues = computeEvaluationValues({
-          scheduled: selectedTaskDescriptions,
-          all: allTaskDescriptions,
-          timestamp,
-          results,
-        });
-
-        const statistics = computeStatistics(
+        const globalStatistics = this.getGlobalStatistics(
           idTaskDescriptionMapping,
           results,
-          timestamp,
+          getSelectedIds,
+        );
+
+        return computeStatistics(
+          idTaskDescriptionMapping,
+          results,
+          this.timestamp,
           this.getLabelFromId,
           ['category', 'relevance', 'subject'] satisfies OverviewGroupType[],
           [
@@ -60,35 +49,36 @@ export abstract class Overview<TD extends TaskDescription> {
           computeAggregatedStatistics,
           getSelectedIds,
           (parentGroups) => getGroupSelection()[getSelectionKey(parentGroups)],
+          globalStatistics,
         );
-
-        return {
-          get statistics() {
-            const rootStatistics =
-              statistics.statistics as OverviewAggregatedStatisticsItem;
-            return {
-              ...rootStatistics,
-              globalStatistics: evaluationValues,
-            };
-          },
-          get defaultGroupType() {
-            return statistics.defaultGroupType;
-          },
-          get parentGroups() {
-            return statistics.parentGroups;
-          },
-          get possibleGroupTypes() {
-            return statistics.possibleGroupTypes;
-          },
-          getChildren: statistics.getChildren.bind(statistics),
-          getChildrenIds: statistics.getChildrenIds?.bind(statistics),
-        } satisfies OverviewRecursiveStatistics;
       },
       preselectedTaskDescriptions.map(({ id }) => id),
       this.developmentActions,
     );
 
     return selectedItems.map((id) => idTaskDescriptionMapping[id]);
+  }
+
+  private getGlobalStatistics(
+    idTaskDescriptionMapping: Record<string, TD>,
+    results: TimedResult[],
+    getSelectedIds: () => string[],
+  ) {
+    const allTaskDescriptions = Object.values(idTaskDescriptionMapping);
+    const selectedTaskDescriptions = getSelectedIds()
+      .map((id) => idTaskDescriptionMapping[id])
+      .filter(isNotUndefined);
+
+    return computeEvaluationValues({
+      scheduled: selectedTaskDescriptions,
+      all: allTaskDescriptions,
+      timestamp: this.timestamp,
+      results,
+    });
+  }
+
+  private get timestamp() {
+    return Date.now();
   }
 
   protected abstract displayComputedStatistics(
