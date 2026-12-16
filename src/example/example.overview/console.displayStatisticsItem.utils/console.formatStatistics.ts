@@ -63,15 +63,15 @@ const formatSelectionState = (
   return isFocused ? highlighted : unfocusedSelectionColor(highlighted);
 };
 
-const formatGlobalPercent = (value: number): string => {
-  if (Number.isFinite(value)) return `${Math.round(value * 100)}%`;
-  if (value === Infinity) return '∞%';
-  if (value === -Infinity) return '-∞%';
-  return 'NaN%';
-};
+const formatGlobalPercent = (value: number): string =>
+  Number.isFinite(value) ? `${Math.round(value * 100)}%` : '-';
 
 const colorKeep0Percent = (value: number, text: string): string =>
-  value === 0 ? mixColor(1)(text) : mixColor(0)(text);
+  !Number.isFinite(value)
+    ? mixColor(value)(text)
+    : value === 0
+      ? mixColor(1)(text)
+      : mixColor(0)(text);
 
 const formatGlobalStatistics = (
   statistics: OverviewAggregatedStatisticsItem,
@@ -80,22 +80,27 @@ const formatGlobalStatistics = (
   if (!globalStatistics) return undefined;
 
   const maximizeTowards1 = globalStatistics.maximizeTowards1
-    .map(([id, value]) => {
+    .map(([id, value], idx, { length }) => {
       const percent = formatGlobalPercent(value);
-      return `${camelCaseToWords(id)}: ${mixColor(value)(percent)}`;
+      const isLast = idx + 1 === length;
+      return mixColor(value)(`${camelCaseToWords(id)}: ${percent}, `);
     })
-    .join(', ');
+    .join('');
 
   const keep0 = globalStatistics.keep0
-    .map(([id, value]) => {
+    .map(([id, value], idx, { length }) => {
       const percent = formatGlobalPercent(value);
-      return `${camelCaseToWords(id)}: ${colorKeep0Percent(value, percent)}`;
+      const isLast = idx + 1 === length;
+      return colorKeep0Percent(
+        value,
+        `${camelCaseToWords(id)}: ${percent}${isLast ? '' : ', '}`,
+      );
     })
-    .join(', ');
+    .join('');
 
   const sections = [maximizeTowards1, keep0].filter(isNotUndefined);
 
-  return sections.length ? sections.join(', ') : undefined;
+  return sections.length ? sections.join(' ') : undefined;
 };
 
 // "0/5" is shortened to "5", the number of selected values is always italic.

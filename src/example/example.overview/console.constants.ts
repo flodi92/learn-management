@@ -6,6 +6,7 @@ const greenArray = [47, 140, 58] as const;
 const redArray = [166, 26, 26] as const;
 
 export const mixColor = (value: number) => {
+  if (!Number.isFinite(value)) return chalk.dim;
   value = Math.max(0, Math.min(1, value));
   const [r, g, b] = Array.from({ length: 3 }).map((_, idx) => {
     const greenPart = greenArray[idx];
