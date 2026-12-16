@@ -23,6 +23,7 @@ import {
   selectionHighlightColor,
   selectionStateIndicators,
   unfocusedSelectionColor,
+  mixColor,
 } from '../console.constants';
 
 const summarizedTaskDescriptionKeys = new Set<string>([
@@ -69,20 +70,8 @@ const formatGlobalPercent = (value: number): string => {
   return 'NaN%';
 };
 
-const colorMaximizeTowards1Percent = (value: number, text: string): string => {
-  if (Number.isNaN(value)) return chalk.red(text);
-  if (!Number.isFinite(value)) {
-    return value > 1 ? chalk.green(text) : chalk.red(text);
-  }
-
-  const clamped = Math.max(0, Math.min(1, value));
-  const red = Math.round((1 - clamped) * 255);
-  const green = Math.round(clamped * 255);
-  return chalk.rgb(red, green, 0)(text);
-};
-
 const colorKeep0Percent = (value: number, text: string): string =>
-  value === 0 ? chalk.green(text) : chalk.red(text);
+  value === 0 ? mixColor(1)(text) : mixColor(0)(text);
 
 const formatGlobalStatistics = (
   statistics: OverviewAggregatedStatisticsItem,
@@ -93,7 +82,7 @@ const formatGlobalStatistics = (
   const maximizeTowards1 = globalStatistics.maximizeTowards1
     .map(([id, value]) => {
       const percent = formatGlobalPercent(value);
-      return `${camelCaseToWords(id)}: ${colorMaximizeTowards1Percent(value, percent)}`;
+      return `${camelCaseToWords(id)}: ${mixColor(value)(percent)}`;
     })
     .join(', ');
 

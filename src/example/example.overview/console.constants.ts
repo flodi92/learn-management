@@ -2,6 +2,23 @@ import chalk from 'chalk';
 import { LearningState } from '../../model';
 import { SelectionState } from '../../overview/overview.model';
 
+const greenArray = [47, 140, 58] as const;
+const redArray = [140, 47, 47] as const;
+
+export const mixColor = (value: number) => {
+  value = Math.max(0, Math.min(1, value));
+  const [r, g, b] = Array.from({ length: 3 }).map((_, idx) => {
+    const greenPart = greenArray[idx];
+    const redPart = redArray[idx];
+    return Math.round(greenPart * value + redPart * (1 - value));
+  });
+
+  return chalk.hex(`rgb(${r}, ${g}, ${b})`);
+};
+
+const green = mixColor(1);
+const red = mixColor(0);
+
 export const learningStateColors: Record<
   LearningState,
   (text: string) => string
@@ -10,7 +27,7 @@ export const learningStateColors: Record<
   learningForRepeat: chalk.hex('#b52aa9'),
   learning: chalk.hex('#4042ad'),
   forRepeat: chalk.hex('#00b59d'),
-  learned: chalk.hex('#2f8c3a'),
+  learned: green,
 };
 
 export const headingColor = chalk.bold.italic;
@@ -32,8 +49,8 @@ export const selectionStateIndicators: Record<
 // Shown instead of the last repetition if no taskDescription has been trained.
 export const neverTrained = 'never trained';
 
-export const correctExaminationColor = chalk.green;
-export const incorrectExaminationColor = chalk.red;
+export const correctExaminationColor = green;
+export const incorrectExaminationColor = red;
 
 export const selectionHighlightColor = chalk.bgHex('#4a4827');
 export const selectedColor = chalk.italic;
