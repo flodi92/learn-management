@@ -3,7 +3,7 @@ import { LearningState } from '../../model';
 import { SelectionState } from '../../overview/overview.model';
 
 const greenArray = [47, 140, 58] as const;
-const redArray = [140, 47, 47] as const;
+const redArray = [166, 26, 26] as const;
 
 export const mixColor = (value: number) => {
   value = Math.max(0, Math.min(1, value));
@@ -13,7 +13,7 @@ export const mixColor = (value: number) => {
     return Math.round(greenPart * value + redPart * (1 - value));
   });
 
-  return chalk.hex(`rgb(${r}, ${g}, ${b})`);
+  return chalk.rgb(r, g, b);
 };
 
 const green = mixColor(1);
