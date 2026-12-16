@@ -235,15 +235,26 @@ class GlobalStatisticsComputation<
       GroupType,
       TaskDescriptionStatistics,
       AggregatedStatistics
-    > & { globalStatistics: GlobalStatistics },
+    > & { getGlobalStatistics: () => GlobalStatistics },
   ) {
     super(propsWithGlobal);
   }
 
+  private cachedGlobalSelectionKey?: string;
+  private cachedGlobalStatistics?: GlobalStatistics;
+
   get statistics() {
+    const selectionKey = JSON.stringify(
+      [...this.propsWithGlobal.getSelectedIds()].sort(),
+    );
+    if (selectionKey !== this.cachedGlobalSelectionKey) {
+      this.cachedGlobalSelectionKey = selectionKey;
+      this.cachedGlobalStatistics = this.propsWithGlobal.getGlobalStatistics();
+    }
+
     return {
       ...super.statistics,
-      globalStatistics: this.propsWithGlobal.globalStatistics,
+      globalStatistics: this.cachedGlobalStatistics,
     };
   }
 }
@@ -253,7 +264,7 @@ export const computeStatistics = <
   GroupType extends string,
   TaskDescriptionStatistics extends object,
   AggregatedStatistics extends object,
-  GlobalStatistics extends object,
+  GlobalStatistics extends object = object,
 >(
   idTaskDescriptionMapping: Record<string, TD>,
   results: TimedResult[],
@@ -274,7 +285,7 @@ export const computeStatistics = <
   getGroupSelection: (
     parentGroups: readonly (readonly [GroupType, string | number])[],
   ) => boolean | undefined,
-  globalStatistics: GlobalStatistics,
+  getGlobalStatistics: () => GlobalStatistics,
 ): OverviewRecursiveUndeterminedStatistics<
   TaskDescriptionStatistics | AggregatedStatistics,
   GroupTypeOrTaskDescription<GroupType>
@@ -301,6 +312,6 @@ export const computeStatistics = <
     getSelectedIds,
     getGroupSelection,
     parentGroups: [],
-    globalStatistics,
+    getGlobalStatistics,
   });
 };

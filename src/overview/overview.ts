@@ -27,11 +27,6 @@ export abstract class Overview<TD extends TaskDescription> {
       this.displayComputedStatistics.bind(this),
       (getSelectedIds, getGroupSelection) => {
         const results = getResults();
-        const globalStatistics = this.getGlobalStatistics(
-          idTaskDescriptionMapping,
-          results,
-          getSelectedIds,
-        );
 
         return computeStatistics(
           idTaskDescriptionMapping,
@@ -49,7 +44,12 @@ export abstract class Overview<TD extends TaskDescription> {
           computeAggregatedStatistics,
           getSelectedIds,
           (parentGroups) => getGroupSelection()[getSelectionKey(parentGroups)],
-          globalStatistics,
+          () =>
+            this.getGlobalStatistics(
+              idTaskDescriptionMapping,
+              results,
+              getSelectedIds,
+            ),
         );
       },
       preselectedTaskDescriptions.map(({ id }) => id),
