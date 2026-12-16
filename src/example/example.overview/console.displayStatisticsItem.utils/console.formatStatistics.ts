@@ -80,9 +80,8 @@ const formatGlobalStatistics = (
   if (!globalStatistics) return undefined;
 
   const maximizeTowards1 = globalStatistics.maximizeTowards1
-    .map(([id, value], idx, { length }) => {
+    .map(([id, value]) => {
       const percent = formatGlobalPercent(value);
-      const isLast = idx + 1 === length;
       return mixColor(value)(`${camelCaseToWords(id)}: ${percent}, `);
     })
     .join('');
