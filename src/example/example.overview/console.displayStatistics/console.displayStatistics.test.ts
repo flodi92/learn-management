@@ -111,7 +111,8 @@ describe('ConsoleDisplayStatistics', () => {
       }),
     );
 
-    expect(view()[1]).toContain('global statistics:');
+    expect(view()[1]).toContain('scheduled of learning: 25%');
+    expect(view()[1]).toContain('learned scheduled of scheduled: 0%');
     expect(view()[2]).toBe('  category statistics');
   });
 

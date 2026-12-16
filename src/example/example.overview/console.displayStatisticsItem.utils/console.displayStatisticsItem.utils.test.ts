@@ -10,6 +10,7 @@ import {
   correctExaminationColor,
   incorrectExaminationColor,
   learningStateColors,
+  mixColor,
   selectedColor,
   sumColor,
   selectionHighlightColor,
@@ -319,7 +320,7 @@ describe('formatStatisticsDetails', () => {
     });
 
     expect(stripAnsi(line)).toBe(
-      'global statistics: maximize towards1: scheduled of learning: 0%, scheduled for repeat of all for repeat: 50%, learning of scheduled: 125% | keep0: learned scheduled of scheduled: 0%, custom keep0 statistic: 10%',
+      'scheduled of learning: 0%, scheduled for repeat of all for repeat: 50%, learning of scheduled: 125%,  learned scheduled of scheduled: 0%, custom keep0 statistic: 10%',
     );
   });
 
@@ -342,11 +343,11 @@ describe('formatStatisticsDetails', () => {
         },
       });
 
-      expect(line).toContain(chalk.rgb(255, 0, 0)('0%'));
-      expect(line).toContain(chalk.rgb(128, 128, 0)('50%'));
-      expect(line).toContain(chalk.rgb(0, 255, 0)('120%'));
-      expect(line).toContain(chalk.green('0%'));
-      expect(line).toContain(chalk.red('30%'));
+      expect(line).toContain(mixColor(0)('min value: 0%, '));
+      expect(line).toContain(mixColor(0.5)('middle value: 50%, '));
+      expect(line).toContain(mixColor(1.2)('max value: 120%, '));
+      expect(line).toContain(mixColor(1)('perfect keep0: 0%, '));
+      expect(line).toContain(mixColor(0)('failed keep0: 30%'));
     } finally {
       chalk.level = previousLevel;
     }
