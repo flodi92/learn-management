@@ -99,7 +99,7 @@ export const prioritizeLearningStates: SchedulingRule = {
         (d) => d.learningState === 'forRepeat',
       ).length;
 
-      return allForRepeat === 0 ? 1 : scheduledForRepeat / allForRepeat;
+      return scheduledForRepeat / allForRepeat;
     },
   },
   keep0: {
