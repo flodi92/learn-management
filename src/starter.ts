@@ -33,7 +33,7 @@ export class Starter<TD extends TaskDescription> {
       numberOfTaskDescriptions,
     );
     const session = await this.overview.displayStatistics(
-      this.scheduler.idTaskDescriptionMapping,
+      this.scheduler.taskDescriptions,
       () => this.scheduler.results,
       suggestedSession,
     );

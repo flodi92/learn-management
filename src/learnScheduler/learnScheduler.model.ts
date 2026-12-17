@@ -1,6 +1,6 @@
 import {
   TaskDescription,
-  TaskDescriptionStatisticsItem,
+  TaskDescriptionWithStatistics,
   TimedResult,
 } from '../model';
 
@@ -19,9 +19,6 @@ export type SortingFunctionCreator = (
 
 export type SchedulingState =
   'toFewScheduled' | 'toMuchScheduled' | 'enoughScheduled';
-
-export interface TaskDescriptionWithStatistics
-  extends TaskDescription, TaskDescriptionStatisticsItem {}
 
 export interface ResultOfRelativeTime extends Omit<TimedResult, 'timestamp'> {
   daysBefore: number;
@@ -42,7 +39,7 @@ export interface SnapshotData {
 }
 export type SelectResults = (
   results: TimedResult[],
-  taskDescriptionsMap: Record<string, TaskDescription>,
+  taskDescriptionsMap: Record<string, TaskDescriptionWithChildren>,
 ) => Record<string, TimedResult[]>;
 
 export const schedulingRuleIds = [
@@ -72,6 +69,8 @@ export interface SchedulingRule {
   maximizeTowards1?: Record<string, EvaluationFunction>;
   keep0?: Record<string, EvaluationFunction>;
 }
-export interface TaskDescriptionWithChildren extends TaskDescription {
+export type TaskDescriptionWithChildren<
+  TD extends TaskDescription = TaskDescription,
+> = TD & {
   children: string[];
-}
+};

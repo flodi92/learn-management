@@ -1,16 +1,19 @@
 import { TaskDescription, TimedResult } from '../../model';
 import { computeTaskDescriptionsStatistics } from './overview.computeTaskDescriptionsStatistics';
 import { convertDayToTimestamp } from '../../utils';
+import { getTaskDescriptionsWithChildren } from '../../learnScheduler/learnScheduler.utils/getTaskDescriptionsWithChildren';
 
 describe('computeTaskDescriptionsStatistics', () => {
   it('uses the scheduler memory model and learning states of the results of each taskDescription', () => {
-    const tasks: Record<string, TaskDescription> = {
-      parent: { id: 'parent' },
-      child: { id: 'child', parents: ['parent'] },
-      learning: { id: 'learning' },
-      dropped: { id: 'dropped' },
-      new: { id: 'new' },
-    };
+    const tasks: TaskDescription[] = [
+      { id: 'parent' },
+      { id: 'child', parents: ['parent'] },
+      { id: 'learning' },
+      { id: 'dropped' },
+      { id: 'new' },
+    ];
+    const taskDescriptionWithChildrenMapping =
+      getTaskDescriptionsWithChildren(tasks);
     const results: TimedResult[] = [
       ...[0, 1, 3, 7].map((day) => ({
         id: 'child',
@@ -24,26 +27,27 @@ describe('computeTaskDescriptionsStatistics', () => {
     ];
     const items = Object.fromEntries(
       computeTaskDescriptionsStatistics(
-        tasks,
+        taskDescriptionWithChildrenMapping,
         results,
         convertDayToTimestamp(15),
         (id) => `Label ${id}`,
       ).map(([id, task, statistics]) => {
-        expect(task).toBe(tasks[id]);
+        expect(task).toBe(taskDescriptionWithChildrenMapping[id]);
         return [id, statistics];
       }),
     );
 
-    // Results are not inherited by the parents, so there is no item without results
+    // Only taskDescriptions with direct results get children results aggregated
     expect(items.parent).toMatchObject({
       id: 'parent',
       label: 'Label parent',
       learningState: 'notLearned',
       numberOfRepetitions: 0,
-      mastery: 0,
       lastRepetitionBefore: Infinity,
-      examinations: [],
+      lastCorrectness: undefined,
     });
+    expect(items.parent.mastery).toBe(0);
+    expect(items.parent.lastMastery).toBeUndefined();
     expect(items.child).toMatchObject({
       id: 'child',
       label: 'Label child',
@@ -66,7 +70,9 @@ describe('computeTaskDescriptionsStatistics', () => {
   });
 
   it('reports learnt states before and after the recall threshold', () => {
-    const tasks = { a: { id: 'a' } };
+    const tasks = [{ id: 'a' }];
+    const taskDescriptionWithChildrenMapping =
+      getTaskDescriptionsWithChildren(tasks);
     const results = [...Array(10).keys()].map((day) => ({
       id: 'a',
       timestamp: convertDayToTimestamp(day),
@@ -74,7 +80,7 @@ describe('computeTaskDescriptionsStatistics', () => {
     }));
     expect(
       computeTaskDescriptionsStatistics(
-        tasks,
+        taskDescriptionWithChildrenMapping,
         results,
         convertDayToTimestamp(9),
         (id) => id,
@@ -82,7 +88,7 @@ describe('computeTaskDescriptionsStatistics', () => {
     ).toBe('learningForRepeat');
     expect(
       computeTaskDescriptionsStatistics(
-        tasks,
+        taskDescriptionWithChildrenMapping,
         results,
         convertDayToTimestamp(40),
         (id) => id,
@@ -91,11 +97,13 @@ describe('computeTaskDescriptionsStatistics', () => {
   });
 
   it('lists the examinations counted as repetitions, the most recent first, with the confusions as labels', () => {
-    const tasks: Record<string, TaskDescription> = {
-      a: { id: 'a' },
-      b: { id: 'b' },
-      c: { id: 'c', parents: ['a'] },
-    };
+    const tasks: TaskDescription[] = [
+      { id: 'a' },
+      { id: 'b' },
+      { id: 'c', parents: ['a'] },
+    ];
+    const taskDescriptionWithChildrenMapping =
+      getTaskDescriptionsWithChildren(tasks);
     const results: TimedResult[] = [
       { id: 'a', timestamp: convertDayToTimestamp(1), correctness: 1 },
       {
@@ -108,7 +116,7 @@ describe('computeTaskDescriptionsStatistics', () => {
     ];
     const items = Object.fromEntries(
       computeTaskDescriptionsStatistics(
-        tasks,
+        taskDescriptionWithChildrenMapping,
         results,
         convertDayToTimestamp(10),
         (id) => `Label ${id}`,

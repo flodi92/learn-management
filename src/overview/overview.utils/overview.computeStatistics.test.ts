@@ -5,12 +5,14 @@ import { computeStatistics } from './overview.computeStatistics';
 import { computeTaskDescriptionsStatistics } from './overview.computeTaskDescriptionsStatistics';
 import { getOverviewGroups } from './overview.getOverviewGroups';
 import { convertDayToTimestamp } from '../../utils';
+import { getTaskDescriptionsWithChildren } from '../../learnScheduler/learnScheduler.utils/getTaskDescriptionsWithChildren';
 
-const tasks: Record<string, TaskDescription> = {
-  repeat: { id: 'repeat', categories: ['a'], relevance: 2 },
-  learning: { id: 'learning', categories: ['a', 'b'] },
-  dropped: { id: 'dropped', categories: ['b'] },
-};
+const tasks: TaskDescription[] = [
+  { id: 'repeat', categories: ['a'], relevance: 2 },
+  { id: 'learning', categories: ['a', 'b'] },
+  { id: 'dropped', categories: ['b'] },
+];
+const taskDescriptionWithChildrenMapping = getTaskDescriptionsWithChildren(tasks);
 const results: TimedResult[] = [
   ...[...Array(10).keys()].map((day) => ({
     id: 'repeat',
@@ -23,7 +25,7 @@ const results: TimedResult[] = [
 
 const createStatistics = (getSelectedIds: () => string[] = () => []) =>
   computeStatistics(
-    tasks,
+    taskDescriptionWithChildrenMapping,
     results,
     convertDayToTimestamp(15),
     (id) => `Label ${id}`,
@@ -81,7 +83,7 @@ describe('computeStatistics with optional group types', () => {
     ).toEqual(['notSelected']);
     expect(
       Object.keys(
-        createStatistics(() => Object.keys(tasks)).getChildren(
+        createStatistics(() => tasks.map(({ id }) => id)).getChildren(
           'selectionState',
         )!,
       ),

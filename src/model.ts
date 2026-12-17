@@ -1,3 +1,5 @@
+import { TaskDescriptionWithChildren } from './learnScheduler/learnScheduler.model';
+
 export interface Task {
   taskDescriptionId: string;
 }
@@ -66,3 +68,5 @@ export interface TimedResult extends Result {
 }
 
 export type SaveData = TimedResult[];
+export interface TaskDescriptionWithStatistics
+  extends TaskDescriptionWithChildren, TaskDescriptionStatisticsItem {}

@@ -1,13 +1,13 @@
 import { TaskDescription } from '../../model';
 import { TaskDescriptionWithChildren } from '../learnScheduler.model';
 
-export const getTaskDescriptionsWithChildren = (
-  taskDescriptionsMap: Record<string, TaskDescription>,
-): Record<string, TaskDescriptionWithChildren> => {
+export const getTaskDescriptionsWithChildren = <TD extends TaskDescription>(
+  taskDescriptions: TD[],
+): Record<string, TaskDescriptionWithChildren<TD>> => {
   const taskDescriptionWithChildren = Object.fromEntries(
-    Object.entries(taskDescriptionsMap).map(([id, description]) => [
-      id,
-      { ...description, children: [] } as TaskDescriptionWithChildren,
+    taskDescriptions.map((description) => [
+      description.id,
+      { ...description, children: [] } as TaskDescriptionWithChildren<TD>,
     ]),
   );
 

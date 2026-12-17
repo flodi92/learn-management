@@ -16,6 +16,7 @@ import { getOverviewGroups } from './overview.getOverviewGroups';
 import { getSelectionKey } from './overview.getSelectionKey';
 import { toRecursiveStatistics } from './overview.toRecursiveStatistics';
 import { convertDayToTimestamp } from '../../utils';
+import { getTaskDescriptionsWithChildren } from '../../learnScheduler/learnScheduler.utils/getTaskDescriptionsWithChildren';
 
 const taskDescriptionStatistics: OverviewAggregatedStatisticsItem = {
   lastRepetitionBefore: convertDayToTimestamp(1),
@@ -142,14 +143,16 @@ describe('OverviewDisplaySelectableComputedStatistics group toggling', () => {
 });
 
 describe('OverviewDisplaySelectableComputedStatistics selectionState group toggling', () => {
-  const tasks: Record<string, TaskDescription> = {
-    a: { id: 'a', categories: ['x'] },
-    b: { id: 'b', categories: ['x'] },
-    c: { id: 'c', categories: ['y'] },
-  };
+  const tasks: TaskDescription[] = [
+    { id: 'a', categories: ['x'] },
+    { id: 'b', categories: ['x'] },
+    { id: 'c', categories: ['y'] },
+  ];
+  const taskDescriptionWithChildrenMapping =
+    getTaskDescriptionsWithChildren(tasks);
 
   // Only taskDescriptions with results appear in the statistics
-  const results: TimedResult[] = Object.keys(tasks).map((id) => ({
+  const results: TimedResult[] = tasks.map(({ id }) => ({
     id,
     timestamp: 0,
     correctness: 1,
@@ -167,7 +170,7 @@ describe('OverviewDisplaySelectableComputedStatistics selectionState group toggl
         steps.forEach((path) => toggleSelection(path)),
       (getSelectedIds, getGroupSelection) =>
         computeStatistics(
-          tasks,
+          taskDescriptionWithChildrenMapping,
           results,
           0,
           (id) => id,

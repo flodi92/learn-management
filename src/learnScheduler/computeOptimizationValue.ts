@@ -1,4 +1,4 @@
-import { TaskDescriptionWithStatistics } from './learnScheduler.model';
+import { TaskDescriptionWithStatistics } from '../model';
 
 interface OptimizationProps {
   scheduled: TaskDescriptionWithStatistics[];

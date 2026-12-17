@@ -1,5 +1,7 @@
 import { DevelopmentActions } from '../development/development.actions';
 import { computeEvaluationValues } from '../learnScheduler/computeEvaluationValues';
+import { getTaskDescriptionsWithChildren } from '../learnScheduler/learnScheduler.utils/getTaskDescriptionsWithChildren';
+import { TaskDescriptionWithChildren } from '../learnScheduler/learnScheduler.model';
 import { TaskDescription, TimedResult } from '../model';
 import { isNotUndefined } from '../utils';
 import { DisplayComputedStatistics, OverviewGroupType } from './overview.model';
@@ -19,17 +21,20 @@ export abstract class Overview<TD extends TaskDescription> {
   abstract showSessionFinishedView(): Promise<void>;
 
   public async displayStatistics(
-    idTaskDescriptionMapping: Record<string, TD>,
+    taskDescriptions: TD[],
     getResults: () => TimedResult[],
     preselectedTaskDescriptions: TD[],
   ): Promise<TD[]> {
+    const taskDescriptionWithChildrenMapping =
+      getTaskDescriptionsWithChildren(taskDescriptions);
+
     const selectedItems = await displaySelectableComputedStatistics(
       this.displayComputedStatistics.bind(this),
       (getSelectedIds, getGroupSelection) => {
         const results = getResults();
 
         return computeStatistics(
-          idTaskDescriptionMapping,
+          taskDescriptionWithChildrenMapping,
           results,
           this.timestamp,
           this.getLabelFromId,
@@ -46,7 +51,7 @@ export abstract class Overview<TD extends TaskDescription> {
           (parentGroups) => getGroupSelection()[getSelectionKey(parentGroups)],
           () =>
             this.getGlobalStatistics(
-              idTaskDescriptionMapping,
+              taskDescriptionWithChildrenMapping,
               results,
               getSelectedIds,
             ),
@@ -56,11 +61,11 @@ export abstract class Overview<TD extends TaskDescription> {
       this.developmentActions,
     );
 
-    return selectedItems.map((id) => idTaskDescriptionMapping[id]);
+    return selectedItems.map((id) => taskDescriptionWithChildrenMapping[id]);
   }
 
   private getGlobalStatistics(
-    idTaskDescriptionMapping: Record<string, TD>,
+    idTaskDescriptionMapping: Record<string, TaskDescriptionWithChildren<TD>>,
     results: TimedResult[],
     getSelectedIds: () => string[],
   ) {

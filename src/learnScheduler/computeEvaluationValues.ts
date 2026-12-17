@@ -1,11 +1,12 @@
-import { TaskDescription, TimedResult } from '../model';
+import { TimedResult } from '../model';
 import { isNotUndefined } from '../utils';
 import { computeStatisticsFromResults } from './computeStatisticsFromResults';
 import { getResultsOfTaskDescriptions } from './getMasteryAndHalftime.getResultsOfTaskDescriptions';
 import {
   EvaluationFunction,
-  TaskDescriptionWithStatistics,
+  TaskDescriptionWithChildren,
 } from './learnScheduler.model';
+import { TaskDescriptionWithStatistics } from '../model';
 import { convertToMap } from './learnScheduler.utils';
 import { schedulingRules } from './schedulingRules';
 
@@ -24,8 +25,8 @@ const keep0 = schedulingRules
   );
 
 interface ComputeEvaluationValuesProps {
-  scheduled: TaskDescription[];
-  all: TaskDescription[];
+  scheduled: TaskDescriptionWithChildren[];
+  all: TaskDescriptionWithChildren[];
   timestamp: number;
   results: TimedResult[];
 }

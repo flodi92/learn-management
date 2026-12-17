@@ -3,8 +3,8 @@ import {
   Priorization,
   SchedulingState,
   SortingFunctionCreator,
-  TaskDescriptionWithStatistics,
 } from './learnScheduler.model';
+import { TaskDescriptionWithStatistics } from '../model';
 import { sortingFunctionCreators } from './prioritize.sortingFunctionCreators';
 
 const createPrioritizeStep =

@@ -4,6 +4,7 @@ import { TimedResult } from '../../../model';
 import { OverviewRecursiveStatistics } from '../../../overview/overview.model';
 import { computeTaskDescriptionsStatistics } from '../../../overview/overview.utils/overview.computeTaskDescriptionsStatistics';
 import { toRecursiveStatistics } from '../../../overview/overview.utils/overview.toRecursiveStatistics';
+import { getTaskDescriptionsWithChildren } from '../../../learnScheduler/learnScheduler.utils/getTaskDescriptionsWithChildren';
 import {
   millisecondsPerDay,
   millisecondsPerMinute,
@@ -67,8 +68,11 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
   };
 
   const createStatistics = () => {
+    const taskDescriptionWithChildrenMapping = getTaskDescriptionsWithChildren([
+      { id: 'a' },
+    ]);
     const [, , statistics] = computeTaskDescriptionsStatistics(
-      { a: { id: 'a' } },
+      taskDescriptionWithChildrenMapping,
       results,
       now,
       (id) => id,
@@ -79,14 +83,14 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
         selected: 0,
         selectedByLearningState: {
           notLearned: 0,
-					learningForRepeat: 0,
+          learningForRepeat: 0,
           learning: 0,
           learned: 0,
           forRepeat: 0,
         },
         selectionState: 'implicitNoSelection',
         notLearned: 0,
-				learningForRepeat: 0,
+        learningForRepeat: 0,
         learning: 1,
         learned: 0,
         forRepeat: 0,
@@ -236,8 +240,10 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
 
   it('follows the result into another group if the manipulation changes its group', () => {
     const createStatisticsByLearningState = () => {
+      const taskDescriptionWithChildrenMapping =
+        getTaskDescriptionsWithChildren([{ id: 'a' }]);
       const [, , statistics] = computeTaskDescriptionsStatistics(
-        { a: { id: 'a' } },
+        taskDescriptionWithChildrenMapping,
         results,
         now,
         (id) => id,
@@ -246,14 +252,14 @@ describe('ConsoleDevelopmentDisplayStatistics', () => {
         selected: 0,
         selectedByLearningState: {
           notLearned: 0,
-						learningForRepeat: 0,
+          learningForRepeat: 0,
           learning: 0,
           learned: 0,
           forRepeat: 0,
         },
         selectionState: 'implicitNoSelection',
         notLearned: 0,
-					learningForRepeat: 0,
+        learningForRepeat: 0,
         learning: 0,
         learned: 0,
         forRepeat: 0,

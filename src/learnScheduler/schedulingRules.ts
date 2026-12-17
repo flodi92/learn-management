@@ -1,13 +1,10 @@
 import { flatten, groupBy, intersection, uniq } from 'lodash';
-import { LearningState, TaskDescription, TimedResult } from '../model';
-import {
-  SchedulingRule,
-  TaskDescriptionWithStatistics,
-} from './learnScheduler.model';
-import { convertToMap } from './learnScheduler.utils';
-import { getTaskDescriptionsWithChildren } from './learnScheduler.utils/getTaskDescriptionsWithChildren';
-import { getIdAndChildrenIds } from './learnScheduler.utils/getIdAndChildrenIds';
+import { LearningState, TaskDescription } from '../model';
 import { isNotUndefined } from '../utils';
+import { SchedulingRule } from './learnScheduler.model';
+import { TaskDescriptionWithStatistics } from '../model';
+import { convertToMap } from './learnScheduler.utils';
+import { getIdAndChildrenIds } from './learnScheduler.utils/getIdAndChildrenIds';
 
 export const noInstructionForKnownSubjects: SchedulingRule = {
   id: 'noInstructionForKnownSubjects',
@@ -187,19 +184,13 @@ export const prioritizeByComplexity: SchedulingRule = {
 
 export const computeMasteryWithResultsOfChildren: SchedulingRule = {
   id: 'computeMasteryWithResultsOfChildren',
-  selectResults: (
-    results: TimedResult[],
-    taskDescriptionsMap: Record<string, TaskDescription>,
-  ) => {
-    const taskDescriptionsWithChildrenMap =
-      getTaskDescriptionsWithChildren(taskDescriptionsMap);
-
+  selectResults: (results, taskDescriptionsMap) => {
     const groupedResults = groupBy(results, (result) => result.id);
 
     const getRelevantResults = (taskDescription: TaskDescription) => {
       const relevantIds = getIdAndChildrenIds(
         taskDescription.id,
-        taskDescriptionsWithChildrenMap,
+        taskDescriptionsMap,
       );
 
       return flatten(

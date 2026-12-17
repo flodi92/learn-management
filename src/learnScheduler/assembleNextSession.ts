@@ -1,8 +1,9 @@
 import { TaskDescription, TimedResult } from '../model';
 import { computeStatisticsFromResults } from './computeStatisticsFromResults';
 import { getResultsOfTaskDescriptions } from './getMasteryAndHalftime.getResultsOfTaskDescriptions';
-import { TaskDescriptionWithStatistics } from './learnScheduler.model';
+import { TaskDescriptionWithStatistics } from '../model';
 import { convertToMap } from './learnScheduler.utils';
+import { getTaskDescriptionsWithChildren } from './learnScheduler.utils/getTaskDescriptionsWithChildren';
 import { prioritize } from './prioritize';
 
 interface AssembleNextSessionProps<TD extends TaskDescription> {
@@ -18,22 +19,25 @@ export const assembleNextSession = <TD extends TaskDescription>({
   taskDescriptions,
   results,
 }: AssembleNextSessionProps<TD>): TD[] => {
+  const taskDescriptionsWithChildrenMap =
+    getTaskDescriptionsWithChildren(taskDescriptions);
+
   const resultsOfTaskDescriptions = getResultsOfTaskDescriptions(
     results,
-    convertToMap(taskDescriptions),
+    taskDescriptionsWithChildrenMap,
   );
 
   const taskDescriptionWithIds = convertToMap(taskDescriptions);
 
-  const statistics: TaskDescriptionWithStatistics[] = taskDescriptions.map(
-    (description) => {
-      const resultsOfId = resultsOfTaskDescriptions[description.id] ?? [];
-      return {
-        ...description,
-        ...computeStatisticsFromResults(resultsOfId, timestamp),
-      };
-    },
-  );
+  const statistics: TaskDescriptionWithStatistics[] = Object.entries(
+    taskDescriptionsWithChildrenMap,
+  ).map(([id, description]) => {
+    const resultsOfId = resultsOfTaskDescriptions[id] ?? [];
+    return {
+      ...description,
+      ...computeStatisticsFromResults(resultsOfId, timestamp),
+    };
+  });
 
   return prioritize(statistics, count).map(
     ({ id }) => taskDescriptionWithIds[id],

@@ -1,5 +1,5 @@
 import { groupBy } from 'lodash';
-import { TaskDescription, TimedResult } from '../../model';
+import { TimedResult } from '../../model';
 import {
   OverviewExamination,
   OverviewTaskDescriptionStatisticsItem,
@@ -10,8 +10,11 @@ import {
 } from './overview.computeStatistics.model';
 import { computeStatisticsFromResults } from '../../learnScheduler/computeStatisticsFromResults';
 import { getResultsOfTaskDescriptions } from '../../learnScheduler/getMasteryAndHalftime.getResultsOfTaskDescriptions';
+import { TaskDescriptionWithChildren } from '../../learnScheduler/learnScheduler.model';
 
-export const computeTaskDescriptionsStatistics = <TD extends TaskDescription>(
+export const computeTaskDescriptionsStatistics = <
+  TD extends TaskDescriptionWithChildren,
+>(
   idTaskDescriptionMapping: Record<string, TD>,
   results: TimedResult[],
   timestamp: number,
