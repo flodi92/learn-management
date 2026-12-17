@@ -14,14 +14,16 @@ const maximizeTowards1 = schedulingRules
   .map((rule) => rule.maximizeTowards1)
   .filter(isNotUndefined)
   .reduce(
-    (acc, curr) => ({ ...acc, ...curr }) as Record<string, EvaluationFunction>,
+    (acc, curr) => ({ ...acc, ...curr }),
+    {} as Record<string, EvaluationFunction>,
   );
 
 const keep0 = schedulingRules
   .map((rule) => rule.keep0)
   .filter(isNotUndefined)
   .reduce(
-    (acc, curr) => ({ ...acc, ...curr }) as Record<string, EvaluationFunction>,
+    (acc, curr) => ({ ...acc, ...curr }),
+    {} as Record<string, EvaluationFunction>,
   );
 
 interface ComputeEvaluationValuesProps {
