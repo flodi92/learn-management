@@ -1,5 +1,5 @@
 import { LearningState, TaskDescriptionWithStatistics } from '../../model';
-import { learnParentsAfterChildren } from './learnParentsAfterChildren';
+import { learnChildrenAfterParents } from './learnChildrenAfterParents';
 
 const getPermutations = <T>(items: T[]): T[][] =>
   items.length <= 1
@@ -14,7 +14,7 @@ const getPermutations = <T>(items: T[]): T[][] =>
 describe('prioritize.sortingFunctionCreators', () => {
   describe('learnParentsAfterChildrenSorting', () => {
     const learnParentsAfterChildrenSorting =
-      learnParentsAfterChildren.sortingFunctionCreator!;
+      learnChildrenAfterParents.sortingFunctionCreator!;
 
     const createTaskDescription = (
       id: string,
@@ -133,4 +133,3 @@ describe('prioritize.sortingFunctionCreators', () => {
     });
   });
 });
-

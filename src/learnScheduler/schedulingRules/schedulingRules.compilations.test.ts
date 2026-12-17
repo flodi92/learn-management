@@ -8,7 +8,7 @@ describe('sortedRulesWithSortingFunctionCreator', () => {
       sortedRulesWithSortingFunctionCreator.map((rule) => rule.id),
     ).toEqual([
       'noIntroductionByRegularScheduling',
-      'learnParentsAfterChildren',
+      'learnChildrenAfterParents',
       'prioritizeLearningStates',
       'prioritizeByRelevance',
       'learnLinkedDescriptionsTogether',

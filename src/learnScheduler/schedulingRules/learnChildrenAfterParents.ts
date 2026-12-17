@@ -2,8 +2,8 @@ import { TaskDescriptionWithStatistics } from '../../model';
 import { convertToMap } from '../../utils';
 import { SchedulingRule } from '../learnScheduler.model';
 
-export const learnParentsAfterChildren: SchedulingRule = {
-  id: 'learnParentsAfterChildren',
+export const learnChildrenAfterParents: SchedulingRule = {
+  id: 'learnChildrenAfterParents',
   hasLessPriorityThan: ['noIntroductionByRegularScheduling'],
   sortingFunctionCreator: ({ scheduled, all }) => {
     const scheduledMap = convertToMap(scheduled);
@@ -28,4 +28,3 @@ export const learnParentsAfterChildren: SchedulingRule = {
               : 0;
   },
 };
-

@@ -4,7 +4,7 @@ import { computeMasteryWithResultsOfChildren } from './computeMasteryWithResults
 import { injectIntroductionsForNewSubjects } from './injectIntroductionsForNewSubjects';
 import { learnCategoriesTogether } from './learnCategoriesTogether';
 import { learnLinkedDescriptionsTogether } from './learnLinkedDescriptionsTogether';
-import { learnParentsAfterChildren } from './learnParentsAfterChildren';
+import { learnChildrenAfterParents } from './learnChildrenAfterParents';
 import { noIntroductionByRegularScheduling } from './noIntroductionByRegularScheduling';
 import { prioritizeByComplexity } from './prioritizeByComplexity';
 import { prioritizeByRelevance } from './prioritizeByRelevance';
@@ -13,7 +13,7 @@ import { prioritizeLearningStates } from './prioritizeLearningStates';
 export const schedulingRules: SchedulingRule[] = [
   noIntroductionByRegularScheduling,
   injectIntroductionsForNewSubjects,
-  learnParentsAfterChildren,
+  learnChildrenAfterParents,
   prioritizeLearningStates,
   prioritizeByRelevance,
   learnLinkedDescriptionsTogether,

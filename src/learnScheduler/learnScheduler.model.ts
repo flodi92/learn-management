@@ -50,7 +50,7 @@ export type SelectResults = (
 
 export const schedulingRuleIds = [
   'noIntroductionByRegularScheduling',
-  'learnParentsAfterChildren',
+  'learnChildrenAfterParents',
   'prioritizeLearningStates',
   'injectIntroductionsForNewSubjects',
   'prioritizeByRelevance',

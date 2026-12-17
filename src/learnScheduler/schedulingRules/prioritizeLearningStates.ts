@@ -3,7 +3,7 @@ import { SchedulingRule } from '../learnScheduler.model';
 
 export const prioritizeLearningStates: SchedulingRule = {
   id: 'prioritizeLearningStates',
-  hasLessPriorityThan: ['learnParentsAfterChildren'],
+  hasLessPriorityThan: ['learnChildrenAfterParents'],
   sortingFunctionCreator: () => {
     const learningStateValues: Record<LearningState, number> = {
       learningForRepeat: 3,
@@ -49,4 +49,3 @@ export const prioritizeLearningStates: SchedulingRule = {
       scheduled.length,
   },
 };
-
