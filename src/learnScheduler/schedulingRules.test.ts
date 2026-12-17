@@ -635,13 +635,13 @@ describe('prioritize.sortingFunctionCreators', () => {
         )
         .map((task) => task.id);
 
-    it('sorts tasks with more known categories before tasks with fewer', () => {
+    it('sorts tasks by known categories after penalizing unknown ones', () => {
       const learning = createTaskDescription('learning', 'learning', [
         'a',
         'b',
       ]);
       const none = createTaskDescription('none');
-      const one = createTaskDescription('one', 'notLearned', ['a', 'x']);
+      const one = createTaskDescription('one', 'notLearned', ['a']);
       const two = createTaskDescription('two', 'notLearned', ['a', 'b']);
       const all = [learning, none, one, two];
 
@@ -668,7 +668,7 @@ describe('prioritize.sortingFunctionCreators', () => {
       );
     });
 
-    it('does not count categories of tasks that are neither learning nor scheduled as known', () => {
+    it('penalizes categories that are neither learning nor scheduled', () => {
       const notLearned = createTaskDescription('notLearned', 'notLearned', [
         'a',
       ]);
@@ -688,10 +688,10 @@ describe('prioritize.sortingFunctionCreators', () => {
           all,
           canBeScheduled: [],
         })(withCategories, without),
-      ).toBe(0);
+      ).toBeGreaterThan(0);
     });
 
-    it('does not count repeated known categories', () => {
+    it('still ignores repeated known categories when comparing known ones', () => {
       const learning = createTaskDescription('learning', 'learning', ['known']);
       const manyKnown = createTaskDescription('manyKnown', 'notLearned', [
         'known',
@@ -709,10 +709,31 @@ describe('prioritize.sortingFunctionCreators', () => {
           all,
           canBeScheduled: [],
         })(manyKnown, twoKnown),
+      ).toBe(-1);
+    });
+
+    it('does not give extra priority for repeated known categories alone', () => {
+      const learning = createTaskDescription('learning', 'learning', ['known']);
+      const repeatedKnown = createTaskDescription(
+        'repeatedKnown',
+        'notLearned',
+        ['known', 'known'],
+      );
+      const singleKnown = createTaskDescription('singleKnown', 'notLearned', [
+        'known',
+      ]);
+      const all = [learning, repeatedKnown, singleKnown];
+
+      expect(
+        learnCategoriesTogetherSorting({
+          scheduled: [],
+          all,
+          canBeScheduled: [],
+        })(repeatedKnown, singleKnown),
       ).toBe(0);
     });
 
-    it('returns 0 for equal numbers of known categories', () => {
+    it('uses unknown categories as tie-breaker when known categories are equal', () => {
       const learning = createTaskDescription('learning', 'learning', ['known']);
       const a = createTaskDescription('a', 'notLearned', ['known', 'x']);
       const b = createTaskDescription('b', 'notLearned', ['known']);
@@ -724,8 +745,8 @@ describe('prioritize.sortingFunctionCreators', () => {
         canBeScheduled: [],
       });
 
-      expect(compare(a, b)).toBe(0);
-      expect(compare(c, d)).toBe(0);
+      expect(compare(a, b)).toBeGreaterThan(0);
+      expect(compare(c, d)).toBeLessThan(0);
     });
   });
 

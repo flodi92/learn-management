@@ -1,4 +1,4 @@
-import { flatten, groupBy, intersection, uniq } from 'lodash';
+import { difference, flatten, groupBy, intersection, uniq } from 'lodash';
 import { LearningState, TaskDescription } from '../model';
 import { isNotUndefined } from '../utils';
 import { SchedulingRule } from './learnScheduler.model';
@@ -169,9 +169,13 @@ export const learnCategoriesTogether: SchedulingRule = {
       ),
     );
 
-    return (a, b) =>
-      intersection(b.categories ?? [], learningAndScheduledCategories).length -
-      intersection(a.categories ?? [], learningAndScheduledCategories).length;
+    const compareCategories = (description: TaskDescriptionWithStatistics) =>
+      intersection(description.categories ?? [], learningAndScheduledCategories)
+        .length -
+      difference(description.categories ?? [], learningAndScheduledCategories)
+        .length;
+
+    return (a, b) => compareCategories(b) - compareCategories(a);
   },
 };
 
