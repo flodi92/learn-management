@@ -28,6 +28,9 @@ export const computeStatisticsFromResults = (
 
   const lastRepetition = first(results)?.timestamp;
 
+  const lastRepetitionBeforeDays =
+    lastRepetition && convertTimestampToDay(timestamp - lastRepetition);
+
   const lastCorrectness = first(results)?.correctness;
 
   const lastMastery =
@@ -36,7 +39,9 @@ export const computeStatisticsFromResults = (
   const numberOfRepetitions = results.length;
 
   const learningState: LearningState =
-    mastery < notLearnedThreshold
+    lastRepetitionBeforeDays === undefined ||
+    (mastery < notLearnedThreshold &&
+      lastRepetitionBeforeDays > halfTimeDaysThresholdForLearned)
       ? 'notLearned'
       : mastery <= 0.55
         ? halfTimeDays > halfTimeDaysThresholdForLearned
