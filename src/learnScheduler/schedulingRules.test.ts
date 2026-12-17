@@ -2,9 +2,11 @@ import { LearningState, TaskDescriptionWithStatistics } from '../model';
 import { Priorization } from './learnScheduler.model';
 import {
   computeMasteryWithResultsOfChildren,
+  injectIntroductionsForNewSubjects,
   learnCategoriesTogether,
   learnLinkedDescriptionsTogether,
   learnParentsAfterChildren,
+  noIntroductionByRegularScheduling,
   prioritizeByComplexity,
   prioritizeByRelevance,
   prioritizeLearningStates,
@@ -21,6 +23,171 @@ const getPermutations = <T>(items: T[]): T[][] =>
       );
 
 describe('prioritize.sortingFunctionCreators', () => {
+  describe('noIntroductionByRegularSchedulingSorting', () => {
+    const noIntroductionByRegularSchedulingSorting =
+      noIntroductionByRegularScheduling.sortingFunctionCreator!;
+    const createTaskDescription = (id: string, isIntroduction = false) =>
+      ({
+        id,
+        learningState: 'notLearned',
+        isIntroduction,
+      }) as TaskDescriptionWithStatistics;
+
+    const sortIds = (tasks: TaskDescriptionWithStatistics[]) =>
+      tasks
+        .toSorted(noIntroductionByRegularSchedulingSorting({} as Priorization))
+        .map((task) => task.id);
+
+    it('sorts introduction tasks after regular tasks', () => {
+      const regular1 = createTaskDescription('regular1');
+      const regular2 = createTaskDescription('regular2');
+      const introduction = createTaskDescription('introduction', true);
+
+      getPermutations([regular1, regular2, introduction]).forEach(
+        (permutation) => {
+          expect(sortIds(permutation).at(-1)).toBe('introduction');
+        },
+      );
+    });
+
+    it('orders regular tasks before introduction tasks', () => {
+      const compare = noIntroductionByRegularSchedulingSorting(
+        {} as Priorization,
+      );
+
+      expect(
+        compare(
+          createTaskDescription('introductionA', true),
+          createTaskDescription('regularB'),
+        ),
+      ).toBe(1);
+      expect(
+        compare(
+          createTaskDescription('regularA'),
+          createTaskDescription('b', true),
+        ),
+      ).toBe(-1);
+      expect(
+        compare(
+          createTaskDescription('regularA'),
+          createTaskDescription('regularB'),
+        ),
+      ).toBe(0);
+    });
+  });
+
+  describe('injectIntroductionsForNewSubjectsInjection', () => {
+    const injectIntroductionsForNewSubjectsInjection =
+      injectIntroductionsForNewSubjects.injectionFunctionCreator!;
+    const createTaskDescription = (
+      id: string,
+      learningState: LearningState = 'notLearned',
+      subjects?: string[],
+      isIntroduction = false,
+    ) =>
+      ({
+        id,
+        learningState,
+        subjects,
+        isIntroduction,
+      }) as TaskDescriptionWithStatistics;
+
+    const createInjection = (
+      all: TaskDescriptionWithStatistics[],
+      scheduled: TaskDescriptionWithStatistics[] = [],
+    ) =>
+      injectIntroductionsForNewSubjectsInjection({
+        scheduled,
+        all,
+        canBeScheduled: [],
+        injectionMap: {},
+      });
+
+    it('injects an introduction when a task contains a new subject', () => {
+      const introduction = createTaskDescription(
+        'introduction',
+        'notLearned',
+        ['new'],
+        true,
+      );
+      const known = createTaskDescription('known', 'learned', ['known']);
+      const candidate = createTaskDescription('candidate', 'notLearned', [
+        'known',
+        'new',
+      ]);
+
+      expect(createInjection([introduction, known, candidate])(candidate)).toBe(
+        introduction,
+      );
+    });
+
+    it('does not inject when subjects are already known or scheduled', () => {
+      const introKnown = createTaskDescription(
+        'introKnown',
+        'notLearned',
+        ['known'],
+        true,
+      );
+      const introScheduled = createTaskDescription(
+        'introScheduled',
+        'notLearned',
+        ['scheduled'],
+        true,
+      );
+      const known = createTaskDescription('known', 'learned', ['known']);
+      const scheduled = createTaskDescription('scheduled', 'notLearned', [
+        'scheduled',
+      ]);
+      const candidate = createTaskDescription('candidate', 'notLearned', [
+        'known',
+        'scheduled',
+      ]);
+
+      expect(
+        createInjection(
+          [introKnown, introScheduled, known, scheduled, candidate],
+          [scheduled],
+        )(candidate),
+      ).toBeUndefined();
+    });
+
+    it('treats a subject as new when it only appears in not learned tasks', () => {
+      const introduction = createTaskDescription(
+        'introduction',
+        'notLearned',
+        ['new'],
+        true,
+      );
+      const notLearned = createTaskDescription('notLearned', 'notLearned', [
+        'new',
+      ]);
+      const candidate = createTaskDescription('candidate', 'notLearned', [
+        'new',
+      ]);
+
+      expect(
+        createInjection([introduction, notLearned, candidate])(candidate),
+      ).toBe(introduction);
+    });
+
+    it('uses the first matching introduction from all introductions', () => {
+      const first = createTaskDescription('first', 'notLearned', ['new'], true);
+      const second = createTaskDescription(
+        'second',
+        'notLearned',
+        ['new', 'other'],
+        true,
+      );
+      const candidate = createTaskDescription('candidate', 'notLearned', [
+        'new',
+      ]);
+
+      expect(createInjection([first, second, candidate])(candidate)).toBe(
+        first,
+      );
+    });
+  });
+
   describe('learnParentsAfterChildrenSorting', () => {
     const learnParentsAfterChildrenSorting =
       learnParentsAfterChildren.sortingFunctionCreator!;
