@@ -6,33 +6,45 @@ import { TaskDescriptionWithStatistics } from '../model';
 import { convertToMap } from './learnScheduler.utils';
 import { getIdAndChildrenIds } from './learnScheduler.utils/getIdAndChildrenIds';
 
-export const noInstructionForKnownSubjects: SchedulingRule = {
-  id: 'noInstructionForKnownSubjects',
-  hasLessPriorityThan: [],
-  sortingFunctionCreator: ({ scheduled }) => {
-    const knownSubjects = scheduled
-      .filter((description) => description.learningState !== 'notLearned')
-      .flatMap((description) => description.subjects ?? []);
+export const noIntroductionByRegularScheduling: SchedulingRule = {
+  id: 'noIntroductionByRegularScheduling',
+  sortingFunctionCreator: () => (a, b) =>
+    a.isIntroduction ? 1 : b.isIntroduction ? -1 : 0,
+};
 
-    return (a, b) => {
-      if (a.isIntroduction) {
-        if (a.subjects?.every((subject) => knownSubjects.includes(subject))) {
-          return 1;
-        }
-      } else if (b.isIntroduction) {
-        if (b.subjects?.every((subject) => knownSubjects.includes(subject))) {
-          return -1;
-        }
-      }
+export const injectIntroductionsForNewSubjects: SchedulingRule = {
+  id: 'injectIntroductionsForNewSubjects',
+  injectionFunctionCreator: ({ scheduled, all }) => {
+    const introductions = all.filter(
+      (description) => description.isIntroduction,
+    );
+    const knownDescriptions = all.filter(
+      (description) => description.learningState !== 'notLearned',
+    );
 
-      return 0;
+    const knownOrScheduledSubjects = uniq(
+      [...knownDescriptions, ...scheduled].flatMap(
+        (description) => description.subjects ?? [],
+      ),
+    );
+
+    return (description) => {
+      const newSubjects = difference(
+        description.subjects ?? [],
+        knownOrScheduledSubjects,
+      );
+
+      return introductions.find(
+        (introduction) =>
+          intersection(introduction.subjects, newSubjects).length > 0,
+      );
     };
   },
 };
 
 export const learnParentsAfterChildren: SchedulingRule = {
   id: 'learnParentsAfterChildren',
-  hasLessPriorityThan: ['noInstructionForKnownSubjects'],
+  hasLessPriorityThan: ['noIntroductionByRegularScheduling'],
   sortingFunctionCreator: ({ scheduled, all }) => {
     const scheduledMap = convertToMap(scheduled);
     const notLearnedMap = convertToMap(
@@ -106,27 +118,9 @@ export const prioritizeLearningStates: SchedulingRule = {
   },
 };
 
-export const instructionFirst: SchedulingRule = {
-  id: 'instructionFirst',
-  hasLessPriorityThan: ['prioritizeLearningStates'],
-  sortingFunctionCreator: () => (a, b) => {
-    if (a.isIntroduction) {
-      if (a.subjects?.every((subject) => b.subjects?.includes(subject))) {
-        return -1;
-      }
-    } else if (b.isIntroduction) {
-      if (b.subjects?.every((subject) => a.subjects?.includes(subject))) {
-        return 1;
-      }
-    }
-
-    return 0;
-  },
-};
-
 export const prioritizeByRelevance: SchedulingRule = {
   id: 'prioritizeByRelevance',
-  hasLessPriorityThan: ['instructionFirst'],
+  hasLessPriorityThan: ['prioritizeLearningStates'],
   sortingFunctionCreator: () => (a, b) =>
     (a.relevance ?? 0) - (b.relevance ?? 0),
 };
@@ -212,10 +206,10 @@ export const computeMasteryWithResultsOfChildren: SchedulingRule = {
 };
 
 export const schedulingRules: SchedulingRule[] = [
-  noInstructionForKnownSubjects,
+  noIntroductionByRegularScheduling,
+  injectIntroductionsForNewSubjects,
   learnParentsAfterChildren,
   prioritizeLearningStates,
-  instructionFirst,
   prioritizeByRelevance,
   learnLinkedDescriptionsTogether,
   learnCategoriesTogether,

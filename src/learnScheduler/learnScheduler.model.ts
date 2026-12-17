@@ -8,6 +8,7 @@ export interface Priorization {
   scheduled: TaskDescriptionWithStatistics[];
   canBeScheduled: TaskDescriptionWithStatistics[];
   all: TaskDescriptionWithStatistics[];
+  injectionMap: Record<string, TaskDescriptionWithStatistics[]>;
 }
 
 export type SortingFunctionCreator = (
@@ -16,6 +17,12 @@ export type SortingFunctionCreator = (
   a: TaskDescriptionWithStatistics,
   b: TaskDescriptionWithStatistics,
 ) => number;
+
+export type InjectionFunctionCreator = (
+  Priorization: Priorization,
+) => (
+  description: TaskDescriptionWithStatistics,
+) => TaskDescriptionWithStatistics | undefined;
 
 export type SchedulingState =
   'toFewScheduled' | 'toMuchScheduled' | 'enoughScheduled';
@@ -43,10 +50,10 @@ export type SelectResults = (
 ) => Record<string, TimedResult[]>;
 
 export const schedulingRuleIds = [
-  'noInstructionForKnownSubjects',
+  'noIntroductionByRegularScheduling',
   'learnParentsAfterChildren',
   'prioritizeLearningStates',
-  'instructionFirst',
+  'injectIntroductionsForNewSubjects',
   'prioritizeByRelevance',
   'learnLinkedDescriptionsTogether',
   'learnCategoriesTogether',
@@ -65,6 +72,7 @@ export interface SchedulingRule {
   id: SchedulingRuleId;
   selectResults?: SelectResults;
   sortingFunctionCreator?: SortingFunctionCreator;
+  injectionFunctionCreator?: InjectionFunctionCreator;
   hasLessPriorityThan?: SchedulingRuleId[];
   maximizeTowards1?: Record<string, EvaluationFunction>;
   keep0?: Record<string, EvaluationFunction>;

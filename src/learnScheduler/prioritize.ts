@@ -1,17 +1,29 @@
 import { random } from 'lodash';
 import {
+  InjectionFunctionCreator,
   Priorization,
   SchedulingState,
   SortingFunctionCreator,
 } from './learnScheduler.model';
 import { TaskDescriptionWithStatistics } from '../model';
-import { sortingFunctionCreators } from './prioritize.sortingFunctionCreators';
+import {
+  injectionFunctionCreators,
+  sortingFunctionCreators,
+} from './prioritize.functionCreators';
+import { isNotUndefined } from '../utils';
 
 const createPrioritizeStep =
-  (sortingFunctionCreators: SortingFunctionCreator[]) =>
+  (
+    sortingFunctionCreators: SortingFunctionCreator[],
+    injectionFunctionCreators: InjectionFunctionCreator[],
+  ) =>
   (priorization: Priorization, state: SchedulingState) => {
-    let { scheduled, canBeScheduled, all } = priorization;
+    let { scheduled, canBeScheduled, all, injectionMap } = priorization;
     const sortingFunctions = sortingFunctionCreators.map((creator) =>
+      creator(priorization),
+    );
+
+    const injectionFunctions = injectionFunctionCreators.map((creator) =>
       creator(priorization),
     );
 
@@ -25,6 +37,13 @@ const createPrioritizeStep =
       }
       return 0;
     };
+
+    const injectionFunction = (description: TaskDescriptionWithStatistics) =>
+      injectionFunctions
+        .map((currentInjectionFunction) =>
+          currentInjectionFunction(description),
+        )
+        .filter(isNotUndefined);
 
     scheduled = scheduled.sort(sortingFunction);
     canBeScheduled = canBeScheduled.sort(sortingFunction);
@@ -48,28 +67,38 @@ const createPrioritizeStep =
         takeRandomOfEquallyRankedLeadingItems(canBeScheduled);
       canBeScheduled = rest;
       scheduled = [...scheduled, moved];
+
+      const injection = injectionFunction(moved);
+      if (injection.length) injectionMap[moved.id] = injection;
     } else if (scheduled.length > 0) {
       const { moved, rest } = takeRandomOfEquallyRankedLeadingItems(
         scheduled.reverse(),
       );
       scheduled = rest.reverse();
       canBeScheduled = [...canBeScheduled, moved];
+      delete injectionMap[moved.id];
     }
 
-    return { scheduled, canBeScheduled, all };
+    return { scheduled, canBeScheduled, all, injectionMap };
   };
 
 const createPrioritize = (
   createSortingFunctions: SortingFunctionCreator[],
+  injectionFunctions: InjectionFunctionCreator[],
   getSchedulingState: (priorization: Priorization) => SchedulingState,
 ) => {
-  const prioritizeStep = createPrioritizeStep(createSortingFunctions);
+  const prioritizeStep = createPrioritizeStep(
+    createSortingFunctions,
+    injectionFunctions,
+  );
   return (descriptions: TaskDescriptionWithStatistics[]) => {
     let buffer: Priorization = {
       canBeScheduled: descriptions,
       scheduled: [],
       all: descriptions,
+      injectionMap: {},
     };
+
     for (let i = 0, steps = Infinity; i < steps; i++) {
       const schedulingState = getSchedulingState(buffer);
 
@@ -86,11 +115,26 @@ const createPrioritize = (
 export const prioritize = (
   canBeScheduled: TaskDescriptionWithStatistics[],
   numberOfTaskDescriptionsToBeScheduled: number,
-) =>
-  createPrioritize(sortingFunctionCreators, ({ scheduled }) =>
-    scheduled.length < numberOfTaskDescriptionsToBeScheduled
-      ? 'toFewScheduled'
-      : scheduled.length > numberOfTaskDescriptionsToBeScheduled
-        ? 'toMuchScheduled'
-        : 'enoughScheduled',
-  )(canBeScheduled).scheduled;
+) => {
+  const { scheduled, injectionMap } = createPrioritize(
+    sortingFunctionCreators,
+    injectionFunctionCreators,
+    ({ scheduled, injectionMap }) => {
+      const length =
+        scheduled.length +
+        Object.values(injectionMap).flatMap((descriptions) => descriptions)
+          .length;
+
+      return length < numberOfTaskDescriptionsToBeScheduled
+        ? 'toFewScheduled'
+        : length > numberOfTaskDescriptionsToBeScheduled
+          ? 'toMuchScheduled'
+          : 'enoughScheduled';
+    },
+  )(canBeScheduled);
+
+  return scheduled.flatMap((description) => [
+    ...(injectionMap[description.id] ?? []),
+    description,
+  ]);
+};

@@ -1,7 +1,7 @@
 import { isNotUndefined } from '../utils';
 import { schedulingRules } from './schedulingRules';
 
-export const sortedRules = schedulingRules
+export const sortedRulesWithSortingFunctionCreator = schedulingRules
   .filter((rule) => rule.sortingFunctionCreator)
   .sort((a, b) =>
     a.hasLessPriorityThan?.includes(b.id)
@@ -11,6 +11,10 @@ export const sortedRules = schedulingRules
         : 0,
   );
 
-export const sortingFunctionCreators = sortedRules
+export const sortingFunctionCreators = sortedRulesWithSortingFunctionCreator
   .map((rule) => rule.sortingFunctionCreator)
+  .filter(isNotUndefined);
+
+export const injectionFunctionCreators = schedulingRules
+  .map((rule) => rule.injectionFunctionCreator)
   .filter(isNotUndefined);

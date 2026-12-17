@@ -1,13 +1,10 @@
-import { LearningState } from '../model';
+import { LearningState, TaskDescriptionWithStatistics } from '../model';
 import { Priorization } from './learnScheduler.model';
-import { TaskDescriptionWithStatistics } from '../model';
 import {
   computeMasteryWithResultsOfChildren,
-  instructionFirst,
   learnCategoriesTogether,
   learnLinkedDescriptionsTogether,
   learnParentsAfterChildren,
-  noInstructionForKnownSubjects,
   prioritizeByComplexity,
   prioritizeByRelevance,
   prioritizeLearningStates,
@@ -45,6 +42,7 @@ describe('prioritize.sortingFunctionCreators', () => {
             scheduled,
             all,
             canBeScheduled: [],
+            injectionMap: {},
           }),
         )
         .map((task) => task.id);
@@ -83,6 +81,7 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [parent],
         all: [parent, child],
         canBeScheduled: [],
+        injectionMap: {},
       });
 
       expect(compare(child, createTaskDescription('other', 'learning'))).toBe(
@@ -98,6 +97,7 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [],
         all: [parent, child, other],
         canBeScheduled: [],
+        injectionMap: {},
       });
 
       expect(compare(child, other)).toBe(0);
@@ -120,6 +120,7 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [],
         all: [parent, child],
         canBeScheduled: [],
+        injectionMap: {},
       });
 
       expect(compare(child, parent)).toBe(1);
@@ -133,6 +134,7 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [],
         all: [a, b],
         canBeScheduled: [],
+        injectionMap: {},
       });
 
       expect(compare(a, b)).toBe(0);
@@ -227,6 +229,7 @@ describe('prioritize.sortingFunctionCreators', () => {
             scheduled,
             all,
             canBeScheduled: [],
+            injectionMap: {},
           }),
         )
         .map((task) => task.id);
@@ -273,6 +276,7 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [],
         all: [notLearned, learned, forRepeat, a, b],
         canBeScheduled: [],
+        injectionMap: {},
       });
 
       expect(compare(a, b)).toBe(0);
@@ -359,167 +363,11 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [],
         all: [learning1, learning2, a, b, c, d],
         canBeScheduled: [],
+        injectionMap: {},
       });
 
       expect(compare(a, b)).toBe(0);
       expect(compare(c, d)).toBe(0);
-    });
-  });
-
-  describe('noInstructionForKnownSubjectsSorting', () => {
-    const noInstructionForKnownSubjectsSorting =
-      noInstructionForKnownSubjects.sortingFunctionCreator!;
-    const createTaskDescription = (
-      id: string,
-      subjects?: string[],
-      learningState: LearningState = 'notLearned',
-      isIntroduction?: boolean,
-    ) =>
-      ({
-        id,
-        subjects,
-        learningState,
-        isIntroduction,
-      }) as TaskDescriptionWithStatistics;
-
-    const createCompare = (
-      scheduled: TaskDescriptionWithStatistics[] = [],
-      all: TaskDescriptionWithStatistics[] = scheduled,
-    ) =>
-      noInstructionForKnownSubjectsSorting({
-        scheduled,
-        all,
-        canBeScheduled: [],
-      });
-
-    const sortIds = (
-      tasks: TaskDescriptionWithStatistics[],
-      scheduled: TaskDescriptionWithStatistics[] = [],
-    ) => tasks.toSorted(createCompare(scheduled)).map((task) => task.id);
-
-    const createIntroduction = (subjects: string[]) =>
-      createTaskDescription('introduction', subjects, 'notLearned', true);
-
-    it('sorts an introduction after tasks when all its subjects are known from scheduled tasks', () => {
-      const scheduledTask = createTaskDescription(
-        'scheduledTask',
-        ['x', 'y'],
-        'learning',
-      );
-      const other = createTaskDescription('other', ['z']);
-
-      getPermutations([createIntroduction(['x', 'y']), other]).forEach(
-        (permutation) =>
-          expect(sortIds(permutation, [scheduledTask])).toEqual([
-            'other',
-            'introduction',
-          ]),
-      );
-    });
-
-    it('sorts an introduction with known subjects after all tasks in a larger array', () => {
-      const scheduledTask = createTaskDescription(
-        'scheduledTask',
-        ['x'],
-        'learning',
-      );
-      const introduction = createIntroduction(['x']);
-      const otherA = createTaskDescription('otherA', ['a']);
-      const otherB = createTaskDescription('otherB', ['b']);
-      const otherC = createTaskDescription('otherC', ['c']);
-
-      getPermutations([introduction, otherA, otherB, otherC]).forEach(
-        (permutation) =>
-          expect(sortIds(permutation, [scheduledTask]).at(-1)).toBe(
-            'introduction',
-          ),
-      );
-    });
-
-    it('does not move an introduction when the scheduled tasks are not learned', () => {
-      const scheduledTask = createTaskDescription('scheduledTask', ['x']);
-      const other = createTaskDescription('other', ['z']);
-      const compare = createCompare([scheduledTask]);
-      const introduction = createIntroduction(['x']);
-
-      expect(compare(introduction, other)).toBe(0);
-      expect(compare(other, introduction)).toBe(0);
-    });
-
-    it('does not move an introduction when only some of its subjects are known', () => {
-      const scheduledTask = createTaskDescription(
-        'scheduledTask',
-        ['x'],
-        'learning',
-      );
-      const introduction = createIntroduction(['x', 'y']);
-      const other = createTaskDescription('other', ['z']);
-      const compare = createCompare([scheduledTask]);
-
-      expect(compare(introduction, other)).toBe(0);
-      expect(compare(other, introduction)).toBe(0);
-    });
-
-    it('returns 0 when neither task is an introduction', () => {
-      const scheduledTask = createTaskDescription('scheduledTask', ['x']);
-      const a = createTaskDescription('a', ['x']);
-      const b = createTaskDescription('b', ['x', 'y']);
-
-      expect(createCompare([scheduledTask])(a, b)).toBe(0);
-    });
-  });
-
-  describe('instructionFirstSorting', () => {
-    const instructionFirstSorting = instructionFirst.sortingFunctionCreator!;
-
-    const createTaskDescription = (
-      id: string,
-      subjects?: string[],
-      isIntroduction?: boolean,
-    ) =>
-      ({
-        id,
-        subjects,
-        learningState: 'notLearned',
-        isIntroduction,
-      }) as TaskDescriptionWithStatistics;
-
-    const compare = instructionFirstSorting({
-      scheduled: [],
-      all: [],
-      canBeScheduled: [],
-    });
-
-    it('sorts an introduction before a task that covers all its subjects', () => {
-      const introduction = createTaskDescription('introduction', ['x'], true);
-      const covering = createTaskDescription('covering', ['x', 'y']);
-
-      getPermutations([introduction, covering]).forEach((permutation) =>
-        expect(permutation.toSorted(compare).map((task) => task.id)).toEqual([
-          'introduction',
-          'covering',
-        ]),
-      );
-    });
-
-    it('does not move an introduction when the other task does not cover all its subjects', () => {
-      const introduction = createTaskDescription(
-        'introduction',
-        ['x', 'y'],
-        true,
-      );
-      const other = createTaskDescription('other', ['x']);
-
-      expect(compare(introduction, other)).toBe(0);
-      expect(compare(other, introduction)).toBe(0);
-    });
-
-    it('returns 0 when neither task is an introduction', () => {
-      const a = createTaskDescription('a', ['x']);
-
-      const b = createTaskDescription('b', ['x', 'y']);
-
-      expect(compare(a, b)).toBe(0);
     });
   });
 
@@ -631,6 +479,7 @@ describe('prioritize.sortingFunctionCreators', () => {
             scheduled,
             all,
             canBeScheduled: [],
+            injectionMap: {},
           }),
         )
         .map((task) => task.id);
@@ -687,6 +536,7 @@ describe('prioritize.sortingFunctionCreators', () => {
           scheduled: [],
           all,
           canBeScheduled: [],
+          injectionMap: {},
         })(withCategories, without),
       ).toBeGreaterThan(0);
     });
@@ -708,6 +558,7 @@ describe('prioritize.sortingFunctionCreators', () => {
           scheduled: [],
           all,
           canBeScheduled: [],
+          injectionMap: {},
         })(manyKnown, twoKnown),
       ).toBe(-1);
     });
@@ -729,6 +580,7 @@ describe('prioritize.sortingFunctionCreators', () => {
           scheduled: [],
           all,
           canBeScheduled: [],
+          injectionMap: {},
         })(repeatedKnown, singleKnown),
       ).toBe(0);
     });
@@ -743,6 +595,7 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [],
         all: [learning, a, b, c, d],
         canBeScheduled: [],
+        injectionMap: {},
       });
 
       expect(compare(a, b)).toBeGreaterThan(0);
