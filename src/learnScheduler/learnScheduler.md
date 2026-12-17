@@ -31,25 +31,29 @@ export type SaveData = TimedResult[];
 
 ## Optimization targets of scheduling
 
-The scheduling algorithm by assembleNextSession should be designed in a way to meet the following optimization targets
+The scheduling algorithm by assembleNextSession is designed in a way to meet the following optimization targets. Those targets are achieved by scheduling rules which are described in the folder [schedulingRules](./schedulingRules/)
 
 1. Limit the number of learning in progress TaskDescription instances
 
 Learning TaskDescription instances will take some repetitions until the level of mastery has raised to the point where the learner is confident of performing correctly.
 
 To ensure that the learner can focus on a number of learning in progress TaskDescription instances the algorithm should only introduce new TaskDescription instances when others have already reached a certain degree of mastery.
+see [learning state priorization](./schedulingRules/prioritizeLearningStates.ts)
 
 2. Assure constant repetition of learning in progress TaskDescription instances
 
-Subjects once introduced into the learning process should be repeated regularly with low temporal distance until the user has reached a certain level of mastery.
+Task description instances once introduced into the learning process should be repeated regularly with low temporal distance until the user has reached a certain level of mastery.
+see [learning state priorization](./schedulingRules/prioritizeLearningStates.ts)
 
 3. Avoids unnecessary repetitions
 
-Subjects that have been answered with a high level of correctness for several times are considered of having a high level of mastery. They should be repeated with higher temporal distance to allow other TaskDescription instances to be learned.
+Task description instances that have been answered with a high level of correctness for several times are considered of having a high level of mastery. They should be repeated with higher temporal distance to allow other TaskDescription instances to be learned.
+see for [master and halftime](./getMasteryAndHalftime.ts) [learning state priorization](./schedulingRules/prioritizeLearningStates.ts)
 
 4. Repeat learned TaskDescription instances
 
-Subjects that have already reached a high level of mastery should be repeated from time to time in order to assure they are constantly kept by the learner. In case a repetition is successfull the temporal distance to the next repetition will even be greater. The oposite goes if the repetition shows a low correctness. In that case the repetitions will become more frequent.
+Task description instances that have already reached a high level of mastery should be repeated from time to time in order to assure they are constantly kept by the learner. In case a repetition is successfull the temporal distance to the next repetition will even be greater. The oposite goes if the repetition shows a low correctness. In that case the repetitions will become more frequent.
+see [learning state priorization](./schedulingRules/prioritizeLearningStates.ts)
 
 5. Related TaskDescription instances should be scheduled temporarily close
 
@@ -58,14 +62,24 @@ Subjects that have already reached a high level of mastery should be repeated fr
 - two TaskDescription instances are considered even more related if they are linked with equalsTo
 
 Exception: A TaskDescription that is related to a scheduled TaskDescription does not necessarily have to be scheduled if the TaskDescription's relevance is higher than the highest relevance of the category
+see [learn categories together](./schedulingRules/learnCategoriesTogether.ts)
+and [learn linked task descriptions by confusedWith and equalTo together](./schedulingRules/learnLinkedDescriptionsTogether.ts)
 
 6. Do not schedule TaskDescription instances of a lower relavance (greater number) before TaskDescription instances of higher relevance of the same and of other categories have been learnt.
+   see [relevance priorization](./schedulingRules/prioritizeByRelevance.ts)
 
-7. Do not schedule TaskDescription instances with several subjects before each TaskDescription that holds a subset of those subjects has been learnt.
+7. Do not schedule TaskDescription instances that have a parent before that parent TaskDescription has been learnt. Parents can be derived from the subjects subset relationship.
+   see [learn children after parents](./schedulingRules/learnChildrenAfterParents.ts)
 
-8. Do not schedule TaskDescription instances as long as there are other TaskDescription instances in the same category that have a lower complexity.
+8. A training result of one TaskDescription is considered a result to all its ancestors when it comes to computing the mastery.
+   see [mastery is computed with results of children](./schedulingRules/computeMasteryWithResultsOfChildren.ts)
 
-9. Schedule instruction TaskDescription instances (with attribute isInstruction) before one of their subjects is scheduled for the first time in an ordinary task.
+9. Do not schedule TaskDescription instances as long as there are other TaskDescription instances in the same category that have a lower complexity.
+   see [complexity priorization](./schedulingRules/prioritizeByComplexity.ts)
+
+10. Schedule introduction TaskDescription instances before one of their subjects is scheduled for the first time in an ordinary task.
+    see [inject introductions for new subjects](./schedulingRules/injectIntroductionsForNewSubjects.ts)
+    and [no introduction by regular scheduling](./schedulingRules/noIntroductionByRegularScheduling.ts)
 
 ## Derived statistics to base the scheduling on
 

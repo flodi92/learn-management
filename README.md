@@ -1,6 +1,6 @@
 # learn-management
 
-TypeScript project for generating learning tasks and scheduling their spaced
+This is a TypeScript project for generating learning tasks and scheduling their spaced
 repetition. A scheduler suggests which task descriptions to practice next based
 on a memory model of the saved results, an overview shows the learning progress
 grouped by category, relevance and subject, and a task presenter asks the
@@ -10,6 +10,8 @@ The core in `src/` is generic. Visualization, task subject and database are
 injected. `src/example/` shows one possible setup: regular expression tasks,
 a console interface and an SQLite database (`regExp.sqlite`) or, alternatively,
 a JSON file.
+
+To learn more about the scheduling logic see [learningScheduler.md](./src/learnScheduler/learnScheduler.md).
 
 ## Getting started
 
@@ -108,5 +110,5 @@ npm run open-mastery-snapshots -- 1
 Notes:
 
 - The index is the `N` in `dataN.json` (you can also pass `data1`).
-- `dataN.snapshot.json` is the snapshot *output* used by the vitest test; the
+- `dataN.snapshot.json` is the snapshot _output_ used by the vitest test; the
   interactive session should work with the corresponding input file `dataN.json`.
