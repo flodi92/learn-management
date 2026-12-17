@@ -96,6 +96,10 @@ The computation takes the following principles into account.
 
 A TaskDescription is considered to have been repeated at a specific day when a TimedResult with that specific id appears in SaveData or when another TaskDescription is repeated that has the latter TaskDescription as parent or as indirect ancestor.
 
+### halfTimeDays
+
+halfTimeDays is used to compute the mastery which is computed based on the results, their correctness and temporal distance. It is the estimated time span in days util the learner is only likely to have a 50% chance of giving the right answer.
+
 ### number of repetitions
 
 The number of repetitions can be computed for a specific day and a specific TaskDescription based on SavedData.
@@ -109,7 +113,8 @@ The learning state can have the following values.
 // defined in model.ts
 export const learningStates = [
   'notLearned', // not examined at all or examined long before without ever having learned
-  'learning', // in progress of learning, should be repeated regularely until learned
+  'learningForRepeat', // in progress of learning (halftime is less than a certain threshold), should be repeated regularely until learned
+  'learning', // in progress of learning (halftime is less than a certain threshold) but recently repeated so that currently there is no necessity of repeating
   'learned', // considered to be learned because the user had enough repetitions with correct results, however this is not final. The more time has spent the more likely it is for the learner to have forgotten and needing a repetition
   'forRepeat', // learned some time ago, no repetition since then, so unsure of having kept, should be repeated => if repeated incorrectly then again learned state
 ] as const;
