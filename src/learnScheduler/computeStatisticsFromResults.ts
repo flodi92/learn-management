@@ -4,6 +4,7 @@ import { convertTimestampToDay } from '../utils';
 import {
   halfTimeDaysThresholdForLearned,
   notLearnedThreshold,
+  repeatMasteryThreshold,
 } from '../utils.constants';
 import { getMasteryAndHalftime } from './getMasteryAndHalftime';
 
@@ -43,7 +44,7 @@ export const computeStatisticsFromResults = (
     (mastery < notLearnedThreshold &&
       lastRepetitionBeforeDays > halfTimeDaysThresholdForLearned)
       ? 'notLearned'
-      : mastery <= 0.55
+      : mastery <= repeatMasteryThreshold
         ? halfTimeDays > halfTimeDaysThresholdForLearned
           ? 'forRepeat'
           : 'learningForRepeat'

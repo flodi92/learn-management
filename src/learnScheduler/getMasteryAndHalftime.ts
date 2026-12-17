@@ -1,4 +1,10 @@
 import { first } from 'lodash';
+import {
+  correctnessThreshold,
+  initialHalfTimeDays,
+  initialIterationBonusFactor,
+  iterationBonusFactor,
+} from '../utils.constants';
 
 export interface MasteryResult {
   beforeDays: number;
@@ -61,8 +67,8 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
 
       const iterationBonus =
         daysBetween === undefined
-          ? 1 + 0.25 * correctness
-          : 1 + a * 0.5 * correctness;
+          ? 1 + initialIterationBonusFactor * correctness
+          : 1 + a * iterationBonusFactor * correctness;
 
       const buffer =
         (a * (daysBetween ?? 0) * correctness + b * acc) * iterationBonus;
@@ -86,11 +92,11 @@ export const getMasteryAndHalftime = (results: MasteryResult[]) => {
 
       return buffer;
     },
-    0.8,
+    initialHalfTimeDays,
   );
 
   const lastGoodRepetitionBeforeDays = enrichedResults.find(
-    (result) => result.correctness > 0.5,
+    (result) => result.correctness > correctnessThreshold,
   )?.beforeDays;
 
   const lastGoodRepetitionBeforeDaysAtLeast1 =
