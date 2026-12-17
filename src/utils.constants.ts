@@ -1,5 +1,5 @@
 export const correctnessThreshold = 0.5;
-export const halfTimeDaysThresholdForRepeat = 7;
+export const halfTimeDaysThresholdForLearned = 7;
 export const notLearnedThreshold = 0.1;
 
 export const millisecondsPerMinute = 1000 * 60;

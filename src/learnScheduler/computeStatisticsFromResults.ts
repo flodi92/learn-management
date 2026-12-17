@@ -2,7 +2,7 @@ import { first } from 'lodash';
 import { LearningState, TimedResult } from '../model';
 import { convertTimestampToDay } from '../utils';
 import {
-  halfTimeDaysThresholdForRepeat,
+  halfTimeDaysThresholdForLearned,
   notLearnedThreshold,
 } from '../utils.constants';
 import { getMasteryAndHalftime } from './getMasteryAndHalftime';
@@ -38,13 +38,13 @@ export const computeStatisticsFromResults = (
   const learningState: LearningState =
     mastery < notLearnedThreshold
       ? 'notLearned'
-			: mastery <= 0.55
-				? halfTimeDays > halfTimeDaysThresholdForRepeat
-					? 'forRepeat'
-					: 'learning'
-				: halfTimeDays > halfTimeDaysThresholdForRepeat
-					? 'learned'
-					: 'learningForRepeat';
+      : mastery <= 0.55
+        ? halfTimeDays > halfTimeDaysThresholdForLearned
+          ? 'forRepeat'
+          : 'learningForRepeat'
+        : halfTimeDays > halfTimeDaysThresholdForLearned
+          ? 'learned'
+          : 'learning';
 
   return {
     mastery,
