@@ -1,41 +1,22 @@
 import { TimedResult } from '../model';
-import { isNotUndefined } from '../utils';
 import { computeStatisticsFromResults } from './computeStatisticsFromResults';
-import { getResultsOfTaskDescriptions } from './schedulingRules.compilations';
 import {
-  EvaluationFunction,
+  getResultsOfTaskDescriptions,
+  keep0,
+  maximizeTowards1,
+} from './schedulingRules.compilations';
+import {
+  EvaluationValues,
   TaskDescriptionWithChildren,
 } from './learnScheduler.model';
 import { TaskDescriptionWithStatistics } from '../model';
 import { convertToMap } from '../utils';
-import { schedulingRules } from './schedulingRules';
-
-const maximizeTowards1 = schedulingRules
-  .map((rule) => rule.maximizeTowards1)
-  .filter(isNotUndefined)
-  .reduce(
-    (acc, curr) => ({ ...acc, ...curr }),
-    {} as Record<string, EvaluationFunction>,
-  );
-
-const keep0 = schedulingRules
-  .map((rule) => rule.keep0)
-  .filter(isNotUndefined)
-  .reduce(
-    (acc, curr) => ({ ...acc, ...curr }),
-    {} as Record<string, EvaluationFunction>,
-  );
 
 interface ComputeEvaluationValuesProps {
   scheduled: TaskDescriptionWithChildren[];
   all: TaskDescriptionWithChildren[];
   timestamp: number;
   results: TimedResult[];
-}
-
-export interface EvaluationValues {
-  maximizeTowards1: [string, number][];
-  keep0: [string, number][];
 }
 
 export const computeEvaluationValues = ({

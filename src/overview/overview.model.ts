@@ -8,7 +8,7 @@ import {
   GroupTypeOrTaskDescription,
   OverviewRecursiveUndeterminedStatistics,
 } from './overview.utils/overview.computeStatistics.model';
-import type { EvaluationValues } from '../learnScheduler/computeEvaluationValues';
+import type { EvaluationValues } from '../learnScheduler/learnScheduler.model';
 
 export interface OverviewExamination {
   examinedBefore: number;

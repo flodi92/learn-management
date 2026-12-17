@@ -1,4 +1,5 @@
 import { isNotUndefined } from '../utils';
+import { EvaluationFunction } from './learnScheduler.model';
 import { schedulingRules } from './schedulingRules';
 
 export const sortedRulesWithSortingFunctionCreator = schedulingRules
@@ -22,3 +23,19 @@ export const getResultsOfTaskDescriptions = schedulingRules
 export const injectionFunctionCreators = schedulingRules
   .map((rule) => rule.injectionFunctionCreator)
   .filter(isNotUndefined);
+
+export const maximizeTowards1 = schedulingRules
+  .map((rule) => rule.maximizeTowards1)
+  .filter(isNotUndefined)
+  .reduce(
+    (acc, curr) => ({ ...acc, ...curr }),
+    {} as Record<string, EvaluationFunction>,
+  );
+
+export const keep0 = schedulingRules
+  .map((rule) => rule.keep0)
+  .filter(isNotUndefined)
+  .reduce(
+    (acc, curr) => ({ ...acc, ...curr }),
+    {} as Record<string, EvaluationFunction>,
+  );

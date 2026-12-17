@@ -77,8 +77,14 @@ export interface SchedulingRule {
   maximizeTowards1?: Record<string, EvaluationFunction>;
   keep0?: Record<string, EvaluationFunction>;
 }
+
 export type TaskDescriptionWithChildren<
   TD extends TaskDescription = TaskDescription,
 > = TD & {
   children: string[];
 };
+
+export interface EvaluationValues {
+  maximizeTowards1: [string, number][];
+  keep0: [string, number][];
+}
