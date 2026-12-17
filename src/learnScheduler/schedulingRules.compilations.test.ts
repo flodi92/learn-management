@@ -1,4 +1,6 @@
-import { sortedRulesWithSortingFunctionCreator } from './prioritize.functionCreators';
+import { isNotUndefined } from '../utils';
+import { sortedRulesWithSortingFunctionCreator } from './schedulingRules.compilations';
+import { schedulingRules } from './schedulingRules';
 
 describe('sortedRulesWithSortingFunctionCreator', () => {
   it('check sorted rules order', () => {
@@ -13,5 +15,14 @@ describe('sortedRulesWithSortingFunctionCreator', () => {
       'learnCategoriesTogether',
       'prioritizeByComplexity',
     ]);
+  });
+});
+
+describe('getResultsOfTaskDescriptions', () => {
+  it('has only one rule with selectResults', () => {
+    const actual = schedulingRules
+      .map((rule) => rule.selectResults)
+      .filter(isNotUndefined).length;
+    expect(actual).toEqual(1);
   });
 });

@@ -1,6 +1,6 @@
 import { TaskDescription, TimedResult } from '../model';
 import { computeStatisticsFromResults } from './computeStatisticsFromResults';
-import { getResultsOfTaskDescriptions } from './getMasteryAndHalftime.getResultsOfTaskDescriptions';
+import { getResultsOfTaskDescriptions } from './schedulingRules.compilations';
 import { TaskDescriptionWithStatistics } from '../model';
 import { convertToMap } from './learnScheduler.utils';
 import { getTaskDescriptionsWithChildren } from './learnScheduler.utils/getTaskDescriptionsWithChildren';

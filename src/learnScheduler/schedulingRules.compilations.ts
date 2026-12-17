@@ -15,6 +15,10 @@ export const sortingFunctionCreators = sortedRulesWithSortingFunctionCreator
   .map((rule) => rule.sortingFunctionCreator)
   .filter(isNotUndefined);
 
+export const getResultsOfTaskDescriptions = schedulingRules
+  .map((rule) => rule.selectResults)
+  .find(isNotUndefined)!;
+
 export const injectionFunctionCreators = schedulingRules
   .map((rule) => rule.injectionFunctionCreator)
   .filter(isNotUndefined);

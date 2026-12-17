@@ -1,7 +1,7 @@
 import { TimedResult } from '../model';
 import { isNotUndefined } from '../utils';
 import { computeStatisticsFromResults } from './computeStatisticsFromResults';
-import { getResultsOfTaskDescriptions } from './getMasteryAndHalftime.getResultsOfTaskDescriptions';
+import { getResultsOfTaskDescriptions } from './schedulingRules.compilations';
 import {
   EvaluationFunction,
   TaskDescriptionWithChildren,
