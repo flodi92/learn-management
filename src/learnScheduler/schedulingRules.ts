@@ -3,7 +3,7 @@ import { LearningState, TaskDescription } from '../model';
 import { isNotUndefined } from '../utils';
 import { SchedulingRule } from './learnScheduler.model';
 import { TaskDescriptionWithStatistics } from '../model';
-import { convertToMap } from './learnScheduler.utils';
+import { convertToMap } from '../utils';
 import { getIdAndChildrenIds } from './learnScheduler.utils/getIdAndChildrenIds';
 
 export const noIntroductionByRegularScheduling: SchedulingRule = {

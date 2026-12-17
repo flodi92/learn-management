@@ -7,7 +7,7 @@ import {
   TaskDescriptionWithChildren,
 } from './learnScheduler.model';
 import { TaskDescriptionWithStatistics } from '../model';
-import { convertToMap } from './learnScheduler.utils';
+import { convertToMap } from '../utils';
 import { schedulingRules } from './schedulingRules';
 
 const maximizeTowards1 = schedulingRules

@@ -40,6 +40,11 @@ export const convertMillisecondsToShortHumanReadable = (
   return '<1m';
 };
 
+export const convertToMap = <T extends { id: string | number }>(arr: T[]) =>
+  Object.fromEntries(
+    arr.map((element) => [element.id, element] as [T['id'], T]),
+  );
+
 export type AssertTrue<T extends true> = T;
 
 export type ExtendsType<T, U> = T extends U ? true : false;

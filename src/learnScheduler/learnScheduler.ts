@@ -1,6 +1,6 @@
 import { Result, SaveData, TaskDescription, TimedResult } from '../model';
 import { assembleNextSession } from './assembleNextSession';
-import { convertToMap } from './learnScheduler.utils';
+import { convertToMap } from '../utils';
 
 export class LearnScheduler<TD extends TaskDescription = TaskDescription> {
   private _results: TimedResult[] = [];

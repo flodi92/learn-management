@@ -2,7 +2,7 @@ import { TaskDescription, TimedResult } from '../model';
 import { computeStatisticsFromResults } from './computeStatisticsFromResults';
 import { getResultsOfTaskDescriptions } from './schedulingRules.compilations';
 import { TaskDescriptionWithStatistics } from '../model';
-import { convertToMap } from './learnScheduler.utils';
+import { convertToMap } from '../utils';
 import { getTaskDescriptionsWithChildren } from './learnScheduler.utils/getTaskDescriptionsWithChildren';
 import { prioritize } from './prioritize';
 
