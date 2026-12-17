@@ -27,7 +27,7 @@ const getPermutations = <T>(items: T[]): T[][] =>
 describe('prioritize.sortingFunctionCreators', () => {
   describe('learnParentsAfterChildrenSorting', () => {
     const learnParentsAfterChildrenSorting =
-      learnParentsAfterChildren.sortingFunctionCreator;
+      learnParentsAfterChildren.sortingFunctionCreator!;
 
     const createTaskDescription = (
       id: string,
@@ -143,7 +143,7 @@ describe('prioritize.sortingFunctionCreators', () => {
 
   describe('prioritizeLearningStatesSorting', () => {
     const prioritizeLearningStatesSorting =
-      prioritizeLearningStates.sortingFunctionCreator;
+      prioritizeLearningStates.sortingFunctionCreator!;
     const createTaskDescription = (id: string, learningState: LearningState) =>
       ({ id, learningState }) as TaskDescriptionWithStatistics;
 
@@ -210,7 +210,7 @@ describe('prioritize.sortingFunctionCreators', () => {
 
   describe('learnLinkedDescriptionsTogetherSorting', () => {
     const learnLinkedDescriptionsTogetherSorting =
-      learnLinkedDescriptionsTogether.sortingFunctionCreator;
+      learnLinkedDescriptionsTogether.sortingFunctionCreator!;
     const createTaskDescription = (
       id: string,
       learningState: LearningState = 'notLearned',
@@ -369,7 +369,7 @@ describe('prioritize.sortingFunctionCreators', () => {
 
   describe('noInstructionForKnownSubjectsSorting', () => {
     const noInstructionForKnownSubjectsSorting =
-      noInstructionForKnownSubjects.sortingFunctionCreator;
+      noInstructionForKnownSubjects.sortingFunctionCreator!;
     const createTaskDescription = (
       id: string,
       subjects?: string[],
@@ -471,7 +471,7 @@ describe('prioritize.sortingFunctionCreators', () => {
   });
 
   describe('instructionFirstSorting', () => {
-    const instructionFirstSorting = instructionFirst.sortingFunctionCreator;
+    const instructionFirstSorting = instructionFirst.sortingFunctionCreator!;
 
     const createTaskDescription = (
       id: string,
@@ -526,7 +526,7 @@ describe('prioritize.sortingFunctionCreators', () => {
 
   describe('prioritizeByRelevanceSorting', () => {
     const prioritizeByRelevanceSorting =
-      prioritizeByRelevance.sortingFunctionCreator;
+      prioritizeByRelevance.sortingFunctionCreator!;
     const createTaskDescription = (id: string, relevance?: number) =>
       ({ id, relevance }) as TaskDescriptionWithStatistics;
 
@@ -570,7 +570,7 @@ describe('prioritize.sortingFunctionCreators', () => {
 
   describe('prioritizeByComplexitySorting', () => {
     const prioritizeByComplexitySorting =
-      prioritizeByComplexity.sortingFunctionCreator;
+      prioritizeByComplexity.sortingFunctionCreator!;
     const createTaskDescription = (id: string, complexity?: number) =>
       ({ id, complexity }) as TaskDescriptionWithStatistics;
 
@@ -614,7 +614,7 @@ describe('prioritize.sortingFunctionCreators', () => {
 
   describe('learnCategoriesTogetherSorting', () => {
     const learnCategoriesTogetherSorting =
-      learnCategoriesTogether.sortingFunctionCreator;
+      learnCategoriesTogether.sortingFunctionCreator!;
     const createTaskDescription = (
       id: string,
       learningState: LearningState = 'notLearned',
