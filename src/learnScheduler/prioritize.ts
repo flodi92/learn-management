@@ -102,7 +102,7 @@ const createPrioritize = (
     for (let i = 0, steps = Infinity; i < steps; i++) {
       const schedulingState = getSchedulingState(buffer);
 
-      if (steps === Infinity && schedulingState === 'enoughScheduled') {
+      if (steps === Infinity && schedulingState === 'toMuchScheduled') {
         steps = i * 2;
       }
 
@@ -127,9 +127,7 @@ export const prioritize = (
 
       return length < numberOfTaskDescriptionsToBeScheduled
         ? 'toFewScheduled'
-        : length > numberOfTaskDescriptionsToBeScheduled
-          ? 'toMuchScheduled'
-          : 'enoughScheduled';
+        : 'toMuchScheduled';
     },
   )(canBeScheduled);
 

@@ -24,8 +24,7 @@ export type InjectionFunctionCreator = (
   description: TaskDescriptionWithStatistics,
 ) => TaskDescriptionWithStatistics | undefined;
 
-export type SchedulingState =
-  'toFewScheduled' | 'toMuchScheduled' | 'enoughScheduled';
+export type SchedulingState = 'toFewScheduled' | 'toMuchScheduled';
 
 export interface ResultOfRelativeTime extends Omit<TimedResult, 'timestamp'> {
   daysBefore: number;
