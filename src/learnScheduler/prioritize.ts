@@ -9,7 +9,7 @@ import { TaskDescriptionWithStatistics } from '../model';
 import {
   injectionFunctionCreators,
   sortingFunctionCreators,
-} from './schedulingRules.compilations';
+} from './schedulingRules/schedulingRules.compilations';
 import { isNotUndefined } from '../utils';
 
 const createPrioritizeStep =

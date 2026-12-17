@@ -4,7 +4,7 @@ import {
   getResultsOfTaskDescriptions,
   keep0,
   maximizeTowards1,
-} from './schedulingRules.compilations';
+} from './schedulingRules/schedulingRules.compilations';
 import {
   EvaluationValues,
   TaskDescriptionWithChildren,

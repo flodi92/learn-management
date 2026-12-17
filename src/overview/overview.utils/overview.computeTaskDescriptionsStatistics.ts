@@ -9,7 +9,7 @@ import {
   TaskDescriptionStatisticsTuples,
 } from './overview.computeStatistics.model';
 import { computeStatisticsFromResults } from '../../learnScheduler/computeStatisticsFromResults';
-import { getResultsOfTaskDescriptions } from '../../learnScheduler/schedulingRules.compilations';
+import { getResultsOfTaskDescriptions } from '../../learnScheduler/schedulingRules/schedulingRules.compilations';
 import { TaskDescriptionWithChildren } from '../../learnScheduler/learnScheduler.model';
 
 export const computeTaskDescriptionsStatistics = <

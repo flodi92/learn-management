@@ -1,6 +1,6 @@
-import { isNotUndefined } from '../utils';
+import { isNotUndefined } from '../../utils';
 import { sortedRulesWithSortingFunctionCreator } from './schedulingRules.compilations';
-import { schedulingRules } from './schedulingRules';
+import { schedulingRules } from './schedulingRules.compilations';
 
 describe('sortedRulesWithSortingFunctionCreator', () => {
   it('check sorted rules order', () => {
