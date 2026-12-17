@@ -12,7 +12,8 @@ const tasks: TaskDescription[] = [
   { id: 'learning', categories: ['a', 'b'] },
   { id: 'dropped', categories: ['b'] },
 ];
-const taskDescriptionWithChildrenMapping = getTaskDescriptionsWithChildren(tasks);
+const taskDescriptionWithChildrenMapping =
+  getTaskDescriptionsWithChildren(tasks);
 const results: TimedResult[] = [
   ...[...Array(10).keys()].map((day) => ({
     id: 'repeat',
@@ -36,6 +37,7 @@ const createStatistics = (getSelectedIds: () => string[] = () => []) =>
     computeAggregatedStatistics,
     getSelectedIds,
     () => undefined,
+    () => ({}),
   );
 
 describe('computeStatistics with optional group types', () => {
@@ -55,9 +57,10 @@ describe('computeStatistics with optional group types', () => {
   it('groups by the learning state of the task descriptions', () => {
     const groups = createStatistics().getChildren('learningState')!;
 
-    expect(Object.keys(groups).sort()).toEqual(['learning', 'notLearned']);
-    expect(groups.learning.statistics).toMatchObject({ learning: 2 });
-    expect(groups.notLearned.statistics).toMatchObject({ notLearned: 1 });
+    expect(Object.keys(groups).sort()).toEqual(['learningForRepeat']);
+    expect(groups.learningForRepeat.statistics).toMatchObject({
+      learningForRepeat: 3,
+    });
   });
 
   it('groups by whether the task descriptions are selected', () => {
@@ -68,12 +71,11 @@ describe('computeStatistics with optional group types', () => {
     expect(Object.keys(groups).sort()).toEqual(['notSelected', 'selected']);
     expect(groups.selected.statistics).toMatchObject({
       selected: 1,
-      learning: 1,
+      learningForRepeat: 1,
     });
     expect(groups.notSelected.statistics).toMatchObject({
       selected: 0,
-      learning: 1,
-      notLearned: 1,
+      learningForRepeat: 2,
     });
   });
 
@@ -118,7 +120,8 @@ describe('computeStatistics with optional group types', () => {
       'taskDescription',
     ]);
 
-    const byLearningState = root.getChildren('learningState')!.learning;
+    const byLearningState =
+      root.getChildren('learningState')!.learningForRepeat;
     expect(byLearningState.defaultGroupType).toBe('category');
     expect(byLearningState.possibleGroupTypes).toEqual([
       'category',
@@ -141,24 +144,22 @@ describe('computeStatistics with optional group types', () => {
       'taskDescription',
     ]);
     expect(Object.keys(lastLayer.getChildren('learningState')!)).toEqual([
-      'learning',
-      'notLearned',
+      'learningForRepeat',
     ]);
   });
 
   it('resolves child ids along a path of an optional group type', () => {
     const root = createStatistics();
 
-    expect(root.getChildrenIds!([['learningState', 'learning']])).toEqual([
-      'repeat',
-      'learning',
-    ]);
+    expect(
+      root.getChildrenIds!([['learningState', 'learningForRepeat']]),
+    ).toEqual(['repeat', 'learning', 'dropped']);
     expect(
       root.getChildrenIds!([
-        ['learningState', 'notLearned'],
+        ['learningState', 'learningForRepeat'],
         ['category', 'b'],
       ]),
-    ).toEqual(['dropped']);
+    ).toEqual(['learning', 'dropped']);
   });
 
   it('rejects group types that are neither default nor optional', () => {

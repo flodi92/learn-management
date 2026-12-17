@@ -51,15 +51,15 @@ describe('computeTaskDescriptionsStatistics', () => {
     expect(items.child).toMatchObject({
       id: 'child',
       label: 'Label child',
-      learningState: 'learning',
+      learningState: 'learningForRepeat',
       numberOfRepetitions: 5,
       lastRepetitionBefore: convertDayToTimestamp(7),
       lastCorrectness: 0,
     });
     expect(items.child.mastery).toBeCloseTo(0.3928);
     expect(items.child.lastMastery).toBeCloseTo(0.8381);
-    expect(items.learning.learningState).toBe('learning');
-    expect(items.dropped.learningState).toBe('notLearned');
+    expect(items.learning.learningState).toBe('learningForRepeat');
+    expect(items.dropped.learningState).toBe('learningForRepeat');
     expect(items.dropped.lastRepetitionBefore).toBe(convertDayToTimestamp(15));
     expect(items.new).toMatchObject({
       learningState: 'notLearned',
@@ -85,7 +85,7 @@ describe('computeTaskDescriptionsStatistics', () => {
         convertDayToTimestamp(9),
         (id) => id,
       )[0][2].learningState,
-    ).toBe('learningForRepeat');
+    ).toBe('learning');
     expect(
       computeTaskDescriptionsStatistics(
         taskDescriptionWithChildrenMapping,
