@@ -1,3 +1,2 @@
 node_modules/*
-regExp.sqlite
-regExpOld.sqlite
+*.sqlite
