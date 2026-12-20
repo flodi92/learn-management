@@ -32,6 +32,13 @@ describe('developmentParseInput', () => {
         timespanMilliseconds: 5 * millisecondsPerMinute,
       },
     ],
+    [
+      'dg-3d',
+      {
+        type: 'shiftAllDatesBackBy',
+        timespanMilliseconds: -3 * millisecondsPerDay,
+      },
+    ],
     ['d30%', { type: 'changeCorrectness', correctness: 0.3 }],
     [
       'd3d',
@@ -59,7 +66,7 @@ describe('developmentParseInput', () => {
   });
 
   it('waits for more input after the prefix and after digits', () => {
-    ['d', 'd3', 'd30', 'dg', 'dg3'].forEach((input) =>
+    ['d', 'd3', 'd30', 'dg', 'dg3', 'dg-', 'dg-3'].forEach((input) =>
       expect(developmentParseInput(input)).toBe('incomplete'),
     );
   });

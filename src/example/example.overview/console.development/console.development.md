@@ -23,6 +23,8 @@ text into a `ConsoleDevelopmentInput` or tells that it is `incomplete` or
 - `dg3d`, `dg2h`, `dg5m` do the same as `dt` with the timespan given in the
   shortcut: they apply it right away, without the shift view, and the view
   stays as it is (the statistics are reloaded).
+- `dg-3d`, `dg-2h`, `dg-5m` do the reverse and move timestamps forward by the
+  given amount.
 - The following shortcuts work only if an examination (a detail line of a
   taskDescription) is focused, otherwise they have no effect. They manipulate
   the result behind that examination (see `development.md`):

@@ -21,9 +21,9 @@ export const developmentParseInput = (
 
   if (argument.startsWith(developmentShiftByKey)) {
     const timespan = argument.slice(developmentShiftByKey.length);
-    if (/^\d*$/.test(timespan)) return 'incomplete';
+    if (/^-?\d*$/.test(timespan)) return 'incomplete';
 
-    const timespanMilliseconds = developmentParseTimespan(timespan);
+    const timespanMilliseconds = developmentParseShiftByTimespan(timespan);
     return timespanMilliseconds === undefined
       ? 'invalid'
       : { type: 'shiftAllDatesBackBy', timespanMilliseconds };
@@ -38,4 +38,18 @@ export const developmentParseInput = (
     return { type: 'changeTimestamp', millisecondsBeforeNow };
   }
   return 'invalid';
+};
+
+const developmentParseShiftByTimespan = (timespan: string) => {
+  const trimmedTimespan = timespan.trim().toLowerCase();
+  const factor = trimmedTimespan.startsWith('-') ? -1 : 1;
+
+  const positiveTimespan =
+    factor === -1 ? trimmedTimespan.slice(1) : trimmedTimespan;
+
+  const positiveTimespanMilliseconds =
+    developmentParseTimespan(positiveTimespan);
+  return positiveTimespanMilliseconds === undefined
+    ? undefined
+    : factor * positiveTimespanMilliseconds;
 };

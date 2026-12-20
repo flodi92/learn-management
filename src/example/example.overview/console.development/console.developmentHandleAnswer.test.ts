@@ -43,6 +43,15 @@ describe('developmentHandleAnswer', () => {
     expect(readline.question).not.toHaveBeenCalled();
   });
 
+  it('sets all timestamps forward for the answer dg-1d', async () => {
+    const readline = readlineAnswering('9d');
+    expect(await developmentHandleAnswer('dg-1d', readline, actions)).toBe(
+      true,
+    );
+    expect(shiftAllTimestampsBack).toHaveBeenCalledWith(-millisecondsPerDay);
+    expect(readline.question).not.toHaveBeenCalled();
+  });
+
   it('ignores every other answer', async () => {
     const readline = readlineAnswering('1d');
     expect(await developmentHandleAnswer('5', readline, actions)).toBe(false);

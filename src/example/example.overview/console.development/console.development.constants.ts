@@ -21,7 +21,7 @@ export const developmentTimespanHelp =
 export const developmentInvalidTimespanMessage = 'Invalid timespan.';
 
 export const developmentHelpLines = [
-  'development: dt sets all timestamps back (asks for the timespan), dg3d, dg2h or dg5m sets them back right away',
+  'development: dt sets all timestamps back (asks for the timespan), dg3d, dg2h or dg5m sets them back right away (dg-3d, dg-2h or dg-5m does the reverse)',
   'development on a focused examination: dn inserts a correct one with the same time (on a focused taskDescription: now), dc toggles the correctness, dx deletes the result, d30% sets the correctness, d3d, d2h or d4m sets the time to that long before now',
 ];
 
