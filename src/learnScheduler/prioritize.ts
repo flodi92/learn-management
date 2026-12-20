@@ -69,13 +69,26 @@ const createPrioritizeStep =
       scheduled = [...scheduled, moved];
 
       const injection = injectionFunction(moved);
-      if (injection.length) injectionMap[moved.id] = injection;
+      if (injection.length) {
+        injectionMap[moved.id] = injection;
+        canBeScheduled = canBeScheduled.filter(
+          (description) =>
+            !(injection ?? [])
+              .map((injected) => injected.id)
+              .includes(description.id),
+        );
+      }
     } else if (scheduled.length > 0) {
       const { moved, rest } = takeRandomOfEquallyRankedLeadingItems(
         scheduled.reverse(),
       );
       scheduled = rest.reverse();
-      canBeScheduled = [...canBeScheduled, moved];
+      canBeScheduled = [
+        ...canBeScheduled,
+        ...(injectionMap[moved.id] ?? []),
+        moved,
+      ];
+
       delete injectionMap[moved.id];
     }
 
