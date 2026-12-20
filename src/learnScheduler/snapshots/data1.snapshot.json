@@ -38,7 +38,7 @@
   },
   "/^[xyz]$/": {
     "mastery": 0.75,
-    "halfTimeDays": 3.05492,
+    "halfTimeDays": 3.04692,
     "results": [
       {
         "daysBefore": 1.00479,
@@ -47,6 +47,11 @@
       },
       {
         "daysBefore": 2.00445,
+        "id": "/^[xyz]$/",
+        "correctness": 1
+      },
+      {
+        "daysBefore": 3.99972,
         "id": "/^[xyz]$/",
         "correctness": 1
       },

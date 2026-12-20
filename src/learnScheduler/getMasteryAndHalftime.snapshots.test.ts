@@ -2,10 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import type {
-  DataWithGroupedResults,
-  SnapshotData,
-} from './learnScheduler.model';
+import type { GroupedResults, SnapshotData } from './learnScheduler.model';
 import { getMasteryAndHalftime } from './getMasteryAndHalftime';
 
 const snapshotsDir = fileURLToPath(new URL('./snapshots/', import.meta.url));
@@ -28,9 +25,8 @@ const cases = inputFiles.map((inputFile) => {
   };
 });
 
-const computeSnapshotData = (data: DataWithGroupedResults): SnapshotData => {
-  const groupedResults = data.groupedResults;
-  const ids = Object.keys(groupedResults).sort();
+const computeSnapshotData = (groupedResults: GroupedResults): SnapshotData => {
+  const ids = Object.keys(groupedResults ?? {}).sort();
 
   return ids.reduce<SnapshotData>((acc, id) => {
     const results = groupedResults[id] ?? [];
@@ -66,7 +62,7 @@ describe('getMasteryAndHalftime snapshots', () => {
       const updateSnapshots = process.env.UPDATE_SNAPSHOTS === '1';
 
       const raw = fs.readFileSync(inputPath, 'utf8');
-      const data = JSON.parse(raw) as DataWithGroupedResults;
+      const data = JSON.parse(raw) as GroupedResults;
       const actual = computeSnapshotData(data);
 
       const snapshotExists = fs.existsSync(snapshotPath);

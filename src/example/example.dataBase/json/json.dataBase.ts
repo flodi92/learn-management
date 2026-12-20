@@ -1,29 +1,31 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { Development } from '../../../development/development';
 import { SaveData, SaveDataBase } from '../../../model';
-import { readResults, writeResults } from './json.file';
+import { millisecondsPerDay } from '../../../utils.constants';
+import { GroupedResults } from '../../../learnScheduler/learnScheduler.model';
+import { flatMap, flatten, groupBy } from 'lodash';
 
 export class JSONDataBase implements SaveDataBase, Development {
   constructor(public readonly path: string) {
     if (!existsSync(path)) {
-      writeResults(path, []);
+      this.writeResults([]);
     }
   }
 
   loadSaveData(): SaveData {
-    return readResults(this.path).sort((a, b) => a.timestamp - b.timestamp);
+    return this.readResults().sort((a, b) => a.timestamp - b.timestamp);
   }
 
   saveData(saveData: SaveData): void {
-    writeResults(this.path, saveData);
+    this.writeResults(saveData);
   }
 
   shiftAllTimestampsBack(timespan: number) {
-    const results = readResults(this.path);
+    const results = this.readResults();
     for (const result of results) {
       result.timestamp -= Math.round(timespan);
     }
-    writeResults(this.path, results);
+    this.writeResults(results);
   }
 
   insertResult(
@@ -31,16 +33,16 @@ export class JSONDataBase implements SaveDataBase, Development {
     timestamp: number,
     correctness: number,
   ) {
-    const results = readResults(this.path);
+    const results = this.readResults();
     results.push({ id: taskDescriptionId, correctness, timestamp });
-    writeResults(this.path, results);
+    this.writeResults(results);
   }
 
   deleteResult(taskDescriptionId: string, timestamp: number) {
-    const results = readResults(this.path);
+    const results = this.readResults();
     const index = this.findNewestResult(results, taskDescriptionId, timestamp);
     results.splice(index, 1);
-    writeResults(this.path, results);
+    this.writeResults(results);
   }
 
   changeResultCorrectness(
@@ -48,11 +50,11 @@ export class JSONDataBase implements SaveDataBase, Development {
     timestamp: number,
     correctness: number,
   ) {
-    const results = readResults(this.path);
+    const results = this.readResults();
     results[
       this.findNewestResult(results, taskDescriptionId, timestamp)
     ].correctness = correctness;
-    writeResults(this.path, results);
+    this.writeResults(results);
   }
 
   changeResultTimestamp(
@@ -60,11 +62,11 @@ export class JSONDataBase implements SaveDataBase, Development {
     timestamp: number,
     newTimestamp: number,
   ) {
-    const results = readResults(this.path);
+    const results = this.readResults();
     results[
       this.findNewestResult(results, taskDescriptionId, timestamp)
     ].timestamp = newTimestamp;
-    writeResults(this.path, results);
+    this.writeResults(results);
   }
 
   close() {}
@@ -85,5 +87,54 @@ export class JSONDataBase implements SaveDataBase, Development {
       );
     }
     return index;
+  }
+
+  private _referenceTimestamp?: number;
+
+  private get referenceTimestamp() {
+    if (this._referenceTimestamp === undefined) {
+      this._referenceTimestamp = Date.now();
+    }
+    return this._referenceTimestamp;
+  }
+
+  private convertToDaysBefore(timestamp: number) {
+    return Number(
+      ((this.referenceTimestamp - timestamp) / millisecondsPerDay).toFixed(5),
+    );
+  }
+
+  private convertToTimestamp(daysBefore: number) {
+    return Math.round(
+      this.referenceTimestamp - daysBefore * millisecondsPerDay,
+    );
+  }
+  private writeResults(results: SaveData): void {
+    const temporaryPath = `${this.path}.tmp`;
+
+    const resultsWithRelativeTime = results.map(({ timestamp, ...result }) => ({
+      daysBefore: this.convertToDaysBefore(timestamp),
+      ...result,
+    }));
+
+    const groupedResults: GroupedResults = groupBy(
+      resultsWithRelativeTime,
+      (result) => result.id,
+    );
+
+    writeFileSync(temporaryPath, JSON.stringify(groupedResults, null, 2));
+    renameSync(temporaryPath, this.path);
+  }
+
+  readResults(): SaveData {
+    const content = readFileSync(this.path, 'utf-8');
+    const groupedResults: GroupedResults =
+      content.trim() === '' ? [] : JSON.parse(content);
+    const resultsWithRelativeTime = flatten(flatMap(groupedResults));
+
+    return resultsWithRelativeTime.map(({ daysBefore, ...results }) => ({
+      timestamp: this.convertToTimestamp(daysBefore),
+      ...results,
+    }));
   }
 }
