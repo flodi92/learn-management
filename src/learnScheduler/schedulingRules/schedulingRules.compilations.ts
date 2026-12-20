@@ -22,17 +22,7 @@ export const schedulingRules: SchedulingRule[] = [
   computeMasteryWithResultsOfChildren,
 ];
 
-export const sortedRulesWithSortingFunctionCreator = schedulingRules
-  .filter((rule) => rule.sortingFunctionCreator)
-  .sort((a, b) =>
-    a.hasLessPriorityThan?.includes(b.id)
-      ? 1
-      : b.hasLessPriorityThan?.includes(a.id)
-        ? -1
-        : 0,
-  );
-
-export const sortingFunctionCreators = sortedRulesWithSortingFunctionCreator
+export const sortingFunctionCreators = schedulingRules
   .map((rule) => rule.sortingFunctionCreator)
   .filter(isNotUndefined);
 

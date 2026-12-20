@@ -1,20 +1,20 @@
 import { isNotUndefined } from '../../utils';
-import { sortedRulesWithSortingFunctionCreator } from './schedulingRules.compilations';
 import { schedulingRules } from './schedulingRules.compilations';
 
-describe('sortedRulesWithSortingFunctionCreator', () => {
-  it('check sorted rules order', () => {
-    expect(
-      sortedRulesWithSortingFunctionCreator.map((rule) => rule.id),
-    ).toEqual([
-      'noIntroductionByRegularScheduling',
-      'learnChildrenAfterParents',
-      'prioritizeLearningStates',
-      'prioritizeByRelevance',
-      'learnLinkedDescriptionsTogether',
-      'learnCategoriesTogether',
-      'prioritizeByComplexity',
-    ]);
+describe('schedulingRules', () => {
+  it('fulfils priority constrains', () => {
+    const indexOfId = Object.fromEntries(
+      schedulingRules.map((rule, idx) => [rule.id, idx]),
+    );
+
+    schedulingRules.forEach((rule, idx) => {
+      (rule.hasLessPriorityThan ?? []).forEach((lessPriorityId) => {
+        expect(
+          idx,
+          `"${rule.id}" has less priority than "${lessPriorityId}" and should have a higher index`,
+        ).toBeGreaterThan(indexOfId[lessPriorityId]);
+      });
+    });
   });
 });
 
