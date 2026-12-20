@@ -128,10 +128,35 @@ const consumeCharacterClass = (
     }
   }
 
+  const hasRange = (() => {
+    let rangeCursor = 0;
+    while (rangeCursor < content.length) {
+      const currentChar = content[rangeCursor];
+      if (currentChar === '\\') {
+        rangeCursor += 2;
+        continue;
+      }
+
+      if (
+        currentChar === '-' &&
+        rangeCursor > 0 &&
+        rangeCursor < content.length - 1
+      ) {
+        return true;
+      }
+
+      rangeCursor += 1;
+    }
+
+    return false;
+  })();
+
   if (!negated && content === '\\b') {
     elements.add('[\\b]');
   } else if (negated) {
     elements.add('[^xyz]');
+  } else if (hasRange) {
+    elements.add('[x-z]');
   } else {
     elements.add('[xyz]');
   }

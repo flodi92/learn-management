@@ -575,7 +575,7 @@
       "/^\\d$/"
     ],
     "subjects": [
-      "[xyz]"
+      "[x-z]"
     ],
     "categories": [
       "characterClass"
@@ -604,8 +604,7 @@
     "id": "/^[xyz][^xyz]$/",
     "parents": [
       "/^[xyz]$/",
-      "/^[^xyz]$/",
-      "/^[0-9]$/"
+      "/^[^xyz]$/"
     ],
     "confusedWith": [],
     "equalTo": [],
@@ -634,8 +633,7 @@
     "id": "/^[xyz]+$/",
     "parents": [
       "/^[xyz]$/",
-      "/^x+$/",
-      "/^[0-9]$/"
+      "/^x+$/"
     ],
     "confusedWith": [
       "/^(xyz)+$/"
@@ -669,8 +667,7 @@
     "id": "/^[xyz]+a$/",
     "parents": [
       "/^[xyz]$/",
-      "/^x+$/",
-      "/^[0-9]$/"
+      "/^x+$/"
     ],
     "confusedWith": [
       "/^([xyz]a)+$/"
@@ -997,6 +994,24 @@
     "explanation": "A character class is written in square brackets. It matches exactly one character, and that character has to be one of the listed ones.\n\nCovers:\n  - one single character out of the listed ones; the order inside the brackets does not matter, [pqr] and [rqp] are the same\n  - ranges with a hyphen: [m-p] is the same as [mnop] and [3-5] lists the digits 3, 4 and 5\n  - most special characters lose their meaning inside the brackets: [*] matches only a star and [$] only a dollar sign\nDoes not cover:\n  - several characters in a row: [mn] does not match \"mn\"; add a quantifier for that, e.g. [mn]+\n  - the sequence \"mno\": that is written without brackets as mno\n  - the empty string: one character is always required\n\nExamples:\n  /^gr[ae]y$/ matches \"gray\" and \"grey\", but not \"gry\", \"graey\" or \"grby\".\n  /^[m-p]$/ matches \"m\", \"n\", \"o\" and \"p\", but not \"q\", \"M\" or \"mn\".\n\nDifferences:\n  - mno matches the three characters one after another, [mno] only one of them.\n  - m|n|o has the same effect as [mno] for single characters, but is longer.\n  - [^mno] is the opposite: any character that is not listed.",
     "subjects": [
       "[xyz]"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_[x-z]",
+    "expression": "[x-z]",
+    "description": "Matches any single character from a range in a character class, e.g. x-z or 0-9.",
+    "explanation": "A range in a character class uses a hyphen between two boundary characters. It matches exactly one character whose code point lies between these boundaries, inclusive.\n\nCovers:\n  - ranges like [a-z], [A-Z] or [0-9]\n  - combining multiple ranges in one class, e.g. [a-z0-9]\n  - exactly one character from the defined range\nDoes not cover:\n  - several characters in a row: [0-9] does not match \"42\"\n  - characters outside the range boundaries\n  - a literal hyphen unless escaped or placed at the start/end of the class\n\nExamples:\n  /^[0-9]$/ matches \"0\" and \"7\", but not \"a\", \"10\" or \"\".\n  /^[a-f]+$/ matches \"bad\" and \"face\", but not \"z\" or \"A\".\n\nDifferences:\n  - [xyz] lists explicit characters; [x-z] includes every character in between.\n  - \\d is equivalent to [0-9], while [x-z] represents the general range notation.\n  - [^x-z] is the negated form and matches characters outside the range.",
+    "subjects": [
+      "[x-z]"
     ],
     "categories": [
       "characterClass"

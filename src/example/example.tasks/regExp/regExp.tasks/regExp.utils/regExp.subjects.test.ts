@@ -3,7 +3,9 @@ import { getSubjectsFromExpression } from './regExp.subjects';
 
 describe('getRegExpElements', () => {
   it.each([
-    [/^[abc]$/, ['[xyz]']],
+    [/^[xyz]$/, ['[xyz]']],
+    [/^[x-z]$/, ['[x-z]']],
+    [/^[0-9]$/, ['[x-z]']],
     [/^[^abc]$/, ['[^xyz]']],
     [/^.$/, ['.']],
     [/^\d$/, ['\\d']],

@@ -23,6 +23,10 @@ In `initialTaskDescriptions`, only authored attributes are maintained manually:
 The following attributes are derived during normalization in [regExp.normalizeTaskDescription.ts](./regExp.utils/regExp.normalizeTaskDescription.ts):
 
 - `subjects`: deduplicated `getSubjectsFromExpression(expression)` followed by `extraSubjects` (first occurrence wins)
+  - character-class subject normalization in [regExp.subjects.ts](./regExp.utils/regExp.subjects.ts):
+    - plain class without negation/range → `[xyz]`
+    - class with range notation like `[0-9]` or `[a-z]` → `[x-z]`
+    - negated class → `[^xyz]`
 - `parents`: `getParentExpressions(...)` from the expression-derived subjects
 - `categories`: deduplicated categories from the final `subjects`, using definitions in [regExp.subjectDefinitions.ts](./regExp.subjectDefinitions.ts)
 - `relevance`: max relevance of all derived subjects
