@@ -1,4 +1,9 @@
-import { InitialRegExpTaskDescription, RegExpSubject } from '../regExp.model';
+import { RegExpSubject } from '../regExp.model';
+
+export interface RegExpTaskDescriptionWithSubjects {
+  expression: RegExp;
+  subjects: RegExpSubject[];
+}
 
 const isSubset = (
   subsetElements: RegExpSubject[],
@@ -15,8 +20,8 @@ const isProperSubset = (
 
 // direct parents only: exclude ancestors that are already reachable through another parent
 export const getParentExpressions = (
-  task: InitialRegExpTaskDescription,
-  candidates: InitialRegExpTaskDescription[],
+  task: RegExpTaskDescriptionWithSubjects,
+  candidates: RegExpTaskDescriptionWithSubjects[],
 ): RegExp[] => {
   const ancestors = candidates.filter(
     (candidate) =>

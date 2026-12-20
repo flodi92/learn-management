@@ -19,11 +19,6 @@ const createTaskDescription = (
     {
       positiveExamples: [],
       negativeExamples: [],
-      parents: [],
-      subjects: [],
-      categories: [],
-      relevance: 1,
-      complexity: 1,
       ...input,
     },
   ])[0];

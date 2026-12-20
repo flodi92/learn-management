@@ -1,0 +1,1856 @@
+[
+  {
+    "expression": "/xyz/",
+    "positiveExamples": [
+      "xyz",
+      "xyzab",
+      "abxyz"
+    ],
+    "negativeExamples": [
+      "x",
+      "xy",
+      "XYZ"
+    ],
+    "id": "/xyz/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^xyz$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "anywhere",
+      "x"
+    ],
+    "categories": [
+      "assertion",
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^xyz$/",
+    "positiveExamples": [
+      "xyz"
+    ],
+    "negativeExamples": [
+      "x",
+      "xy",
+      "xyzab",
+      "abxyz",
+      "XYZ"
+    ],
+    "id": "/^xyz$/",
+    "parents": [],
+    "confusedWith": [
+      "/xyz/",
+      "/^x|y|z$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "x",
+      "^",
+      "$"
+    ],
+    "categories": [
+      "characterClass",
+      "assertion"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^xyz/",
+    "positiveExamples": [
+      "xyz",
+      "xyzab"
+    ],
+    "negativeExamples": [
+      "abxyz",
+      "xy"
+    ],
+    "id": "/^xyz/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/xyz$/",
+      "/^[^xyz]$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "^"
+    ],
+    "categories": [
+      "assertion"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/xyz$/",
+    "positiveExamples": [
+      "xyz",
+      "abxyz"
+    ],
+    "negativeExamples": [
+      "xyzab",
+      "xy"
+    ],
+    "id": "/xyz$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^xyz/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "$"
+    ],
+    "categories": [
+      "assertion"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^[xyz]$/",
+    "positiveExamples": [
+      "x",
+      "z"
+    ],
+    "negativeExamples": [
+      "a",
+      "b",
+      "xy",
+      ""
+    ],
+    "id": "/^[xyz]$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^[^xyz]$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "[xyz]"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^[^xyz]$/",
+    "positiveExamples": [
+      "a",
+      "b"
+    ],
+    "negativeExamples": [
+      "x",
+      "z",
+      "ab",
+      "xyz",
+      ""
+    ],
+    "id": "/^[^xyz]$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^[xyz]$/",
+      "/^xyz/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "[^xyz]"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^x|y$/",
+    "positiveExamples": [
+      "x",
+      "y",
+      "xy"
+    ],
+    "negativeExamples": [
+      "z",
+      "yx"
+    ],
+    "id": "/^x|y$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^(x|y)$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^(x|y)$/",
+    "positiveExamples": [
+      "x",
+      "y"
+    ],
+    "negativeExamples": [
+      "xy",
+      "z"
+    ],
+    "id": "/^(x|y)$/",
+    "parents": [
+      "/^x|y$/",
+      "/^xy|z$/",
+      "/^x|y|z$/"
+    ],
+    "confusedWith": [
+      "/^x|y$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "(x)",
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^x*$/",
+    "positiveExamples": [
+      "",
+      "x",
+      "xx",
+      "xxxxxx"
+    ],
+    "negativeExamples": [
+      "y",
+      "x*",
+      "x+",
+      "x?"
+    ],
+    "id": "/^x*$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^x+$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "x*"
+    ],
+    "categories": [
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^x+$/",
+    "positiveExamples": [
+      "x",
+      "xx",
+      "xxxxxx"
+    ],
+    "negativeExamples": [
+      "",
+      "y",
+      "x+",
+      "x*",
+      "x?"
+    ],
+    "id": "/^x+$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^x*$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "x+"
+    ],
+    "categories": [
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^x?$/",
+    "positiveExamples": [
+      "x",
+      ""
+    ],
+    "negativeExamples": [
+      "xx",
+      "xxxxxx",
+      "y",
+      "x?",
+      "x+",
+      "x*"
+    ],
+    "id": "/^x?$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [],
+    "equalTo": [],
+    "subjects": [
+      "x?"
+    ],
+    "categories": [
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^.$/",
+    "positiveExamples": [
+      "x",
+      "1",
+      "\t",
+      " ",
+      "$"
+    ],
+    "negativeExamples": [
+      "\n",
+      "\r"
+    ],
+    "id": "/^.$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^\\w$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "."
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^\\s$/",
+    "positiveExamples": [
+      "\t",
+      " "
+    ],
+    "negativeExamples": [
+      "x",
+      "1",
+      "$"
+    ],
+    "id": "/^\\s$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^\\S$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "\\s"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^\\S$/",
+    "positiveExamples": [
+      "x",
+      "1",
+      "$"
+    ],
+    "negativeExamples": [
+      "\t",
+      " "
+    ],
+    "id": "/^\\S$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^\\s$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "\\S"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^\\w$/",
+    "positiveExamples": [
+      "1",
+      "7",
+      "a",
+      "x",
+      "_"
+    ],
+    "negativeExamples": [
+      "$",
+      "\t",
+      " "
+    ],
+    "id": "/^\\w$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^\\W$/",
+      "/^\\d$/",
+      "/^.$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "\\w"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^\\W$/",
+    "positiveExamples": [
+      "$",
+      "\t",
+      " "
+    ],
+    "negativeExamples": [
+      "1",
+      "7",
+      "a",
+      "x",
+      "_"
+    ],
+    "id": "/^\\W$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^\\w$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "\\W"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^\\d$/",
+    "positiveExamples": [
+      "1",
+      "7"
+    ],
+    "negativeExamples": [
+      "x",
+      "$",
+      "\t",
+      " "
+    ],
+    "id": "/^\\d$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^\\D$/",
+      "/^\\w$/"
+    ],
+    "equalTo": [
+      "/^[0-9]$/"
+    ],
+    "subjects": [
+      "\\d"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^\\D$/",
+    "positiveExamples": [
+      "x",
+      "$",
+      "\t",
+      " "
+    ],
+    "negativeExamples": [
+      "1",
+      "7"
+    ],
+    "id": "/^\\D$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^\\d$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "\\D"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^[0-9]$/",
+    "positiveExamples": [
+      "1",
+      "7"
+    ],
+    "negativeExamples": [
+      "x",
+      "$",
+      "\t",
+      " "
+    ],
+    "id": "/^[0-9]$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [],
+    "equalTo": [
+      "/^\\d$/"
+    ],
+    "subjects": [
+      "[xyz]"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^[xyz][^xyz]$/",
+    "positiveExamples": [
+      "xa",
+      "yb"
+    ],
+    "negativeExamples": [
+      "ax",
+      "xy",
+      "ab",
+      "by",
+      "yz",
+      "bc",
+      "x",
+      "",
+      "xab"
+    ],
+    "id": "/^[xyz][^xyz]$/",
+    "parents": [
+      "/^[xyz]$/",
+      "/^[^xyz]$/",
+      "/^[0-9]$/"
+    ],
+    "confusedWith": [],
+    "equalTo": [],
+    "subjects": [
+      "[xyz]",
+      "[^xyz]"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^[xyz]+$/",
+    "positiveExamples": [
+      "x",
+      "xy",
+      "yx"
+    ],
+    "negativeExamples": [
+      "a",
+      "xa"
+    ],
+    "id": "/^[xyz]+$/",
+    "parents": [
+      "/^[xyz]$/",
+      "/^x+$/",
+      "/^[0-9]$/"
+    ],
+    "confusedWith": [
+      "/^(xyz)+$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "[xyz]",
+      "x+"
+    ],
+    "categories": [
+      "characterClass",
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^[xyz]+a$/",
+    "positiveExamples": [
+      "xa",
+      "xya",
+      "yxa"
+    ],
+    "negativeExamples": [
+      "a",
+      "ab",
+      "x",
+      "xy"
+    ],
+    "id": "/^[xyz]+a$/",
+    "parents": [
+      "/^[xyz]$/",
+      "/^x+$/",
+      "/^[0-9]$/"
+    ],
+    "confusedWith": [
+      "/^([xyz]a)+$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "[xyz]",
+      "x+"
+    ],
+    "categories": [
+      "characterClass",
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^([xyz]a)+$/",
+    "positiveExamples": [
+      "xa",
+      "xaya"
+    ],
+    "negativeExamples": [
+      "x",
+      "a",
+      "xya",
+      "ax",
+      "axay",
+      ""
+    ],
+    "id": "/^([xyz]a)+$/",
+    "parents": [
+      "/^[xyz]+$/",
+      "/^[xyz]+a$/",
+      "/^(xyz)+$/"
+    ],
+    "confusedWith": [
+      "/^[xyz]+a$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "(x)",
+      "[xyz]",
+      "x+"
+    ],
+    "categories": [
+      "groupsAndBackreferences",
+      "characterClass",
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 2,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^(xyz)+$/",
+    "positiveExamples": [
+      "xyz",
+      "xyzxyz"
+    ],
+    "negativeExamples": [
+      "x",
+      "xy",
+      "xyzx"
+    ],
+    "id": "/^(xyz)+$/",
+    "parents": [
+      "/^x+$/"
+    ],
+    "confusedWith": [
+      "/^[xyz]+$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "(x)",
+      "x+"
+    ],
+    "categories": [
+      "groupsAndBackreferences",
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^xy|z$/",
+    "positiveExamples": [
+      "xy",
+      "z",
+      "xyz",
+      "xz"
+    ],
+    "negativeExamples": [
+      "x",
+      "zx",
+      "yx",
+      ""
+    ],
+    "id": "/^xy|z$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^(xy|z)$/",
+      "/^((xy)|z)$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^((xy)|z)$/",
+    "positiveExamples": [
+      "xy",
+      "z"
+    ],
+    "negativeExamples": [
+      "x",
+      "xyz",
+      "xz",
+      "zx",
+      "yx",
+      ""
+    ],
+    "id": "/^((xy)|z)$/",
+    "parents": [
+      "/^x|y$/",
+      "/^xy|z$/",
+      "/^x|y|z$/"
+    ],
+    "confusedWith": [
+      "/^xy|z$/"
+    ],
+    "equalTo": [
+      "/^(xy|z)$/"
+    ],
+    "subjects": [
+      "(x)",
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^(xy|z)$/",
+    "positiveExamples": [
+      "xy",
+      "z"
+    ],
+    "negativeExamples": [
+      "x",
+      "xyz",
+      "xz",
+      "yx",
+      "zx",
+      ""
+    ],
+    "id": "/^(xy|z)$/",
+    "parents": [
+      "/^x|y$/",
+      "/^xy|z$/",
+      "/^x|y|z$/"
+    ],
+    "confusedWith": [
+      "/^xy|z$/"
+    ],
+    "equalTo": [
+      "/^((xy)|z)$/"
+    ],
+    "subjects": [
+      "(x)",
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^x|y|z$/",
+    "positiveExamples": [
+      "x",
+      "y",
+      "z",
+      "xyz",
+      "zyx"
+    ],
+    "negativeExamples": [
+      ""
+    ],
+    "id": "/^x|y|z$/",
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/^xyz$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^((xy)|z)+$/",
+    "positiveExamples": [
+      "xy",
+      "z",
+      "xyz",
+      "xyxy",
+      "zxy",
+      "xyzxy"
+    ],
+    "negativeExamples": [
+      "xz",
+      "xzy",
+      "yxz"
+    ],
+    "id": "/^((xy)|z)+$/",
+    "parents": [
+      "/^(x|y)$/",
+      "/^(xyz)+$/",
+      "/^((xy)|z)$/",
+      "/^(xy|z)$/"
+    ],
+    "confusedWith": [
+      "/^((xy)+|z+)$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "(x)",
+      "x|y",
+      "x+"
+    ],
+    "categories": [
+      "groupsAndBackreferences",
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 2,
+    "isIntroduction": false
+  },
+  {
+    "expression": "/^((xy)+|z+)$/",
+    "positiveExamples": [
+      "xy",
+      "z",
+      "xyxy",
+      "zz"
+    ],
+    "negativeExamples": [
+      "xyz",
+      "xyzxy",
+      "xyzz",
+      ""
+    ],
+    "id": "/^((xy)+|z+)$/",
+    "parents": [
+      "/^(x|y)$/",
+      "/^(xyz)+$/",
+      "/^((xy)|z)$/",
+      "/^(xy|z)$/"
+    ],
+    "confusedWith": [
+      "/^((xy)|z)+$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "(x)",
+      "x+",
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences",
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 2,
+    "isIntroduction": false
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_x",
+    "expression": "x",
+    "description": "Matches specific a character like x if that character is not used for regExp syntax.",
+    "explanation": "An ordinary character stands for itself. The x is only an example: every letter, digit or other character without a special meaning matches exactly that character.\n\nCovers:\n  - plain characters; several in a row must appear in exactly that order and directly next to each other\n  - the case matters: m does not match M (the flag i changes that)\nDoes not cover:\n  - characters with a special meaning like . * + ? ^ $ | ( ) [ ] { } and the backslash; to match one of them literally, put a backslash in front of it, e.g. \\. matches a dot\n  - a choice between characters: mno is neither [mno] nor m|n|o\n\nExamples:\n  /cat/ matches \"cat\", \"concat\" and \"cats\" (it may sit anywhere in the text), but not \"ca\", \"act\" or \"CAT\".\n  /^no$/ matches \"no\", but not \"nope\" or \"No\".\n\nDifferences:\n  - [mn] matches one character out of two, mn matches the two characters one after another.\n  - . matches any character, m only the character m.",
+    "subjects": [
+      "x"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_[xyz]",
+    "expression": "[xyz]",
+    "description": "Matches any single one of the characters listed in the set, e.g. x, y or z.",
+    "explanation": "A character class is written in square brackets. It matches exactly one character, and that character has to be one of the listed ones.\n\nCovers:\n  - one single character out of the listed ones; the order inside the brackets does not matter, [pqr] and [rqp] are the same\n  - ranges with a hyphen: [m-p] is the same as [mnop] and [3-5] lists the digits 3, 4 and 5\n  - most special characters lose their meaning inside the brackets: [*] matches only a star and [$] only a dollar sign\nDoes not cover:\n  - several characters in a row: [mn] does not match \"mn\"; add a quantifier for that, e.g. [mn]+\n  - the sequence \"mno\": that is written without brackets as mno\n  - the empty string: one character is always required\n\nExamples:\n  /^gr[ae]y$/ matches \"gray\" and \"grey\", but not \"gry\", \"graey\" or \"grby\".\n  /^[m-p]$/ matches \"m\", \"n\", \"o\" and \"p\", but not \"q\", \"M\" or \"mn\".\n\nDifferences:\n  - mno matches the three characters one after another, [mno] only one of them.\n  - m|n|o has the same effect as [mno] for single characters, but is longer.\n  - [^mno] is the opposite: any character that is not listed.",
+    "subjects": [
+      "[xyz]"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_[^xyz]",
+    "expression": "[^xyz]",
+    "description": "Matches any single character that is not listed in the negated set.",
+    "explanation": "A negated character class has a ^ directly after the opening bracket. It matches exactly one character, and that character must not be one of the listed ones.\n\nCovers:\n  - any single character that is not listed: letters, digits, symbols, spaces and also line breaks\n  - ranges: [^0-9] is any character that is not a digit\nDoes not cover:\n  - the empty string: one character is always required\n  - the listed characters themselves\n  - a text that does not contain \"mno\" as a whole: [^mno] always looks at one single character\n\nExamples:\n  /^[^aeiou]$/ matches \"b\", \"7\" and \"!\", but not \"a\", \"e\", \"\" or \"bc\".\n  /^[^,;]+$/ matches \"red\" and \"a b\", but not \"red,blue\" or \"a;b\", because they contain a listed character.\n  /[^aeiou]/ (without ^ and $) matches \"ant\", because the n is a character that is not listed.\n\nDifferences:\n  - [mno] is the opposite: only the listed characters.\n  - . matches any character except line breaks, [^mno] matches line breaks too, but not m, n and o.\n  - the ^ is only a negation directly after the [ ; at the start of an expression, ^ is an anchor, and in [m^n] it is an ordinary character.",
+    "subjects": [
+      "[^xyz]"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_.",
+    "expression": ".",
+    "description": "Matches any single character except line terminators (with the s flag, line terminators too).",
+    "explanation": "The dot matches exactly one character, whatever it is, with the exception of line terminators.\n\nCovers:\n  - letters, digits, symbols, spaces and tabs\nDoes not cover:\n  - line terminators: a line feed (\\n), a carriage return (\\r) and the Unicode line and paragraph separators; with the flag s they are covered as well\n  - no character at all: /^c.t$/ does not match \"ct\"\n  - more than one character: use a quantifier for that, e.g. .+ or .*\n  - a literal dot: write \\. or [.]\n\nExamples:\n  /^c.t$/ matches \"cat\", \"c8t\" and \"c t\", but not \"ct\", \"caat\" or \"c<linebreak>t\".\n  /^c\\.t$/ matches \"c.t\" only.\n\nDifferences:\n  - \\w matches only letters, digits and the underscore, . also matches - , spaces and other symbols.\n  - [^mno] excludes the listed characters, but includes line breaks.\n  - m matches only the character m, . any character.",
+    "subjects": [
+      "."
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\d",
+    "expression": "\\d",
+    "description": "Matches a single digit, equivalent to [0-9].",
+    "explanation": "Matches exactly one digit from 0 to 9. It is a shorthand for [0-9].\n\nCovers:\n  - one of the digits 0 1 2 3 4 5 6 7 8 9\nDoes not cover:\n  - several digits: for \"2024\" write \\d\\d\\d\\d, \\d{4} or \\d+\n  - letters, the underscore, symbols and spaces\n  - signs and decimal points like - + and .\n  - digits of other writing systems, e.g. the Arabic-Indic digit ٣\n  - the letter d: \\d is not an ordinary d\n\nExamples:\n  /^\\d\\d:\\d\\d$/ matches \"09:30\" and \"23:59\", but not \"9:30\" or \"09-30\".\n  /^room \\d+$/ matches \"room 7\" and \"room 101\", but not \"room \" or \"room 7b\".\n\nDifferences:\n  - \\D is the opposite: any character that is not a digit.\n  - \\w contains the digits, but also letters and the underscore: \"q\" matches \\w, but not \\d.\n  - [0-9] is exactly the same as \\d, just longer.",
+    "subjects": [
+      "\\d"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\D",
+    "expression": "\\D",
+    "description": "Matches a single character that is not a digit, equivalent to [^0-9].",
+    "explanation": "Matches exactly one character that is not a digit. It is the opposite of \\d and a shorthand for [^0-9].\n\nCovers:\n  - any single character except 0 to 9: letters, symbols, spaces and also line breaks\nDoes not cover:\n  - digits\n  - no character at all: /^\\D\\d$/ does not match \"7\"\n  - \"a text without digits\": \\D looks at one character only; /\\D/ matches \"7b\", because the b is not a digit. For a whole text without digits write /^\\D*$/\n\nExamples:\n  /^\\D\\d$/ matches \"a5\" and \"-7\", but not \"55\", \"a\" or \"a55\".\n  /^\\D+$/ matches \"hello\" and \"a-b\", but not \"r2d2\".\n\nDifferences:\n  - \\d is the opposite: only the digits.\n  - \\W excludes letters, digits and the underscore: \"m\" matches \\D, but not \\W.\n  - . matches any character except line breaks, \\D matches line breaks but no digits.",
+    "subjects": [
+      "\\D"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\w",
+    "expression": "\\w",
+    "description": "Matches a single word character: a letter, digit or underscore, equivalent to [A-Za-z0-9_].",
+    "explanation": "Matches exactly one word character: a letter from A to Z or a to z, a digit or the underscore. It is a shorthand for [A-Za-z0-9_].\n\nCovers:\n  - the letters a-z and A-Z, the digits 0-9 and the underscore _\nDoes not cover:\n  - letters with accents or umlauts like ä or é; only the plain letters a-z are word characters\n  - the hyphen, spaces, tabs and symbols like # @ or .\n  - several characters: for a whole word write \\w+\n  - the letter w: \\w is not an ordinary w\n\nExamples:\n  /^\\w\\w$/ matches \"q7\" and \"R_\", but not \"q\", \"-q\" or \"ab c\".\n  /^\\w+$/ matches \"total_2\" and \"Q4\", but not \"net-sales\" or \"two words\".\n\nDifferences:\n  - \\W is the opposite: any character that is not a word character.\n  - \\d contains only the digits, \\w also letters and the underscore.\n  - . matches any character except line breaks, \\w only letters, digits and the underscore.",
+    "subjects": [
+      "\\w"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\W",
+    "expression": "\\W",
+    "description": "Matches a single character that is not a word character, equivalent to [^A-Za-z0-9_].",
+    "explanation": "Matches exactly one character that is not a word character. It is the opposite of \\w and a shorthand for [^A-Za-z0-9_].\n\nCovers:\n  - symbols, spaces, tabs, line breaks and punctuation like # - . or @\n  - letters with accents or umlauts like ä or é, because only the plain letters a-z count as word characters\nDoes not cover:\n  - the letters a-z and A-Z, the digits and the underscore\n  - no character at all: /^\\W\\w$/ does not match \"q\"\n  - \"a text without word characters\": \\W looks at one character only; /\\W/ matches \"net-sales\", because of the hyphen\n\nExamples:\n  /^\\W\\w$/ matches \"-q\" and \"#7\", but not \"qq\", \"--\" or \"q-\".\n  /^\\W+$/ matches \"?!\" and \"- -\", but not \"?a\".\n\nDifferences:\n  - \\w is the opposite: only letters, digits and the underscore.\n  - \\D excludes only the digits: \"m\" matches \\D, but not \\W.\n  - \\S excludes whitespace: <space> matches \\W, but not \\S.",
+    "subjects": [
+      "\\W"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\s",
+    "expression": "\\s",
+    "description": "Matches a single whitespace character, e.g. space, tab, line feed, carriage return, vertical tab, form feed and other Unicode spaces.",
+    "explanation": "Matches exactly one whitespace character, i.e. a character that is shown as empty space.\n\nCovers:\n  - the space, the tab, the line feed and the carriage return\n  - the vertical tab, the form feed and other Unicode spaces like the non-breaking space\nDoes not cover:\n  - visible characters like letters, digits and symbols\n  - no character at all: /^\\d\\s\\d$/ does not match \"12\", an empty gap is not a whitespace character\n  - several whitespace characters: write \\s+ for that\n  - the letter s: \\s is not an ordinary s\n\nExamples:\n  /^\\d\\s\\d$/ matches \"1 2\" and \"5<tab>6\", but not \"12\" or \"1  2\" (two spaces).\n  /^\\w+\\s+\\w+$/ matches \"good day\" and \"good<tab>day\", but not \"goodday\" or \"good-day\".\n\nDifferences:\n  - \\S is the opposite: any character that is not whitespace.\n  - a plain space in an expression matches only the space, \\s also tabs, line breaks and more.\n  - \\t matches only the tab, \\s the tab and other whitespace.\n  - . never matches a line break, \\s does.",
+    "subjects": [
+      "\\s"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\S",
+    "expression": "\\S",
+    "description": "Matches a single character that is not whitespace.",
+    "explanation": "Matches exactly one character that is not whitespace. It is the opposite of \\s.\n\nCovers:\n  - letters, digits and symbols, i.e. everything that is visible\nDoes not cover:\n  - the space, the tab, line breaks and other whitespace\n  - no character at all: /^\\S\\s\\S$/ does not match \"q\"\n  - a whole word: \\S looks at one character only; for a word without whitespace write \\S+\n\nExamples:\n  /^\\S\\s\\S$/ matches \"q r\" and \"7<tab>8\", but not \"qr\", \"q  r\" or \" q r\".\n  /^\\S+$/ matches \"e-mail\" and \"42\", but not \"two words\" or \"\".\n\nDifferences:\n  - \\s is the opposite: only whitespace.\n  - \\W excludes letters, digits and the underscore: \"m\" matches \\S, but not \\W, and <space> matches \\W, but not \\S.\n  - . matches a space, \\S does not.",
+    "subjects": [
+      "\\S"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\t",
+    "expression": "\\t",
+    "description": "Matches a horizontal tab character (U+0009).",
+    "explanation": "Matches exactly one tab character, the one that the tab key inserts. Invisible characters like this are written in angle brackets here, e.g. <tab>.\n\nCovers:\n  - the single tab character (U+0009)\nDoes not cover:\n  - the letter t: a t without backslash is an ordinary character\n  - spaces, even if they look like a tab, e.g. four spaces in a row\n  - other whitespace like line breaks\n\nExamples:\n  /^\\d\\t\\d$/ matches \"1<tab>2\", but not \"12\", \"1 2\" or \"1t2\".\n  /^\\t+$/ matches \"<tab>\" and \"<tab><tab>\", but not \"\" or <space>.\n\nDifferences:\n  - \\s matches the tab and all other whitespace, \\t only the tab.\n  - \\n and \\r match a line feed and a carriage return, not a tab.\n  - t matches the letter t, \\t the tab.",
+    "subjects": [
+      "\\t"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\r",
+    "expression": "\\r",
+    "description": "Matches a carriage return character (U+000D).",
+    "explanation": "Matches exactly one carriage return, an invisible control character that moves the cursor back to the start of the line. Windows ends a line with a carriage return followed by a line feed, Linux and macOS use only the line feed.\n\nCovers:\n  - the single carriage return character (U+000D), shown as <carriage return>\nDoes not cover:\n  - the line feed: that is \\n\n  - the letter r: an r without backslash is an ordinary character\n  - a whole line break of Windows: that needs two characters, \\r\\n\n\nExamples:\n  /^\\d\\r\\d$/ matches \"1<carriage return>2\", but not \"1r2\" or \"1<linebreak>2\".\n  /^\\r\\n$/ matches a Windows line break, but not a single <linebreak>.\n  /^\\r?\\n$/ matches both kinds of line break.\n\nDifferences:\n  - \\n is the line feed, \\r the carriage return.\n  - \\s matches both, but also other whitespace.\n  - . matches neither of them, because both are line terminators.",
+    "subjects": [
+      "\\r"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\n",
+    "expression": "\\n",
+    "description": "Matches a line feed character (U+000A); \\1 to \\9 as a backreference to the text matched by the numbered capturing group are classified as this element too.",
+    "explanation": "This element has two meanings that are told apart by the character after the backslash:\n  - \\n with the letter n matches exactly one line feed (U+000A), the usual line break, shown as <linebreak>.\n  - \\1 to \\9 with a digit is a backreference: it matches the same text that the capturing group with that number matched. Groups are numbered by their opening parenthesis from left to right.\n\nCovers:\n  - \\n: the single line feed character\n  - \\1 to \\9: a repetition of the text that the first to ninth capturing group matched\nDoes not cover:\n  - \\n does not match a carriage return (\\r) or the other line terminators\n  - a backreference repeats the matched text, not the pattern of the group\n  - non-capturing groups (?:x) have no number and cannot be referred to\n  - the letter n: an n without backslash is an ordinary character\n\nExamples:\n  /^\\d\\n\\d$/ matches \"1<linebreak>2\", but not \"1n2\" or \"12\".\n  /^([mn])\\1$/ matches \"mm\" and \"nn\", but not \"mn\" or \"m\".\n  /^(\\w+) \\1$/ matches \"go go\" and \"bye bye\", but not \"go stop\".\n\nDifferences:\n  - ([mn])\\1 needs the same character twice, [mn][mn] allows any two characters of the set.\n  - \\k<Name> is the backreference to a named group.\n  - \\r is the carriage return, \\s any whitespace; . never matches a line break.",
+    "subjects": [
+      "\\n"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\v",
+    "expression": "\\v",
+    "description": "Matches a vertical tab character (U+000B).",
+    "explanation": "Matches exactly one vertical tab, a rarely used invisible control character, shown as <vertical tab>.\n\nCovers:\n  - the single vertical tab character (U+000B)\nDoes not cover:\n  - the letter v: a v without backslash is an ordinary character\n  - the horizontal tab (\\t), the line feed (\\n) and other whitespace\n\nExamples:\n  /^\\d\\v\\d$/ matches \"1<vertical tab>2\", but not \"1v2\" or \"1<tab>2\".\n\nDifferences:\n  - \\t is the horizontal tab, \\v the vertical tab.\n  - \\s matches the vertical tab among other whitespace.\n  - . matches the vertical tab, because it is not a line terminator in JavaScript.\n  - the flag v is something entirely different: it is written after the closing slash of the expression.",
+    "subjects": [
+      "\\v"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\f",
+    "expression": "\\f",
+    "description": "Matches a form feed character (U+000C).",
+    "explanation": "Matches exactly one form feed, a rarely used invisible control character that once started a new page on printers, shown as <form feed>.\n\nCovers:\n  - the single form feed character (U+000C)\nDoes not cover:\n  - the letter f: an f without backslash is an ordinary character\n  - the line feed (\\n), the tab (\\t) and other whitespace\n\nExamples:\n  /^\\d\\f\\d$/ matches \"1<form feed>2\", but not \"1f2\" or \"1<linebreak>2\".\n\nDifferences:\n  - \\n is the line feed, \\f the form feed.\n  - \\s matches the form feed among other whitespace.\n  - . matches the form feed, because it is not a line terminator in JavaScript.\n  - f matches the letter f, \\f the form feed.",
+    "subjects": [
+      "\\f"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_[\\b]",
+    "expression": "[\\b]",
+    "description": "Matches a backspace character (U+0008); inside a character class \\b means backspace, not word boundary.",
+    "explanation": "Matches exactly one backspace character (U+0008), shown as <backspace>. The \\b has two meanings: inside square brackets it is the backspace, outside it is a word boundary.\n\nCovers:\n  - the single backspace character\nDoes not cover:\n  - the word boundary: that is \\b without brackets\n  - the letter b: [b] is a character class with the letter b\n  - the backspace key: it matches the character, not the action of deleting\n\nExamples:\n  /^[\\b]$/ matches \"<backspace>\", but not \"b\" or \"\".\n  /^m[\\b]n$/ matches \"m<backspace>n\", but not \"mn\" or \"mbn\".\n\nDifferences:\n  - \\b outside of brackets is a position between a word and a non-word character, it matches no character at all.\n  - \\cH and \\x08 are other ways to write the same character.",
+    "subjects": [
+      "[\\b]"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\0",
+    "expression": "\\0",
+    "description": "Matches a NUL character (U+0000); must not be followed by another digit.",
+    "explanation": "Matches exactly one NUL character, the character with the code 0, shown as <null>.\n\nCovers:\n  - the single NUL character (U+0000)\nDoes not cover:\n  - the digit 0: an ordinary 0 matches the character \"0\", \\0 the NUL character\n  - \\0 directly followed by another digit, e.g. \\01: that is an old octal escape and not allowed with the flag u\n  - the empty string: NUL is a character, an empty string has none\n\nExamples:\n  /^\\0$/ matches \"<null>\", but not \"0\", \"\" or <space>.\n  /^n\\0n$/ matches \"n<null>n\", but not \"n0n\" or \"nn\".\n\nDifferences:\n  - 0 matches the digit zero, \\0 the NUL character.\n  - \\d matches the digit zero, but never the NUL character.\n  - \\x00 and \\u0000 are other ways to write the same character.",
+    "subjects": [
+      "\\0"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\cX",
+    "expression": "\\cX",
+    "description": "Matches the control character whose code is the letter X modulo 32, e.g. \\cJ matches a line feed.",
+    "explanation": "Matches a control character that is written as \\c followed by a letter. The X is only a placeholder for any letter: A is code 1, B is code 2 and so on up to Z with code 26. Upper and lower case letters give the same character.\n\nCovers:\n  - \\cA to \\cZ, e.g. \\cJ is the line feed, \\cI the tab, \\cM the carriage return and \\cH the backspace\nDoes not cover:\n  - \\c followed by something else than a letter, e.g. \\c1: that is no control character\n  - the letters themselves: \\cJ does not match \"J\" and not \"cJ\"\n\nExamples:\n  /^\\cJ$/ matches \"<linebreak>\", but not \"J\" or \"cJ\".\n  /^\\d\\cI\\d$/ matches \"1<tab>2\", but not \"12\" or \"1I2\".\n\nDifferences:\n  - \\n, \\t and \\r are easier to read for the common control characters, \\cJ is the same as \\n.\n  - \\xHH writes the same character by its hexadecimal code, e.g. \\x0A.",
+    "subjects": [
+      "\\cX"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\xHH",
+    "expression": "\\xHH",
+    "description": "Matches the character with the two-digit hexadecimal code HH.",
+    "explanation": "Matches exactly one character that is given by its code as two hexadecimal digits. The HH is a placeholder for the digits 0-9 and the letters A-F (upper or lower case), from 00 to FF.\n\nCovers:\n  - the characters with the codes 0 to 255, e.g. \\x41 is \"A\", \\x20 the space, \\x0A the line feed and \\xE9 the letter é\nDoes not cover:\n  - characters with a higher code, like the euro sign €: use \\uHHHH for those\n  - fewer or more than two digits: \\x4 is no escape and \\x411 is \\x41 followed by the digit 1\n\nExamples:\n  /^\\x41$/ matches \"A\", but not \"a\" or \"41\".\n  /^caf\\xE9$/ matches \"café\", but not \"cafe\" or \"caf\".\n\nDifferences:\n  - \\uHHHH has four digits and reaches up to the code FFFF, \\u{H…H} reaches all characters but needs the flag u or v.\n  - \\n, \\t and similar are easier to read for the common control characters.",
+    "subjects": [
+      "\\xHH"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\uHHHH",
+    "expression": "\\uHHHH",
+    "description": "Matches the UTF-16 code unit with the four-digit hexadecimal code HHHH.",
+    "explanation": "Matches exactly one UTF-16 code unit that is given by its code as four hexadecimal digits. The HHHH is a placeholder for the digits 0-9 and the letters A-F (upper or lower case), from 0000 to FFFF.\n\nCovers:\n  - the characters with the codes 0 to 65535, e.g. \\u0041 is \"A\", \\u00E9 the letter é and \\u20AC the euro sign €\nDoes not cover:\n  - fewer than four digits: \\u41 is no escape and matches just the letter u followed by 41\n  - characters with a code above FFFF like emojis: without the flag u they consist of two code units and would need two escapes in a row; with the flag u write \\u{1F600} instead\n\nExamples:\n  /^\\u0041$/ matches \"A\", but not \"a\" or \"u0041\".\n  /^\\u20AC\\d+$/ matches \"€50\", but not \"50\" or \"EUR50\".\n\nDifferences:\n  - \\xHH has two digits and reaches only up to FF.\n  - \\u{H…H} has any number of digits in braces and reaches all characters, but needs the flag u or v.",
+    "subjects": [
+      "\\uHHHH"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\u{H…H}",
+    "expression": "\\u{H…H}",
+    "description": "Matches the Unicode code point with the given hexadecimal value; requires the u or v flag.",
+    "explanation": "Matches exactly one Unicode code point that is given by its code as hexadecimal digits in braces. The H…H is a placeholder for one or more digits 0-9 and letters A-F. It only works together with the flag u or v.\n\nCovers:\n  - every Unicode character from 0 up to 10FFFF, also those above FFFF like emojis, e.g. /^\\u{41}$/u matches \"A\" and /^\\u{1F600}$/u matches the emoji 😀\n  - leading zeros: \\u{0041} and \\u{41} are the same\nDoes not cover:\n  - an expression without the flag u or v: there the braces are no code point escape and /\\u{41}/ means the letter u repeated 41 times\n  - codes above 10FFFF: they are a syntax error\n\nExamples:\n  /^\\u{41}$/u matches \"A\", but not \"a\".\n  /^go \\u{1F600}$/u matches \"go 😀\" with the emoji as one character, but not \"go\" or \"go :)\".\n\nDifferences:\n  - \\uHHHH has exactly four digits and needs no flag, but does not reach characters above FFFF as a single escape.\n  - \\xHH has two digits and reaches only up to FF.",
+    "subjects": [
+      "\\u{H…H}"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_x|y",
+    "expression": "x|y",
+    "description": "Alternation: matches either x or y, trying x first.",
+    "explanation": "The vertical bar separates alternatives: it matches what is on its left or what is on its right. The alternatives are tried from left to right and the first one that fits is taken.\n\nCovers:\n  - a choice between single characters: m|n\n  - a choice between longer alternatives: go|stop matches \"go\" or \"stop\"\n  - more than two alternatives: red|green|blue\nDoes not cover:\n  - both alternatives at once: m|n matches \"m\" or \"n\", not \"mn\" as a whole\n  - a choice limited to one part of the expression without a group: the bar separates everything on its left from everything on its right, up to the enclosing parentheses or the end of the expression\n\nExamples:\n  /^(cat|dog)$/ matches \"cat\" and \"dog\", but not \"catdog\" or \"bird\".\n  /^red|blue$/ means ^red or blue$ and matches \"red\", \"reddish\", \"blue\" and \"sky blue\", but not \"blueberry\" or \"green\".\n  /^(go|stop)!$/ matches \"go!\" and \"stop!\", but not \"go\" or \"gostop!\".\n\nDifferences:\n  - [mno] chooses between single characters only, m|n|o has the same effect for those, but only | can choose between longer alternatives.\n  - /^go|stop$/ (^go or stop$) and /^(go|stop)$/ (exactly go or exactly stop) are different expressions.\n  - (m|n) additionally remembers the text that matched, see (x).",
+    "subjects": [
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_^",
+    "expression": "^",
+    "description": "Matches at the start of the input (with the m flag at the start of each line).",
+    "explanation": "The caret is an anchor: it requires that the expression matches at the very start of the input. It matches a position and consumes no character.\n\nCovers:\n  - the start of the input; with the flag m also the start of every line, i.e. after each line break\nDoes not cover:\n  - a character: ^ matches no text, it only checks where the match begins\n  - the end of the input: that is $\n  - a negation: only a ^ directly after [ negates the character class, e.g. [^mno]\n  - a literal caret: write \\^\n\nExamples:\n  /^cat/ matches \"cat\" and \"catalog\", but not \"concat\" or \"ca\".\n  /^cat$/ matches \"cat\" only, because it is anchored at both ends.\n\nDifferences:\n  - $ anchors the end, ^ the start.\n  - without ^ the match may be anywhere in the input, see anywhere.\n  - \\b matches at word boundaries in the middle of the input too, ^ only at the start.\n  - in [^m] the caret negates the set, as an anchor it is outside of brackets.",
+    "subjects": [
+      "^"
+    ],
+    "categories": [
+      "assertion"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_$",
+    "expression": "$",
+    "description": "Matches at the end of the input (with the m flag at the end of each line).",
+    "explanation": "The dollar sign is an anchor: it requires that the expression matches at the very end of the input. It matches a position and consumes no character.\n\nCovers:\n  - the end of the input; with the flag m also the end of every line, i.e. before each line break\nDoes not cover:\n  - a character: $ matches no text, it only checks where the match ends\n  - the start of the input: that is ^\n  - a trailing line break: it is a character of the input, so /^cat$/ does not match \"cat<linebreak>\"\n  - a literal dollar sign: write \\$ or [$]\n\nExamples:\n  /cat$/ matches \"cat\" and \"concat\", but not \"catalog\" or \"ca\".\n  /^cat$/ matches \"cat\" only, because it is anchored at both ends.\n  /\\$/ matches \"a$b\", because it looks for a dollar sign.\n\nDifferences:\n  - ^ anchors the start, $ the end.\n  - without $ the match may be followed by more text, see anywhere.\n  - \\b matches at word boundaries in the middle of the input too, $ only at the end.",
+    "subjects": [
+      "$"
+    ],
+    "categories": [
+      "assertion"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_anywhere",
+    "expression": "anywhere",
+    "description": "Pseudo element: the expression is anchored neither at the start nor at the end, so it can match anywhere in the input.",
+    "explanation": "This is no symbol that you write. It describes an expression without the anchors ^ and $: such an expression is satisfied as soon as the input contains a match at any position, at the start, in the middle or at the end.\n\nCovers:\n  - an expression like /cat/ matching whenever \"cat\" is part of the input, with any text before and after it\n  - the input consisting of nothing but the match\nDoes not cover:\n  - the parts of the expression in different places: /cat/ does not match \"cxaxt\", the characters have to be next to each other and in that order\n  - a different case: /cat/ does not match \"CAT\"\n  - expressions with ^ or $: they pin the match to the start or to the end\n\nExamples:\n  /cat/ matches \"cat\", \"concat\", \"catalog\" and \"a cat sat\", but not \"ca\", \"act\" or \"CAT\".\n  /\\d/ matches \"room 7\", because it contains a digit somewhere.\n\nDifferences:\n  - /^cat$/ matches only the whole input \"cat\".\n  - /^cat/ must start with \"cat\", /cat$/ must end with \"cat\".\n  - to check that the input is exactly something, you need both anchors.",
+    "subjects": [
+      "anywhere"
+    ],
+    "categories": [
+      "assertion"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\b",
+    "expression": "\\b",
+    "description": "Matches a word boundary: a position between a word character and a non-word character or the start or end of the input; consumes no characters.",
+    "explanation": "Matches a word boundary: a position where a word character (\\w: letter, digit or underscore) meets a non-word character, or the start or the end of the input. It matches a position and consumes no character.\n\nCovers:\n  - the start and the end of a word: /\\bcat\\b/ finds \"cat\" as a whole word\nDoes not cover:\n  - a character: \\b matches no text, so it does not match a space\n  - a position between two word characters or between two non-word characters\n  - letters with accents or umlauts like ä are no word characters, so \\b finds a boundary between them and a neighbouring letter\n  - inside brackets: [\\b] is the backspace character\n\nExamples:\n  /\\bcat\\b/ matches \"cat\", \"a cat sat\" and \"(cat)\", but not \"concat\", \"cats\", \"cat5\" or \"cat_\".\n  /\\bcat/ matches \"cat\" and \"a catalog\", but not \"concat\".\n\nDifferences:\n  - \\B is the opposite: a position that is not a word boundary.\n  - \\s matches a whitespace character and consumes it, \\b only checks the position.\n  - ^ and $ match only at the start and at the end of the input, \\b also inside of it.",
+    "subjects": [
+      "\\b"
+    ],
+    "categories": [
+      "assertion"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\B",
+    "expression": "\\B",
+    "description": "Matches a position that is not a word boundary; consumes no characters.",
+    "explanation": "Matches a position that is not a word boundary, i.e. a position between two word characters or between two non-word characters. It is the opposite of \\b and consumes no character.\n\nCovers:\n  - positions inside of a word: /\\Bat/ matches the \"at\" in \"cat\"\n  - positions between two symbols or spaces, e.g. between two spaces\nDoes not cover:\n  - the start and the end of a word, and the start and the end of the input next to a word character\n  - a character: \\B matches no text\n\nExamples:\n  /\\Bat/ matches \"cat\" and \"5at\", but not \"at\", \" at\" or \"at home\".\n  /at\\B/ matches \"ate\", but not \"at\" or \"at \".\n\nDifferences:\n  - \\b matches exactly where \\B does not and vice versa.\n  - \\W matches a non-word character and consumes it, \\B only checks the position.",
+    "subjects": [
+      "\\B"
+    ],
+    "categories": [
+      "assertion"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_x(?=y)",
+    "expression": "x(?=y)",
+    "description": "Lookahead: matches x only if it is followed by y; y is not part of the match.",
+    "explanation": "A lookahead (?=y) checks what follows the current position without consuming it. So x(?=y) matches an x that is directly followed by y, but only the x belongs to the match; the search continues behind the x.\n\nCovers:\n  - x directly followed by y; y may be a longer expression\nDoes not cover:\n  - the y itself: it is checked, but not part of the match\n  - an x at the end of the input or followed by something else\n  - what stands in front of x: that is a lookbehind, see (?<=y)x\n\nExamples:\n  /q(?=u)/ matches \"quit\" and \"squid\", but not \"q\", \"qi\" or \"uq\".\n  /\\d+(?= EUR)/ matches \"50 EUR\" and finds only \"50\", but does not match \"50 USD\".\n\nDifferences:\n  - qu consumes the u, q(?=u) does not: /qu/ finds \"qu\" in \"quit\", /q(?=u)/ finds only \"q\".\n  - x(?!y) is the opposite: x must not be followed by y.\n  - (?<=y)x looks backwards: x must be preceded by y.",
+    "subjects": [
+      "x(?=y)"
+    ],
+    "categories": [
+      "assertion"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_x(?!y)",
+    "expression": "x(?!y)",
+    "description": "Negative lookahead: matches x only if it is not followed by y.",
+    "explanation": "A negative lookahead (?!y) checks that something does not follow the current position, without consuming anything. So x(?!y) matches an x that is not directly followed by y.\n\nCovers:\n  - x followed by anything but y\n  - x at the very end of the input, because nothing follows\nDoes not cover:\n  - an x directly followed by y\n  - the character after x: it is not consumed, and no character is required there\n  - what stands in front of x: that is a negative lookbehind, see (?<!y)x\n\nExamples:\n  /q(?!u)/ matches \"q\", \"qi\" and \"quiq\" (the last q), but not \"quit\" or \"m\".\n\nDifferences:\n  - q[^u] needs one more character after q, so it does not match \"q\" alone; q(?!u) does.\n  - x(?=y) is the opposite: x must be followed by y.\n  - (?<!y)x looks backwards: x must not be preceded by y.",
+    "subjects": [
+      "x(?!y)"
+    ],
+    "categories": [
+      "assertion"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_(?<=y)x",
+    "expression": "(?<=y)x",
+    "description": "Lookbehind: matches x only if it is preceded by y; y is not part of the match.",
+    "explanation": "A lookbehind (?<=y) checks what stands in front of the current position without consuming it. So (?<=y)x matches an x that is directly preceded by y, but only the x belongs to the match. The lookbehind is written before the x it refers to.\n\nCovers:\n  - x directly preceded by y; y may be a longer expression\nDoes not cover:\n  - the y itself: it is checked, but not part of the match\n  - an x at the start of the input or preceded by something else\n  - what follows x: that is a lookahead, see x(?=y)\n\nExamples:\n  /(?<=\\$)\\d+/ matches \"$20\" and \"cost $5\" and finds only the digits, but does not match \"20\" or \"5$\".\n\nDifferences:\n  - \\$\\d+ consumes the dollar sign and finds \"$20\" in \"$20\", (?<=\\$)\\d+ finds only \"20\".\n  - (?<!y)x is the opposite: x must not be preceded by y.\n  - x(?=y) looks forwards: x must be followed by y.\n  - (?<Name>x) looks similar, but is a named group, see there.",
+    "subjects": [
+      "(?<=y)x"
+    ],
+    "categories": [
+      "assertion"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_(?<!y)x",
+    "expression": "(?<!y)x",
+    "description": "Negative lookbehind: matches x only if it is not preceded by y.",
+    "explanation": "A negative lookbehind (?<!y) checks that something does not stand in front of the current position, without consuming anything. So (?<!y)x matches an x that is not directly preceded by y.\n\nCovers:\n  - x preceded by anything but y\n  - x at the very start of the input, because nothing precedes it\nDoes not cover:\n  - an x directly preceded by y\n  - the character in front of x: it is not consumed, and no character is required there\n  - what follows x: that is a negative lookahead, see x(?!y)\n\nExamples:\n  /(?<!un)happy/ matches \"happy\" and \"very happy\", but not \"unhappy\" or \"sad\".\n\nDifferences:\n  - [^n]happy needs one more character in front of happy, so it does not match \"happy\" alone; (?<!un)happy does.\n  - (?<=y)x is the opposite: x must be preceded by y.\n  - x(?!y) looks forwards: x must not be followed by y.",
+    "subjects": [
+      "(?<!y)x"
+    ],
+    "categories": [
+      "assertion"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_(x)",
+    "expression": "(x)",
+    "description": "Capturing group: matches x and remembers the matched text, accessible by number.",
+    "explanation": "Parentheses form a capturing group. It does two things: it groups the inner expression, so that a quantifier or a | applies to the group as a whole, and it remembers the text it matched. The text can be read afterwards by the group number and referred to with \\1 in the expression. Groups are numbered by their opening parenthesis from left to right.\n\nCovers:\n  - grouping a sequence: (go)+ repeats \"go\" as a whole\n  - limiting a choice: (red|blue) in /^(red|blue)$/\n  - remembering the matched text under the number of the group\nDoes not cover:\n  - groups that start with (?: (?= (?! (?<= (?<! or (?<Name> : they are different elements\n  - a choice between single characters: that is [mno]\n  - literal parentheses: write \\( and \\)\n\nExamples:\n  /^(go)+$/ matches \"go\" and \"gogo\", but not \"g\" or \"gog\".\n  /^go+$/ matches \"go\" and \"goooo\", because the + applies only to the o.\n  /^(red|blue)$/ matches \"red\" and \"blue\", but not \"redblue\".\n  /^(\\d)(\\d)$/ matches \"42\" and remembers \"4\" as group 1 and \"2\" as group 2.\n\nDifferences:\n  - [go]+ matches \"og\", (go)+ does not, because it repeats the whole sequence go.\n  - (?:x) groups in the same way, but does not remember the text.\n  - (?<Name>x) remembers the text under a name in addition to the number.",
+    "subjects": [
+      "(x)"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_(?<Name>x)",
+    "expression": "(?<Name>x)",
+    "description": "Named capturing group: matches x and remembers the matched text under the given name.",
+    "explanation": "A named capturing group works like (x), but it has a name that you choose, e.g. (?<year>\\d+). The matched text can be read by that name afterwards and referred to inside the expression with \\k<year>. The Name is a placeholder for a valid name made of letters, digits and underscores, not starting with a digit.\n\nCovers:\n  - grouping and remembering like (x)\n  - reading the text by name: \"2031-07\".match(/(?<year>\\d+)-(?<month>\\d+)/).groups.month is \"07\"\n  - referring to the text inside the expression with \\k<Name>\nDoes not cover:\n  - a lookbehind: (?<=y) and (?<!y) start the same way, but have = or ! after the <\n  - invalid names, e.g. a name that starts with a digit or contains a space\n\nExamples:\n  /^(?<tag>\\w+)=\\k<tag>$/ matches \"id=id\" and \"cat=cat\", but not \"id=name\".\n\nDifferences:\n  - (x) can only be accessed by its number, which shifts when a group is added in front.\n  - (?:x) does not remember the text at all.\n  - \\1 refers to a group by number, \\k<Name> by name.",
+    "subjects": [
+      "(?<Name>x)"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_(?:x)",
+    "expression": "(?:x)",
+    "description": "Non-capturing group: matches x without remembering the matched text.",
+    "explanation": "A non-capturing group (?:x) groups the inner expression like (x), so that a quantifier or a | applies to the whole group, but it does not remember the matched text and gets no number.\n\nCovers:\n  - grouping for quantifiers and choices: (?:go)+ repeats \"go\" as a whole\n  - keeping the numbering of the capturing groups unchanged\nDoes not cover:\n  - remembering the text: there is no number to read it with and no \\1 for it\n  - the other groups starting with (? like (?=y) or (?<Name>x): they have a different meaning\n\nExamples:\n  /^(?:go)+$/ matches \"go\" and \"gogo\", but not \"g\" or \"gog\".\n  /^(?:mr|ms) (\\w+)$/ matches \"mr smith\" and \"ms jones\"; the only remembered group is (\\w+), which is group 1.\n\nDifferences:\n  - (x) matches the same text, but additionally remembers it.\n  - use (?:x) when you only need to group, and (x) when you want to use the text later.",
+    "subjects": [
+      "(?:x)"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_\\k<Name>",
+    "expression": "\\k<Name>",
+    "description": "Named backreference: matches the same text that the named capturing group Name matched.",
+    "explanation": "A named backreference matches exactly the text that the named group (?<Name>…) matched before. The Name is a placeholder for the name of a group of the same expression.\n\nCovers:\n  - repeating the text of an earlier named group, e.g. the same character or the same word again\nDoes not cover:\n  - repeating the pattern of the group: it needs the same text, not just any text that fits\n  - groups without a name: use \\1 for them\n  - a name that does not exist in the expression\n\nExamples:\n  /^(?<w>\\w+) \\k<w>$/ matches \"go go\" and \"bye bye\", but not \"go stop\".\n  /^(?<q>[mn])\\k<q>$/ matches \"mm\" and \"nn\", but not \"mn\" or \"m\".\n\nDifferences:\n  - \\1 refers to a group by its number, \\k<Name> by its name.\n  - [mn][mn] allows any two characters of the set, (?<q>[mn])\\k<q> requires the same one twice.",
+    "subjects": [
+      "\\k<Name>"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_x*",
+    "expression": "x*",
+    "description": "Matches x zero or more times, as many as possible (greedy).",
+    "explanation": "The star repeats the element in front of it zero or more times. It is greedy: it takes as many repetitions as possible and gives some back only if the rest of the expression needs them.\n\nCovers:\n  - no repetition at all, one repetition or many\n  - the single element directly in front of it: a character, a class like [mno]* or a group like (go)*\nDoes not cover:\n  - the star of file patterns: x* is not \"x followed by anything\"; that would be x.*\n  - at least one repetition: that is x+\n  - several elements at once without a group: ho* repeats only the o\n\nExamples:\n  /^ho*$/ matches \"h\", \"ho\" and \"hooo\", but not \"hoho\" or \"o\".\n  /^(ho)*$/ matches \"\", \"ho\" and \"hoho\", but not \"h\".\n  /^\\d*$/ matches \"\", \"7\" and \"2024\", but not \"7a\".\n\nDifferences:\n  - x+ needs at least one x, x? allows at most one x, x* any number.\n  - /o*/ without anchors matches every input, because zero o are enough; anchor it with ^ and $ to check the whole input.",
+    "subjects": [
+      "x*"
+    ],
+    "categories": [
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_x+",
+    "expression": "x+",
+    "description": "Matches x one or more times, as many as possible (greedy).",
+    "explanation": "The plus repeats the element in front of it one or more times. It is greedy: it takes as many repetitions as possible and gives some back only if the rest of the expression needs them.\n\nCovers:\n  - one repetition or many\n  - the single element directly in front of it: a character, a class like [mno]+ or a group like (go)+\nDoes not cover:\n  - no repetition at all: /^ho+$/ does not match \"h\"\n  - several elements at once without a group: ho+ repeats only the o\n  - a literal plus sign: write \\+ or [+]\n\nExamples:\n  /^ho+$/ matches \"ho\" and \"hooo\", but not \"h\", \"o\" or \"hoho\".\n  /^(ho)+$/ matches \"ho\" and \"hoho\", but not \"\" or \"hoh\".\n  /^\\d+$/ matches \"7\" and \"2024\", but not \"\" or \"7a\".\n\nDifferences:\n  - x* also allows zero repetitions, x+ needs at least one.\n  - x? allows at most one repetition, x+ any number from one on.\n  - x+ is the same as x{1,}.",
+    "subjects": [
+      "x+"
+    ],
+    "categories": [
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_x?",
+    "expression": "x?",
+    "description": "Matches x zero or one time (x is optional), preferring one time (greedy).",
+    "explanation": "The question mark makes the element in front of it optional: it matches it zero or one time. It is greedy: if the element is there, it is taken.\n\nCovers:\n  - the element being absent or present exactly once\n  - the single element directly in front of it: a character, a class like [mno]? or a group like (go)?\nDoes not cover:\n  - more than one repetition: /^colou?r$/ does not match \"colouur\"\n  - a question mark that follows another quantifier, as in x+?: that makes the repetition lazy, which is not covered here\n  - a literal question mark: write \\? or [?]\n\nExamples:\n  /^colou?r$/ matches \"color\" and \"colour\", but not \"colouur\" or \"colr\".\n  /^https?$/ matches \"http\" and \"https\", but not \"httpss\" or \"htt\".\n\nDifferences:\n  - x* allows any number of repetitions, x? at most one.\n  - x+ needs at least one repetition, x? allows none.\n  - x? is the same as x{0,1}.",
+    "subjects": [
+      "x?"
+    ],
+    "categories": [
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_x{n}",
+    "expression": "x{n}",
+    "description": "Matches x exactly n times.",
+    "explanation": "The braces with one number repeat the element in front of it exactly that many times. The n is a placeholder for a whole number, e.g. o{3}.\n\nCovers:\n  - exactly n repetitions: o{3} is the same as ooo\n  - the single element directly in front of it: a character, a class like [mno]{2} or a group like (go){2}\nDoes not cover:\n  - fewer or more repetitions: /^\\d{4}$/ does not match \"203\" or \"20245\"\n  - a range: that is x{n,m}, and x{n,} for no upper limit\n  - a pattern without anchors: /\\d{4}/ also matches \"20245\", because it contains four digits in a row\n\nExamples:\n  /^\\d{4}$/ matches \"2024\", but not \"24\" or \"20245\".\n  /^(go){2}$/ matches \"gogo\", but not \"go\" or \"gogogo\".\n  /^ho{2}$/ matches \"hoo\", because the {2} applies only to the o.\n\nDifferences:\n  - x{n,} means at least n, x{n,m} between n and m, x{n} exactly n.\n  - x? is x{0,1}, x+ is x{1,}, x* is x{0,}.",
+    "subjects": [
+      "x{n}"
+    ],
+    "categories": [
+      "quantifier"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_x{n,}",
+    "expression": "x{n,}",
+    "description": "Matches x at least n times, as many as possible (greedy).",
+    "explanation": "The braces with a number and a comma repeat the element in front of it at least that many times, without an upper limit. The n is a placeholder for a whole number, e.g. o{2,}. It is greedy: it takes as many repetitions as possible.\n\nCovers:\n  - n or more repetitions: o{2,} matches oo, ooo, oooo and so on\n  - the single element directly in front of it: a character, a class like [mno]{2,} or a group like (go){2,}\nDoes not cover:\n  - fewer than n repetitions: /^\\d{3,}$/ does not match \"99\" or \"\"\n  - an upper limit: that is x{n,m}\n  - a missing lower limit: x{,3} is no quantifier in JavaScript and matches the text \"x{,3}\"\n\nExamples:\n  /^\\d{3,}$/ matches \"100\", \"2024\" and \"123456\", but not \"99\" or \"\".\n  /^(go){2,}$/ matches \"gogo\" and \"gogogo\", but not \"go\".\n\nDifferences:\n  - x{n} needs exactly n, x{n,m} at most m, x{n,} no limit.\n  - x{1,} is the same as x+, x{0,} is the same as x*.",
+    "subjects": [
+      "x{n,}"
+    ],
+    "categories": [
+      "quantifier"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_x{n,m}",
+    "expression": "x{n,m}",
+    "description": "Matches x at least n and at most m times, as many as possible (greedy).",
+    "explanation": "The braces with two numbers separated by a comma repeat the element in front of it at least n and at most m times. The n and m are placeholders for whole numbers with n not greater than m, e.g. o{2,4}. It is greedy: it takes as many repetitions as possible up to m.\n\nCovers:\n  - every number of repetitions from n to m, both included: o{2,4} matches oo, ooo and oooo\n  - the single element directly in front of it: a character, a class like [mno]{1,3} or a group like (go){1,2}\nDoes not cover:\n  - fewer than n or more than m repetitions: /^\\d{2,4}$/ does not match \"7\" or \"12345\"\n  - spaces inside the braces: x{2, 4} is no quantifier and matches the text \"x{2, 4}\"\n  - n greater than m: that is a syntax error\n\nExamples:\n  /^\\d{2,4}$/ matches \"42\", \"123\" and \"2024\", but not \"7\" or \"12345\".\n  /^(go){1,2}$/ matches \"go\" and \"gogo\", but not \"\" or \"gogogo\".\n\nDifferences:\n  - x{n} needs exactly n, x{n,} has no upper limit, x{n,m} has both limits.\n  - x? is the same as x{0,1}.",
+    "subjects": [
+      "x{n,m}"
+    ],
+    "categories": [
+      "quantifier"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_d",
+    "expression": "d",
+    "description": "Flag d (hasIndices): additionally records the start and end indices of each match and capturing group.",
+    "explanation": "Flags are written after the closing slash of the expression, e.g. /go/d, and can be combined, e.g. /go/gd. The flag d does not change which texts match; it only adds information to the result: the property indices with the start and end position of the match and of every capturing group.\n\nCovers:\n  - the position of the whole match: /go/d.exec(\"ago\").indices[0] is [1, 3], the match starts at 1 and ends before 3\n  - the position of every group: /(g)(o)/d.exec(\"ago\").indices[2] is [2, 3]\nDoes not cover:\n  - which texts match: with or without d exactly the same texts match\n  - finding more than one match: that is the flag g\n\nExamples:\n  /go/.test(\"ago\") and /go/d.test(\"ago\") are both true.\n  /go/d.exec(\"ago\") additionally has the indices [[1, 3]].\n\nDifferences:\n  - g finds all matches, d only reports where a match is.\n  - y limits where a match may start, d does not limit anything.",
+    "subjects": [
+      "d"
+    ],
+    "categories": [
+      "modifier"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_g",
+    "expression": "g",
+    "description": "Flag g (global): finds all matches instead of stopping after the first.",
+    "explanation": "Flags are written after the closing slash of the expression, e.g. /o/g, and can be combined, e.g. /o/gi. The flag g (global) makes the expression find all matches in the input instead of stopping after the first one.\n\nCovers:\n  - collecting all matches: \"banana\".match(/an/g) gives both \"an\", without g only the first\n  - replacing all matches: \"a-b-c\".replace(/-/g, \"+\") gives \"a+b+c\", without g only \"a+b-c\"\nDoes not cover:\n  - whether a text matches at all: /o/ and /o/g match exactly the same texts\n  - the anchors: /^m/g still matches only at the start, so \"mm\".match(/^m/g) finds one \"m\"\n  - a pitfall to know: an expression with g remembers its position, so calling test() twice on /m/g with \"m\" gives true and then false\n\nExamples:\n  /o/ finds only the first o of \"foo\", /o/g finds both.\n  /^m/g still finds only one m in \"mm\".\n\nDifferences:\n  - y allows a match only at one exact position, g searches forward for further matches.\n  - m changes what ^ and $ mean, g changes how many matches are found.",
+    "subjects": [
+      "g"
+    ],
+    "categories": [
+      "modifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_i",
+    "expression": "i",
+    "description": "Flag i (ignoreCase): letters match regardless of upper or lower case.",
+    "explanation": "Flags are written after the closing slash of the expression, e.g. /cat/i, and can be combined, e.g. /cat/gi. The flag i (ignoreCase) makes letters match in upper and lower case alike.\n\nCovers:\n  - letters in the expression: /cat/i matches \"cat\", \"CAT\" and \"cAt\"\n  - ranges of letters: /^[m-p]$/i matches \"m\" and \"O\"\nDoes not cover:\n  - other differences: spaces, digits and symbols are not changed by i\n  - letters that are not in the expression: /cat/i does not match \"ca\"\n\nExamples:\n  /cat/ matches only \"cat\", /cat/i also \"CAT\" and \"cAt\".\n  /^[m-p]$/i matches \"m\" and \"O\", but not \"q\".\n\nDifferences:\n  - without i the case matters: m and M are different characters.\n  - [mM] or m|M list both cases by hand, i does that for the whole expression.",
+    "subjects": [
+      "i"
+    ],
+    "categories": [
+      "modifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_m",
+    "expression": "m",
+    "description": "Flag m (multiline): ^ and $ match at the start and end of each line instead of only of the whole input.",
+    "explanation": "Flags are written after the closing slash of the expression, e.g. /^go$/m, and can be combined, e.g. /^go$/gm. The flag m (multiline) makes ^ and $ match at the start and at the end of every line instead of only at the start and at the end of the whole input.\n\nCovers:\n  - ^ after every line break and at the start of the input\n  - $ before every line break and at the end of the input\nDoes not cover:\n  - the dot: with m it still does not match a line break; that is the flag s\n  - several matches: finding all lines needs the flag g in addition\n  - expressions without ^ and $: for them m changes nothing\n\nExamples:\n  /^green$/ does not match \"red<linebreak>green<linebreak>blue\", because green is not the whole input.\n  /^green$/m matches \"red<linebreak>green<linebreak>blue\", because green is a line of its own.\n\nDifferences:\n  - s changes the dot to match line breaks, m changes ^ and $ to work per line.\n  - g finds more matches, m changes where ^ and $ match.",
+    "subjects": [
+      "m"
+    ],
+    "categories": [
+      "modifier"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_s",
+    "expression": "s",
+    "description": "Flag s (dotAll): . also matches line terminators.",
+    "explanation": "Flags are written after the closing slash of the expression, e.g. /^go.stop$/s, and can be combined, e.g. /^go.stop$/gs. The flag s (dotAll) makes the dot match line terminators too, so it really matches any character.\n\nCovers:\n  - the dot matching a line feed, a carriage return and the Unicode line and paragraph separators\nDoes not cover:\n  - ^ and $: with s they still match only at the start and at the end of the input; that is the flag m\n  - expressions without a dot: for them s changes nothing\n  - [^mno] and \\s: they match line breaks anyway\n\nExamples:\n  /^go.stop$/ does not match \"go<linebreak>stop\", because the dot refuses the line break.\n  /^go.stop$/s matches \"go<linebreak>stop\" and \"go stop\".\n\nDifferences:\n  - m changes ^ and $ to work per line, s changes the dot.\n  - without s, [\\s\\S] is a way to match any character including line breaks.",
+    "subjects": [
+      "s"
+    ],
+    "categories": [
+      "modifier"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_u",
+    "expression": "u",
+    "description": "Flag u (unicode): treats the pattern and input as Unicode code points and enables \\u{…} and Unicode property escapes.",
+    "explanation": "Flags are written after the closing slash of the expression, e.g. /^m.n$/u, and can be combined, e.g. /^m.n$/gu. The flag u (unicode) treats the expression and the input as Unicode code points instead of UTF-16 code units, so a character beyond U+FFFF like an emoji counts as one character.\n\nCovers:\n  - the dot and character classes working on whole characters: /^m.n$/u matches \"m😀n\", /^m.n$/ does not, because the emoji consists of two code units\n  - the escape \\u{1F600} for code points of any size\n  - Unicode property escapes: \\p{L} matches a letter of any language, \\P{L} anything else\n  - stricter rules: an unnecessary escape like \\- outside of a class is a syntax error\nDoes not cover:\n  - \\w, \\d and \\s for other languages: \\w still matches only a-z, A-Z, digits and the underscore; use \\p{L} for letters\n  - the combination with v: u and v cannot be used together\n\nExamples:\n  /^m.n$/u matches \"mon\" and \"m😀n\", but not \"mn\" or \"m😀😀n\".\n  /^\\p{L}$/u matches \"q\" and \"é\", but not \"7\" or \"-\".\n\nDifferences:\n  - v includes everything that u does and adds set operations inside of character classes.\n  - without u or v the escape \\u{1F600} is not a code point.",
+    "subjects": [
+      "u"
+    ],
+    "categories": [
+      "modifier"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_v",
+    "expression": "v",
+    "description": "Flag v (unicodeSets): like u, additionally enabling set notation and string properties in character classes.",
+    "explanation": "Flags are written after the closing slash of the expression, e.g. /^[\\w&&\\d]$/v. The flag v (unicodeSets) is an upgrade of u: it does everything that u does and additionally allows set operations inside of character classes.\n\nCovers:\n  - difference with --: [\\p{L}--[a-z]] is a letter that is not a to z\n  - intersection with &&: [\\w&&\\d] is a character that is a word character and a digit\n  - nested classes and the properties of strings, e.g. \\p{RGI_Emoji}\n  - everything that the flag u covers, e.g. \\u{1F600} and \\p{L}\nDoes not cover:\n  - the combination with u: both flags together are a syntax error\n  - the escape \\v: that is the vertical tab and written inside the expression, the flag v after the closing slash\n  - unescaped special characters in a class: with v the characters ( ) [ ] { } / - | inside of a class must be escaped\n\nExamples:\n  /^[\\p{L}--[a-z]]$/v matches \"A\" and \"ä\", but not \"a\".\n  /^[\\w&&\\d]$/v matches \"5\", but not \"a\".\n\nDifferences:\n  - u has no set operations inside of character classes, v does.\n  - \\v inside an expression is a vertical tab, v after the slash is the flag.",
+    "subjects": [
+      "v"
+    ],
+    "categories": [
+      "modifier"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  },
+  {
+    "isIntroduction": true,
+    "id": "introduction_y",
+    "expression": "y",
+    "description": "Flag y (sticky): matches only starting exactly at the lastIndex position.",
+    "explanation": "Flags are written after the closing slash of the expression, e.g. /o/y. The flag y (sticky) allows a match only if it starts exactly at the position lastIndex of the expression object, which is 0 at the beginning. The expression does not search further.\n\nCovers:\n  - a match at an exact position: with const re = /o/y and re.lastIndex = 1 the call re.test(\"go\") is true, with re.lastIndex = 0 it is false\n  - reading a text piece by piece, because lastIndex moves behind every match\nDoes not cover:\n  - searching for a match further right: that is what g does\n  - anchoring at the start of the input: ^ always means the start of the input, y the position lastIndex\n\nExamples:\n  /o/.test(\"go\") is true, but /o/y.test(\"go\") is false, because the match would have to start at position 0.\n  /g/y.test(\"go\") is true.\n\nDifferences:\n  - g searches forward from lastIndex, y does not search.\n  - ^ is fixed at the start of the input, y at the movable position lastIndex.",
+    "subjects": [
+      "y"
+    ],
+    "categories": [
+      "modifier"
+    ],
+    "relevance": 3,
+    "complexity": 1,
+    "confusedWith": [],
+    "equalTo": [],
+    "parents": []
+  }
+]

@@ -5,14 +5,9 @@ export interface InitialRegExpTaskDescription {
   expression: RegExp;
   positiveExamples: string[];
   negativeExamples: string[];
-  parents: RegExp[];
   confusedWith?: RegExp[];
   equalTo?: RegExp[];
-  subjects: RegExpSubject[];
   extraSubjects?: RegExpSubject[];
-  categories: RegExpCategory[];
-  relevance: RegExpRelevance;
-  complexity: RegExpComplexity;
 }
 
 export const regExpSubstitutions = {

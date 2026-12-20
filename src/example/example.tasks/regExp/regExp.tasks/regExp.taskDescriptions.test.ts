@@ -1,9 +1,31 @@
-import { describe, expect, it } from 'vitest';
-import { initialTaskDescriptions } from './regExp.taskDescriptions';
-import { getComplexityOfExpression } from './regExp.utils/regExp.complexity';
-import { getParentExpressions } from './regExp.utils/regExp.parents';
-import { getSubjectsFromExpression } from './regExp.utils/regExp.subjects';
-import { regExpSubjectDefinitions } from './regExp.subjectDefinitions';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+import {
+  initialTaskDescriptions,
+  taskDescriptions,
+} from './regExp.taskDescriptions';
+
+const snapshotPath = fileURLToPath(
+  new URL('./regExp.taskDescriptions.snapshot.json', import.meta.url),
+);
+
+const serializeTaskDescriptions = () =>
+  taskDescriptions.map((taskDescription) =>
+    taskDescription.isIntroduction
+      ? taskDescription
+      : (() => {
+          const { variants, ...taskDescriptionWithoutVariants } =
+            taskDescription;
+
+          void variants;
+
+          return {
+            ...taskDescriptionWithoutVariants,
+            expression: String(taskDescription.expression),
+          };
+        })(),
+  );
 
 describe('initialTaskDescriptions', () => {
   describe('check expressions', () => {
@@ -21,35 +43,6 @@ describe('initialTaskDescriptions', () => {
       expect(
         duplicateExpressions,
         'expressions should be the expression of exactly one task description',
-      ).toEqual([]);
-    });
-  });
-
-  describe.skip('check combination of subjects, relevance and complexity', () => {
-    it('is unique for every task description', () => {
-      const combinationsByExpression = initialTaskDescriptions.map(
-        ({ expression, subjects, relevance, complexity }) => ({
-          expression: String(expression),
-          combination: `${[...subjects].sort().join('_')}_${relevance}_${complexity}`,
-        }),
-      );
-      const duplicates = combinationsByExpression
-        .filter(
-          ({ combination }, index) =>
-            combinationsByExpression.findIndex(
-              (other) => other.combination === combination,
-            ) !== index,
-        )
-        .map(({ expression, combination }) => ({
-          combination,
-          expressions: combinationsByExpression
-            .filter((other) => other.combination === combination)
-            .map((other) => other.expression),
-          duplicate: expression,
-        }));
-      expect(
-        duplicates,
-        'the combination of subjects, relevance and complexity should belong to exactly one task description',
       ).toEqual([]);
     });
   });
@@ -210,88 +203,19 @@ describe('initialTaskDescriptions', () => {
       });
     });
   });
+});
 
-  describe('check subjects', () => {
-    describe.each(initialTaskDescriptions)(
-      '$expression',
-      ({ expression, subjects }) => {
-        it('has the subjects contained in its expression', () => {
-          expect(
-            [...subjects].sort(),
-            `${expression} should have exactly the subjects found in the expression`,
-          ).toEqual(getSubjectsFromExpression(expression).sort());
-        });
-      },
-    );
-  });
+describe('taskDescriptions snapshot', () => {
+  it('matches regExp.taskDescriptions.snapshot.json', () => {
+    const updateSnapshots = process.env.UPDATE_SNAPSHOTS === '1';
+    const actual = serializeTaskDescriptions();
+    const snapshotExists = fs.existsSync(snapshotPath);
 
-  describe('check categories', () => {
-    describe.each(initialTaskDescriptions)(
-      '$expression',
-      ({ expression, subjects, extraSubjects = [], categories }) => {
-        it('has the categories of all its subjects', () => {
-          const missingCategories = [
-            ...new Set(
-              [...subjects, ...extraSubjects].map(
-                (subject) => regExpSubjectDefinitions[subject].category,
-              ),
-            ),
-          ].filter((category) => !categories.includes(category));
-          expect(
-            missingCategories,
-            `${expression} should have the categories of all its subjects and extra subjects`,
-          ).toEqual([]);
-        });
-      },
-    );
-  });
+    if (!snapshotExists || updateSnapshots) {
+      fs.writeFileSync(snapshotPath, `${JSON.stringify(actual, null, 2)}\n`);
+    }
 
-  describe('check relevance', () => {
-    describe.each(initialTaskDescriptions)(
-      '$expression',
-      ({ expression, subjects, extraSubjects = [], relevance }) => {
-        it('has the maximum relevance of its subjects', () => {
-          expect(
-            relevance,
-            `${expression} should have the maximum relevance of its subjects and extra subjects`,
-          ).toBe(
-            Math.max(
-              ...[...subjects, ...extraSubjects].map(
-                (subject) => regExpSubjectDefinitions[subject].relevance,
-              ),
-            ),
-          );
-        });
-      },
-    );
-  });
-
-  describe('check complexity', () => {
-    describe.each(initialTaskDescriptions)(
-      '$expression',
-      ({ expression, complexity }) => {
-        it('has the complexity of its expression', () => {
-          expect(
-            complexity,
-            `${expression} should have the complexity of its expression`,
-          ).toBe(getComplexityOfExpression(expression));
-        });
-      },
-    );
-  });
-
-  describe('check parents', () => {
-    describe.each(initialTaskDescriptions)('$expression', (task) => {
-      it('has the parents derived from its subjects', () => {
-        expect(
-          task.parents.map(String).sort(),
-          `${task.expression} should have exactly the parents found among the task descriptions`,
-        ).toEqual(
-          getParentExpressions(task, initialTaskDescriptions)
-            .map(String)
-            .sort(),
-        );
-      });
-    });
+    const expected = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'));
+    expect(actual).toEqual(expected);
   });
 });
