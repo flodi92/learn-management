@@ -3,6 +3,7 @@
     "prettify": "prettier . --write",
     "test": "vitest",
     "start-regExp": "tsx src/example/example.tasks/regExp/commands/regExp.main.ts",
+    "update-regExp-snapshot": "UPDATE_SNAPSHOTS=1 vitest run src/example/example.tasks/regExp/regExp.tasks/regExp.taskDescriptions.test.ts",
     "start-json": "tsx src/example/example.tasks/regExp/commands/regExp.json.main.ts",
     "start-regExpOld": "tsx src/example/example.tasks/regExpOld/regExp.main.ts",
     "start-overview": "tsx src/example/example.overview/console.displayStatistics/console.displayStatistics.main.ts",
