@@ -1,6 +1,5 @@
 import { Starter } from '../../../starter';
 import { JSONDataBase } from '../../example.dataBase/json/json.dataBase';
-import { JSONDevelopment } from '../../example.dataBase/json/json.development';
 import { ConsoleOverview } from '../../example.overview/console.overview';
 import { RegExpTaskPresenter } from './regExp.taskPresenter/regExp.taskPresenter';
 import { RegExpTaskDescription } from './regExp.tasks/regExp.model';
@@ -16,7 +15,7 @@ export class RegExpStarter extends Starter<RegExpTaskDescription> {
       taskDescriptions,
       database,
       new ConsoleOverview((id) => getLabelFromId(id)),
-      new JSONDevelopment(path),
+      database,
     );
 
     getLabelFromId = this.getLabelFromId.bind(this);
