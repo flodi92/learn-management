@@ -4,14 +4,15 @@ import { TaskPresenter } from '../../../../userInterface/taskPresenter';
 import {
   RegExpIntroductionTaskDescription,
   RegExpNormalTaskDescription,
+  RegExpScale,
   RegExpTaskDescription,
 } from '../regExp.tasks/regExp.model';
 import { Confusion, Example } from './regExp.taskPresenter.model';
 import {
+  buildAllExamples,
   buildExamples,
   determineConfusions,
   getConfusionMessage,
-  getExampleAlternative,
   isAnsweredCorrectly,
 } from './regExp.taskPresenter.utils';
 
@@ -21,6 +22,9 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
   private cursor = 0;
   private checked = false;
   private showingIntroductionsOfCurrentTaskDescription = false;
+  private providedRegExpInput = '';
+  private writingInputCursor = 0;
+  private writingInputError: string | undefined;
 
   start(taskDescriptions: RegExpTaskDescription[]) {
     super.start(taskDescriptions);
@@ -34,11 +38,16 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
     const taskDescription = this.currentTaskDescription;
     this.examples = taskDescription.isIntroduction
       ? []
-      : buildExamples(taskDescription);
+      : taskDescription.scale === RegExpScale.Selection
+        ? buildExamples(taskDescription)
+        : buildAllExamples(taskDescription);
     this.confusions = [];
     this.cursor = 0;
     this.checked = false;
     this.showingIntroductionsOfCurrentTaskDescription = false;
+    this.providedRegExpInput = '';
+    this.writingInputCursor = 0;
+    this.writingInputError = undefined;
   }
 
   protected render() {
@@ -51,12 +60,15 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
     }
   }
 
-  private renderHeader(title: string) {
-    console.log(
-      chalk.bold(
-        `${this.isRepeating ? 'TaskDescription repeating' : 'TaskDescription'} ${this.currentTaskDescriptionIndex + 1}/${this.presentedTaskDescriptions.length}: `,
-      ) + chalk.cyan(title),
-    );
+  private renderHeader(title?: string) {
+    const prefix = `${this.isRepeating ? 'TaskDescription repeating' : 'TaskDescription'} ${this.currentTaskDescriptionIndex + 1}/${this.presentedTaskDescriptions.length}:`;
+
+    if (title === undefined || title.length === 0) {
+      console.log(chalk.bold(prefix));
+      return;
+    }
+
+    console.log(chalk.bold(`${prefix} `) + chalk.cyan(title));
   }
 
   private renderIntroduction(
@@ -71,6 +83,14 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
   }
 
   private renderNormal(taskDescription: RegExpNormalTaskDescription) {
+    if (taskDescription.scale === RegExpScale.Writing) {
+      this.renderWriting(taskDescription);
+      return;
+    }
+    this.renderSelection(taskDescription);
+  }
+
+  private renderSelection(taskDescription: RegExpNormalTaskDescription) {
     this.renderHeader(taskDescription.expression.toString());
     console.log(
       chalk.dim(
@@ -129,12 +149,103 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
     }
   }
 
+  private renderWriting(taskDescription: RegExpNormalTaskDescription) {
+    this.renderHeader();
+
+    const positives = this.examples
+      .filter((example) => example.isPositive)
+      .map((example) => example.alternative)
+      .join(', ');
+    const negatives = this.examples
+      .filter((example) => !example.isPositive)
+      .map((example) => example.alternative)
+      .join(', ');
+
+    console.log(`positive: ${positives}`);
+    console.log(`negative: ${negatives}`);
+    console.log();
+    console.log(
+      chalk.gray.italic(
+        'Which RegExp accepts all positive and rejects all negative examples?',
+      ),
+    );
+
+    const providedRegExpDisplay = `/${this.providedRegExpInput}/`;
+
+    if (
+      !this.checked &&
+      this.writingInputError === undefined &&
+      process.stdout.isTTY
+    ) {
+      process.stdout.write(chalk.cyan(providedRegExpDisplay));
+      const displayedCursorPosition = 1 + this.writingInputCursor;
+      const leftSteps = providedRegExpDisplay.length - displayedCursorPosition;
+      readline.moveCursor(process.stdout, -leftSteps, 0);
+    } else {
+      console.log(chalk.cyan(providedRegExpDisplay));
+    }
+
+    if (this.writingInputError !== undefined) {
+      console.log(chalk.red(this.writingInputError));
+    }
+
+    if (this.checked) {
+      const allCorrect = this.examples.every((example) =>
+        this.isWritingAnswerCorrect(example),
+      );
+      const introductions = this.currentTaskDescriptionIntroductions;
+
+      console.log();
+      this.examples.forEach((example) => {
+        const line = `${example.isPositive ? 'positive' : 'negative'}: ${example.alternative}`;
+        console.log(
+          this.isWritingAnswerCorrect(example)
+            ? chalk.green(line)
+            : chalk.red(line),
+        );
+      });
+
+      console.log();
+      console.log(
+        allCorrect
+          ? chalk.green('That is correct.')
+          : chalk.red(
+              `That is not correct. The correct answer is ${taskDescription.expression}.`,
+            ),
+      );
+
+      if (
+        !allCorrect &&
+        introductions.length > 0 &&
+        !this.showingIntroductionsOfCurrentTaskDescription
+      ) {
+        console.log(chalk.dim('Press Enter to see the introductions again.'));
+        return;
+      }
+
+      if (this.showingIntroductionsOfCurrentTaskDescription) {
+        introductions.forEach((introduction) => {
+          console.log();
+          this.renderIntroduction(introduction);
+        });
+      }
+
+      console.log(chalk.dim('Press Enter to continue.'));
+    }
+  }
+
   private get currentTaskDescriptionIntroductions() {
     return this.introductionsOfCurrentTaskDescription.filter(
-      (
-        taskDescription,
-      ): taskDescription is RegExpIntroductionTaskDescription =>
+      (taskDescription): taskDescription is RegExpIntroductionTaskDescription =>
         taskDescription.isIntroduction === true,
+    );
+  }
+
+  private get isCurrentTaskDescriptionInWritingScale() {
+    const taskDescription = this.currentTaskDescription;
+    return (
+      !taskDescription.isIntroduction &&
+      taskDescription.scale === RegExpScale.Writing
     );
   }
 
@@ -157,6 +268,19 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
   private onKeypress(str: string, key: readline.Key) {
     if (key.ctrl && key.name === 'c') {
       this.exit();
+      return;
+    }
+
+    if (this.currentTaskDescription.isIntroduction) {
+      if (key.name === 'return') {
+        this.updateSummary();
+        this.nextTaskDescription();
+      }
+      return;
+    }
+
+    if (this.isCurrentTaskDescriptionInWritingScale) {
+      this.onWritingScaleKeypress(str, key);
       return;
     }
 
@@ -185,14 +309,6 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
       return;
     }
 
-    if (this.currentTaskDescription.isIntroduction) {
-      if (key.name === 'return') {
-        this.updateSummary();
-        this.nextTaskDescription();
-      }
-      return;
-    }
-
     if (key.name === 'return') {
       if (!this.checked) {
         const allExamplesClassified = this.examples.every(
@@ -213,25 +329,146 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
         this.render();
         this.updateSummary();
       } else {
-        if (
-          !this.showingIntroductionsOfCurrentTaskDescription &&
-          this.currentTaskDescriptionIntroductions.length > 0
-        ) {
-          this.showingIntroductionsOfCurrentTaskDescription = true;
-          this.render();
-          return;
-        }
-        this.nextTaskDescription();
+        this.showIntroductionsAgainOrContinue();
         return;
       }
     }
   }
 
+  private onWritingScaleKeypress(str: string, key: readline.Key) {
+    if (!this.checked && key.name === 'left') {
+      this.writingInputCursor = Math.max(0, this.writingInputCursor - 1);
+      this.render();
+      return;
+    }
+
+    if (!this.checked && key.name === 'right') {
+      this.writingInputCursor = Math.min(
+        this.providedRegExpInput.length,
+        this.writingInputCursor + 1,
+      );
+      this.render();
+      return;
+    }
+
+    if (!this.checked && key.name === 'backspace') {
+      if (this.writingInputCursor > 0) {
+        this.providedRegExpInput =
+          this.providedRegExpInput.slice(0, this.writingInputCursor - 1) +
+          this.providedRegExpInput.slice(this.writingInputCursor);
+        this.writingInputCursor -= 1;
+      }
+      this.writingInputError = undefined;
+      this.render();
+      return;
+    }
+
+    if (!this.checked && key.name === 'delete') {
+      if (this.writingInputCursor < this.providedRegExpInput.length) {
+        this.providedRegExpInput =
+          this.providedRegExpInput.slice(0, this.writingInputCursor) +
+          this.providedRegExpInput.slice(this.writingInputCursor + 1);
+      }
+      this.writingInputError = undefined;
+      this.render();
+      return;
+    }
+
+    if (key.name === 'return') {
+      if (!this.checked) {
+        const providedRegExp = this.parseRegExp(this.providedRegExpInput);
+        if (providedRegExp === undefined) {
+          this.writingInputError =
+            'Please provide a valid regular expression before checking.';
+          this.render();
+          return;
+        }
+
+        this.checked = true;
+        this.applyProvidedRegExp(providedRegExp);
+        this.render();
+        this.updateSummary();
+      } else {
+        this.showIntroductionsAgainOrContinue();
+      }
+      return;
+    }
+
+    if (
+      !this.checked &&
+      !key.ctrl &&
+      !key.meta &&
+      typeof str === 'string' &&
+      str.length > 0
+    ) {
+      this.providedRegExpInput =
+        this.providedRegExpInput.slice(0, this.writingInputCursor) +
+        str +
+        this.providedRegExpInput.slice(this.writingInputCursor);
+      this.writingInputCursor += str.length;
+      this.writingInputError = undefined;
+      this.render();
+    }
+  }
+
+  private parseRegExp(input: string): RegExp | undefined {
+    const trimmed = input.trim();
+
+    if (trimmed.length === 0) {
+      return undefined;
+    }
+
+    const regExpLiteral = trimmed.match(/^\/(.*)\/([a-z]*)$/i);
+
+    try {
+      if (regExpLiteral !== null) {
+        const [, expression, flags] = regExpLiteral;
+        return new RegExp(expression, flags);
+      }
+
+      return new RegExp(trimmed);
+    } catch {
+      return undefined;
+    }
+  }
+
+  private applyProvidedRegExp(providedRegExp: RegExp) {
+    this.examples.forEach((example) => {
+      providedRegExp.lastIndex = 0;
+      example.matchesProvidedRegExp = providedRegExp.test(example.text);
+    });
+  }
+
+  private isWritingAnswerCorrect(example: Example) {
+    if (example.matchesProvidedRegExp === undefined) {
+      return false;
+    }
+    return example.isPositive
+      ? example.matchesProvidedRegExp
+      : !example.matchesProvidedRegExp;
+  }
+
+  private showIntroductionsAgainOrContinue() {
+    if (
+      !this.showingIntroductionsOfCurrentTaskDescription &&
+      this.currentTaskDescriptionIntroductions.length > 0
+    ) {
+      this.showingIntroductionsOfCurrentTaskDescription = true;
+      this.render();
+      return;
+    }
+
+    this.nextTaskDescription();
+  }
+
   protected isCurrentTaskDescriptionAnsweredCorrectly() {
-    return (
-      this.currentTaskDescription.isIntroduction ||
-      this.examples.every(isAnsweredCorrectly)
-    );
+    if (this.currentTaskDescription.isIntroduction) {
+      return true;
+    }
+
+    return this.currentTaskDescription.scale === RegExpScale.Writing
+      ? this.examples.every((example) => this.isWritingAnswerCorrect(example))
+      : this.examples.every(isAnsweredCorrectly);
   }
 
   protected currentTaskDescriptionWasConfusedWith() {

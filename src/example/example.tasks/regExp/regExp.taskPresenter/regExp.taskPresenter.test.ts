@@ -3,6 +3,7 @@ import { Result } from '../../../../model';
 import {
   RegExpIntroductionTaskDescription,
   RegExpNormalTaskDescription,
+  RegExpScale,
 } from '../regExp.tasks/regExp.model';
 import { RegExpTaskPresenter } from './regExp.taskPresenter';
 
@@ -32,11 +33,15 @@ const normal: RegExpNormalTaskDescription = {
   categories: [],
   relevance: 1,
   complexity: 1,
+  scale: RegExpScale.Selection,
 };
 
 describe('RegExpTaskPresenter', () => {
-  const pressKey = (name: string, str = '') =>
+  const pressKey = (name: string, str?: string) =>
     process.stdin.emit('keypress', str, { name });
+  const typeText = (text: string) => {
+    [...text].forEach((character) => pressKey(character, character));
+  };
 
   let output: string[];
 
@@ -194,5 +199,112 @@ describe('RegExpTaskPresenter', () => {
     expect(output[0]).toBe(
       chalk.bold('TaskDescription 2/2: ') + chalk.cyan('/^z$/'),
     );
+  });
+
+  describe('writing scale', () => {
+    it('checks a provided regular expression and reports a correct answer', () => {
+      const writingTaskDescription: RegExpNormalTaskDescription = {
+        ...normal,
+        id: String(/^xyz$/),
+        expression: /^xyz$/,
+        positiveExamples: ['xyz'],
+        negativeExamples: ['abxyz', 'XYZ', 'x', 'xy'],
+        scale: RegExpScale.Writing,
+      };
+
+      const presenter = new RegExpTaskPresenter([writingTaskDescription]);
+      const results: Result[] = [];
+      presenter.onAnswered = (result) => results.push(result);
+
+      presenter.start([writingTaskDescription]);
+
+      output.length = 0;
+      typeText('^xyz$');
+
+      output.length = 0;
+      pressKey('return');
+
+      expect(output).toContain(
+        'Which RegExp accepts all positive and rejects all negative examples?',
+      );
+      expect(output).toContain('/^xyz$/');
+      expect(output).toContain(chalk.green('That is correct.'));
+      expect(output.at(-1)).toBe(chalk.dim('Press Enter to continue.'));
+      expect(results).toEqual([{ id: String(/^xyz$/), correctness: 1 }]);
+    });
+
+    it('shows an incorrect message and does not track confusions', () => {
+      const introduction = createIntroduction('subject_a', ['subject_a']);
+      const writingTaskDescription: RegExpNormalTaskDescription = {
+        ...normal,
+        id: String(/^xyz$/),
+        expression: /^xyz$/,
+        positiveExamples: ['xyz'],
+        negativeExamples: ['abxyz', 'XYZ', 'x', 'xy'],
+        confusedWith: [String(/xyz$/)],
+        subjects: ['subject_a'],
+        scale: RegExpScale.Writing,
+      };
+      const linkedTaskDescription: RegExpNormalTaskDescription = {
+        ...normal,
+        id: String(/xyz$/),
+        expression: /xyz$/,
+      };
+
+      const presenter = new RegExpTaskPresenter([
+        introduction,
+        writingTaskDescription,
+        linkedTaskDescription,
+      ]);
+      const results: Result[] = [];
+      presenter.onAnswered = (result) => results.push(result);
+
+      presenter.start([writingTaskDescription]);
+
+      output.length = 0;
+      typeText('xyz$');
+
+      output.length = 0;
+      pressKey('return');
+
+      expect(output).toContain(
+        chalk.red('That is not correct. The correct answer is /^xyz$/.'),
+      );
+      expect(output).toContain(
+        chalk.dim('Press Enter to see the introductions again.'),
+      );
+      expect(results).toEqual([{ id: String(/^xyz$/), correctness: 0 }]);
+    });
+
+    it('supports left/right cursor movement and insertion in the middle', () => {
+      const writingTaskDescription: RegExpNormalTaskDescription = {
+        ...normal,
+        id: String(/^xyz$/),
+        expression: /^xyz$/,
+        positiveExamples: ['xyz'],
+        negativeExamples: ['abxyz', 'XYZ', 'x', 'xy'],
+        scale: RegExpScale.Writing,
+      };
+
+      const presenter = new RegExpTaskPresenter([writingTaskDescription]);
+      const results: Result[] = [];
+      presenter.onAnswered = (result) => results.push(result);
+
+      presenter.start([writingTaskDescription]);
+
+      output.length = 0;
+      typeText('^xy$');
+      pressKey('left');
+      pressKey('left');
+      pressKey('right');
+      pressKey('z', 'z');
+
+      output.length = 0;
+      pressKey('return');
+
+      expect(output).toContain('/^xyz$/');
+      expect(output).toContain(chalk.green('That is correct.'));
+      expect(results).toEqual([{ id: String(/^xyz$/), correctness: 1 }]);
+    });
   });
 });

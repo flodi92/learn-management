@@ -8,6 +8,7 @@ export type Example = {
   alternative: string;
   isPositive: boolean;
   answer?: 'positive' | 'negative';
+  matchesProvidedRegExp?: boolean;
 };
 
 export type Confusion = {

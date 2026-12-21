@@ -8,6 +8,7 @@ import {
   RegExpSubjectDefinitions,
   regExpSubstitutions,
   RegExpNormalTaskDescription,
+  RegExpScale,
 } from '../regExp.model';
 import { regExpSubjectDefinitions } from '../regExp.subjectDefinitions';
 import { getComplexityOfExpression } from './regExp.complexity';
@@ -63,6 +64,7 @@ export const normalizeTaskDescriptions = (
       categories: getCategoriesFromSubjects(subjects),
       relevance: getRelevanceFromSubjects(subjects),
       complexity: getComplexityOfExpression(sourceTask.expression),
+      scale: RegExpScale.Writing,
       variants: [regExpSubstitutions],
       isIntroduction: false,
     };

@@ -1,25 +1,64 @@
 ## Definition
 
-The `RegExpTaskPresenter` guides the user through a sequence of task descriptions in the console. A task description is either a normal one (a regular expression with positive and negative examples) or an introduction (an explanation of a regular-expression element); both kinds can be mixed in one run and are presented in the given order. The following paragraphs describe the normal task descriptions; the introductions are described afterwards.
+`RegExpTaskPresenter` guides the user through `RegExpTaskDescription` items in the console. A task description is either an introduction (`isIntroduction: true`) or a normal task description (`isIntroduction: false`). Normal task descriptions support two examination modes defined by `scale` (`RegExpScale.Selection` and `RegExpScale.Writing`).
 
-For each normal task description, it displays a first line with the position in the current run and the regular expression, e.g. `TaskDescription 2/6: /^[xyz]$/`. In a repetition run, the first line reads e.g. `TaskDescription repeating 1/3: /^[xyz]$/`. Below it, it displays a shuffled selection of its positive and negative examples. When the task contains examples of both kinds, the selection includes at least one of each; the number shown is limited by the configured maximum. Examples are shown as they are, without surrounding delimiters. Characters that are invisible or easily overlooked are replaced by a highlighted (magenta) name in angle brackets, for example `<linebreak>`, `<tab>`, `<carriage return>` or `<space>`, and the empty string is shown as `<empty string>`. The replacement is done by `getExampleAlternative` in `regExp.taskPresenter.utils.ts`; the character names are defined in `regExp.taskPresenter.constants.ts`.
+## Normal task descriptions: `Selection`
 
-The user classifies every displayed example as positive (it matches) or negative (it does not match). Use **↑/↓** to move between examples; movement wraps from the last example to the first and vice versa. Use **←/→** to set the selected example to positive or negative, or press **p/n** to classify it and automatically move to the next example. The cursor also wraps when advancing with **p/n**.
+In `Selection` mode, behavior is unchanged: the presenter shows the task's regular expression in the header, then shows a shuffled subset of positive and negative examples (with at least one of each kind when available, limited by `maximumNumberOfShownExamples`). The user classifies each shown example as positive or negative with **↑/↓**, **←/→**, or **p/n**; pressing **Enter** checks the answers.
 
-Press **Enter** after classifying all examples to check the task. If any examples are still unclassified, the presenter asks the user to classify them first. Once checked, each example is shown in green if its classification is correct and red if it is incorrect. The presenter reports whether all answers were correct or some were wrong, and records the task result. If some answers were wrong, the presenter also checks the task descriptions linked by `confusedWith` of the current task description (looked up among all task descriptions the presenter was constructed with; ids without task description are ignored). A linked task description counts as confused with when an incorrectly answered example is positive for the current one and negative for the linked one, or vice versa. For each such linked task description, one line is shown underneath the report, naming the first such example, e.g. `xyzab is positive for /^xyz/ but negative for /xyz$/` or `abxyz is negative for /^xyz/ but positive for /xyz$/`. The detection is done by `determineConfusions` and the line is built by `getConfusionMessage`, both in `regExp.taskPresenter.utils.ts`. Press **Enter** again to continue to the next task.
+After checking, correctly classified examples are green, incorrectly classified examples are red. The presenter reports whether all answers are correct and, on incorrect answers, calculates `wasConfusedWith` from `confusedWith` via `determineConfusions` / `getConfusionMessage`.
+
+## Normal task descriptions: `Writing`
+
+In `Writing` mode, the presenter does not show the task expression in the header. Instead, it shows **all** positive and **all** negative examples and asks for a regular expression:
+
+```text
+TaskDescription 1/12:
+positive: xyz
+negative: abxyz, XYZ, x, xy
+
+Which RegExp accepts all positive and rejects all negative examples?
+```
+
+The user types a regular expression between prefilled starting and ending `/`. In writing mode, **←/→** moves the input cursor within the pattern, **Backspace/Delete** remove characters around that cursor, and typing inserts at the cursor position. Press **Enter** to check; the entered expression is applied to every example:
+
+- positive examples that match are green
+- positive examples that do not match are red
+- negative examples that do not match are green
+- negative examples that match are red
+
+Then the presenter reports correctness:
+
+```text
+TaskDescription 1/12:
+positive: xyz
+negative: abxyz, XYZ, x, xy
+
+Which RegExp accepts all positive and rejects all negative examples?
+/^xyz$/
+
+That is correct.
+Press Enter to continue.
+```
+
+```text
+TaskDescription 1/12:
+positive: xyz
+negative: abxyz, XYZ, x, xy
+
+Which RegExp accepts all positive and rejects all negative examples?
+/xyz$/
+
+That is not correct. The correct answer is /^xyz$/.
+Press Enter to see the introductions again.
+```
+
+For `Writing`, `wasConfusedWith` is not tracked.
 
 ## Introductions
 
-An introduction is displayed in six parts, the last of which may span several lines. The first line shows the position in the current run and the `expression` of the introduction (highlighted in the same color as the expression of a normal task), e.g. `TaskDescription 1/6: [xyz]`. The `expression` of an introduction is a plain string; for the introductions generated from the subject definitions it is the subject, e.g. `[xyz]`, whereas the id is `introduction_[xyz]`. The second line, in the same dimmed (gray) color as the hint of a normal task, reads `Press enter once you have understood to continue.`. The third line is empty, the fourth line is the `description` of the introduction, the fifth line is empty and the sixth line is the `explanation` of the introduction; for the introductions generated from the subject definitions it is a multi-line text (what the element covers, what it does not cover, examples and differences to other elements) and is displayed unchanged.
+Introduction task descriptions show expression, description and explanation, and can be acknowledged with **Enter**. They are always counted as correct and never produce `wasConfusedWith`.
 
-An introduction has nothing to classify, so only **Enter** is handled: it counts the introduction as answered correctly and continues directly to the next task description. The `Result` reported via `onAnswered` therefore has a correctness of `1`, and since the introduction is never confused with another task description, `wasConfusedWith` is omitted (the presenter supplies an empty list). Because an introduction is always answered correctly, it is never repeated, but it is counted as correct in the summary.
+## Repetition and lifecycle
 
-After the last task, all tasks that were answered incorrectly are repeated in repetition runs (see `src/userInterface/taskPresenter.md`) until every task of a run was answered correctly. Every repetition shows newly shuffled examples and gives the same feedback, but is neither recorded as a result nor counted in the summary.
-
-After the final task and all repetition runs, the presenter displays a summary of the number of correctly and incorrectly answered tasks, then signals that the presentation has finished. If started with no tasks, it reports that no tasks are available.
-
-## Relationship to `TaskPresenter`
-
-`RegExpTaskPresenter` extends `TaskPresenter<RegExpTaskDescription>` (see `src/userInterface/taskPresenter.md`), which provides the shared lifecycle: starting, the task sequence, the summary counters, the repetition runs for incorrectly answered tasks, the `onAnswered` and `onFinished` handlers and the `Result` built after each check. `RegExpTaskPresenter` is constructed with all task descriptions, which are used to look up the task descriptions linked by `confusedWith`; ids belonging to introductions are ignored there. Both normal and introduction task descriptions are presented; the presenter does not filter any of them out.
-
-`RegExpTaskPresenter` supplies the regular-expression specific parts: `start` additionally starts the console interaction (keypress handling) after the superclass has initialized the sequence. When a normal task description is loaded, the examples to show are selected and shuffled by `buildExamples` in `regExp.taskPresenter.utils.ts`; for an introduction no examples are loaded. A normal task description counts as answered correctly when every example was classified correctly, and as confused with the ids of the linked task descriptions found by `determineConfusions`; an introduction always counts as answered correctly and as confused with no task description. `render` displays a normal task description or an introduction depending on `isIntroduction` and uses `isRepeating` to prefix the position in the first line with `repeating` during repetition runs. The keypress handling of an introduction only reacts to **Enter**, which calls `updateSummary` and `nextTaskDescription` in one step. After the last repetition run, `finish` shows the summary, stops the console interaction and calls the registered `onFinished` handler. When started with an empty task list, it reports that there are no tasks and does not start the interaction.
+Like every `TaskPresenter`, wrong normal task descriptions are repeated in repetition runs until all tasks of a run are correct. Repetition runs are not recorded in `onAnswered` and do not affect the summary. At the end, the presenter prints the summary and calls `onFinished`.

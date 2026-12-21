@@ -46,6 +46,7 @@ export interface RegExpNormalTaskDescription extends Required<TaskDescription> {
   positiveExamples: InitialRegExpTaskDescription['positiveExamples'];
   negativeExamples: InitialRegExpTaskDescription['negativeExamples'];
   variants: RegExpVariants[];
+  scale: RegExpScale;
   isIntroduction: false;
 }
 
@@ -96,6 +97,11 @@ export interface RegExpSubjectDefinitionInterface {
   relevance: RegExpRelevance;
   description: string;
   explanation: string;
+}
+
+export enum RegExpScale {
+  Selection = 1,
+  Writing = 2,
 }
 
 export type RegExpSubjectDefinitions = typeof regExpSubjectDefinitions;

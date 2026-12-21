@@ -76,23 +76,24 @@ const shuffle = <T>(items: T[]): T[] => {
   return copy;
 };
 
+const getExamples = (
+  taskDescription: RegExpNormalTaskDescription,
+  isPositive: boolean,
+) =>
+  (isPositive
+    ? (taskDescription.positiveExamples ?? [])
+    : (taskDescription.negativeExamples ?? [])
+  ).map((example) => ({
+    text: example,
+    alternative: getExampleAlternative(example),
+    isPositive,
+  }));
+
 export const buildExamples = (
   taskDescription: RegExpNormalTaskDescription,
 ): Example[] => {
-  const positives = shuffle(
-    (taskDescription.positiveExamples ?? []).map((example) => ({
-      text: example,
-      alternative: getExampleAlternative(example),
-      isPositive: true,
-    })),
-  );
-  const negatives = shuffle(
-    (taskDescription.negativeExamples ?? []).map((example) => ({
-      text: example,
-      alternative: getExampleAlternative(example),
-      isPositive: false,
-    })),
-  );
+  const positives = shuffle(getExamples(taskDescription, true));
+  const negatives = shuffle(getExamples(taskDescription, false));
 
   // Reserve one of each kind (if available), then fill the rest randomly.
   const selected = [positives.shift(), negatives.shift()].filter(
@@ -107,3 +108,10 @@ export const buildExamples = (
   );
   return shuffle(selected);
 };
+
+export const buildAllExamples = (
+  taskDescription: RegExpNormalTaskDescription,
+): Example[] => [
+  ...getExamples(taskDescription, true),
+  ...getExamples(taskDescription, false),
+];

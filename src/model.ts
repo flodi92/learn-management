@@ -13,6 +13,7 @@ export interface TaskDescription {
   categories?: string[];
   relevance?: number;
   complexity?: number;
+  scale?: number;
   isIntroduction?: boolean;
 }
 export interface TaskDescriptionStatisticsItem {
