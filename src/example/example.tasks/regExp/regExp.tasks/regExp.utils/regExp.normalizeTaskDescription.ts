@@ -2,21 +2,22 @@ import { uniq } from 'lodash';
 import {
   InitialRegExpTaskDescription,
   RegExpCategory,
-  RegExpRelevance,
   RegExpIntroductionTaskDescription,
+  RegExpNormalTaskDescription,
+  RegExpRelevance,
+  RegExpScale,
   RegExpSubject,
   RegExpSubjectDefinitions,
   regExpSubstitutions,
-  RegExpNormalTaskDescription,
-  RegExpScale,
 } from '../regExp.model';
 import { regExpSubjectDefinitions } from '../regExp.subjectDefinitions';
 import { getComplexityOfExpression } from './regExp.complexity';
 import {
-  getParentExpressions,
+  getParentExpressionIds,
   RegExpTaskDescriptionWithSubjects,
 } from './regExp.parents';
 import { getSubjectsFromExpression } from './regExp.subjects';
+import { getIdFromInitialTaskDescription } from './regExp.getIdFromInitialTaskDescription';
 
 const getCategoriesFromSubjects = (
   subjects: RegExpSubject[],
@@ -42,33 +43,41 @@ export const normalizeTaskDescriptions = (
     }),
   );
 
-  return taskDescriptionsWithDerivedSubjects.map((taskWithSubjects, index) => {
-    const sourceTask = initialTaskDescriptions[index];
-    const subjects = uniq([
-      ...taskWithSubjects.subjects,
-      ...(sourceTask.extraSubjects ?? []),
-    ]);
+  return taskDescriptionsWithDerivedSubjects.flatMap(
+    (taskDescriptionsWithSubjects, index) => {
+      const initialTaskDescription = initialTaskDescriptions[index];
+      const subjects = uniq([
+        ...taskDescriptionsWithSubjects.subjects,
+        ...(initialTaskDescription.extraSubjects ?? []),
+      ]);
 
-    return {
-      expression: sourceTask.expression,
-      positiveExamples: sourceTask.positiveExamples,
-      negativeExamples: sourceTask.negativeExamples,
-      id: String(sourceTask.expression),
-      parents: getParentExpressions(
-        taskWithSubjects,
-        taskDescriptionsWithDerivedSubjects,
-      ).map(String),
-      confusedWith: sourceTask.confusedWith?.map(String) ?? [],
-      equalTo: sourceTask.equalTo?.map(String) ?? [],
-      subjects,
-      categories: getCategoriesFromSubjects(subjects),
-      relevance: getRelevanceFromSubjects(subjects),
-      complexity: getComplexityOfExpression(sourceTask.expression),
-      scale: RegExpScale.Writing,
-      variants: [regExpSubstitutions],
-      isIntroduction: false,
-    };
-  });
+      return [RegExpScale.Selection, RegExpScale.Writing].map((scale) => ({
+        id: getIdFromInitialTaskDescription(
+          taskDescriptionsWithSubjects,
+          scale,
+        ),
+        expression: initialTaskDescription.expression,
+        positiveExamples: initialTaskDescription.positiveExamples,
+        negativeExamples: initialTaskDescription.negativeExamples,
+        parents: getParentExpressionIds(
+          taskDescriptionsWithSubjects,
+          taskDescriptionsWithDerivedSubjects,
+          scale,
+        ),
+        confusedWith: initialTaskDescription.confusedWith?.map(String) ?? [],
+        equalTo: initialTaskDescription.equalTo?.map(String) ?? [],
+        subjects,
+        categories: getCategoriesFromSubjects(subjects),
+        relevance: getRelevanceFromSubjects(subjects),
+        complexity: getComplexityOfExpression(
+          initialTaskDescription.expression,
+        ),
+        scale,
+        variants: [regExpSubstitutions],
+        isIntroduction: false,
+      }));
+    },
+  );
 };
 
 export const normalizeIntroductionTaskDescriptions = (

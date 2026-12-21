@@ -1,4 +1,5 @@
-import { RegExpSubject } from '../regExp.model';
+import { RegExpScale, RegExpSubject } from '../regExp.model';
+import { getIdFromInitialTaskDescription } from './regExp.getIdFromInitialTaskDescription';
 
 export interface RegExpTaskDescriptionWithSubjects {
   expression: RegExp;
@@ -22,14 +23,14 @@ const isProperSubset = (
 export const getParentExpressions = (
   task: RegExpTaskDescriptionWithSubjects,
   candidates: RegExpTaskDescriptionWithSubjects[],
-): RegExp[] => {
+) => {
   const ancestors = candidates.filter(
     (candidate) =>
       String(candidate.expression) !== String(task.expression) &&
       isProperSubset(candidate.subjects, task.subjects),
   );
 
-  const directParents = ancestors.filter(
+  return ancestors.filter(
     (ancestor) =>
       !ancestors.some(
         (otherAncestor) =>
@@ -37,6 +38,23 @@ export const getParentExpressions = (
           isProperSubset(ancestor.subjects, otherAncestor.subjects),
       ),
   );
-
-  return directParents.map((parent) => parent.expression);
 };
+
+export const getParentExpressionIds = (
+  currentTaskDescriptionWithSubjects: RegExpTaskDescriptionWithSubjects,
+  taskDescriptionsWithSubjects: RegExpTaskDescriptionWithSubjects[],
+  scale: RegExpScale,
+) =>
+  scale === RegExpScale.Writing
+    ? [
+        getIdFromInitialTaskDescription(
+          currentTaskDescriptionWithSubjects,
+          RegExpScale.Selection,
+        ),
+      ]
+    : getParentExpressions(
+        currentTaskDescriptionWithSubjects,
+        taskDescriptionsWithSubjects,
+      ).map((description) =>
+        getIdFromInitialTaskDescription(description, RegExpScale.Writing),
+      );

@@ -1,5 +1,6 @@
 [
   {
+    "id": "/xyz/",
     "expression": "/xyz/",
     "positiveExamples": [
       "xyz",
@@ -11,9 +12,8 @@
       "xy",
       "XYZ"
     ],
-    "id": "/xyz/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^xyz$/"
@@ -29,9 +29,44 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/xyz/_writing",
+    "expression": "/xyz/",
+    "positiveExamples": [
+      "xyz",
+      "xyzab",
+      "abxyz"
+    ],
+    "negativeExamples": [
+      "x",
+      "xy",
+      "XYZ"
+    ],
+    "parents": [
+      "/xyz/"
+    ],
+    "confusedWith": [
+      "/^xyz$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "anywhere",
+      "x"
+    ],
+    "categories": [
+      "assertion",
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^xyz$/",
     "expression": "/^xyz$/",
     "positiveExamples": [
       "xyz"
@@ -43,7 +78,6 @@
       "abxyz",
       "XYZ"
     ],
-    "id": "/^xyz$/",
     "parents": [],
     "confusedWith": [
       "/xyz/",
@@ -61,9 +95,46 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^xyz$/_writing",
+    "expression": "/^xyz$/",
+    "positiveExamples": [
+      "xyz"
+    ],
+    "negativeExamples": [
+      "x",
+      "xy",
+      "xyzab",
+      "abxyz",
+      "XYZ"
+    ],
+    "parents": [
+      "/^xyz$/"
+    ],
+    "confusedWith": [
+      "/xyz/",
+      "/^x|y|z$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "x",
+      "^",
+      "$"
+    ],
+    "categories": [
+      "characterClass",
+      "assertion"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^xyz/",
     "expression": "/^xyz/",
     "positiveExamples": [
       "xyz",
@@ -73,9 +144,8 @@
       "abxyz",
       "xy"
     ],
-    "id": "/^xyz/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/xyz$/",
@@ -90,9 +160,41 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^xyz/_writing",
+    "expression": "/^xyz/",
+    "positiveExamples": [
+      "xyz",
+      "xyzab"
+    ],
+    "negativeExamples": [
+      "abxyz",
+      "xy"
+    ],
+    "parents": [
+      "/^xyz/"
+    ],
+    "confusedWith": [
+      "/xyz$/",
+      "/^[^xyz]$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "^"
+    ],
+    "categories": [
+      "assertion"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/xyz$/",
     "expression": "/xyz$/",
     "positiveExamples": [
       "xyz",
@@ -102,9 +204,8 @@
       "xyzab",
       "xy"
     ],
-    "id": "/xyz$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^xyz/"
@@ -118,9 +219,40 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/xyz$/_writing",
+    "expression": "/xyz$/",
+    "positiveExamples": [
+      "xyz",
+      "abxyz"
+    ],
+    "negativeExamples": [
+      "xyzab",
+      "xy"
+    ],
+    "parents": [
+      "/xyz$/"
+    ],
+    "confusedWith": [
+      "/^xyz/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "$"
+    ],
+    "categories": [
+      "assertion"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^[xyz]$/",
     "expression": "/^[xyz]$/",
     "positiveExamples": [
       "x",
@@ -132,9 +264,8 @@
       "xy",
       ""
     ],
-    "id": "/^[xyz]$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^[^xyz]$/"
@@ -148,9 +279,42 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^[xyz]$/_writing",
+    "expression": "/^[xyz]$/",
+    "positiveExamples": [
+      "x",
+      "z"
+    ],
+    "negativeExamples": [
+      "a",
+      "b",
+      "xy",
+      ""
+    ],
+    "parents": [
+      "/^[xyz]$/"
+    ],
+    "confusedWith": [
+      "/^[^xyz]$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "[xyz]"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^[^xyz]$/",
     "expression": "/^[^xyz]$/",
     "positiveExamples": [
       "a",
@@ -163,9 +327,8 @@
       "xyz",
       ""
     ],
-    "id": "/^[^xyz]$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^[xyz]$/",
@@ -180,9 +343,44 @@
     ],
     "relevance": 2,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^[^xyz]$/_writing",
+    "expression": "/^[^xyz]$/",
+    "positiveExamples": [
+      "a",
+      "b"
+    ],
+    "negativeExamples": [
+      "x",
+      "z",
+      "ab",
+      "xyz",
+      ""
+    ],
+    "parents": [
+      "/^[^xyz]$/"
+    ],
+    "confusedWith": [
+      "/^[xyz]$/",
+      "/^xyz/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "[^xyz]"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^x|y$/",
     "expression": "/^x|y$/",
     "positiveExamples": [
       "x",
@@ -193,9 +391,8 @@
       "z",
       "yx"
     ],
-    "id": "/^x|y$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^(x|y)$/"
@@ -209,9 +406,41 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^x|y$/_writing",
+    "expression": "/^x|y$/",
+    "positiveExamples": [
+      "x",
+      "y",
+      "xy"
+    ],
+    "negativeExamples": [
+      "z",
+      "yx"
+    ],
+    "parents": [
+      "/^x|y$/"
+    ],
+    "confusedWith": [
+      "/^(x|y)$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^(x|y)$/",
     "expression": "/^(x|y)$/",
     "positiveExamples": [
       "x",
@@ -221,11 +450,10 @@
       "xy",
       "z"
     ],
-    "id": "/^(x|y)$/",
     "parents": [
-      "/^x|y$/",
-      "/^xy|z$/",
-      "/^x|y|z$/"
+      "/^x|y$/_writing",
+      "/^xy|z$/_writing",
+      "/^x|y|z$/_writing"
     ],
     "confusedWith": [
       "/^x|y$/"
@@ -240,9 +468,41 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^(x|y)$/_writing",
+    "expression": "/^(x|y)$/",
+    "positiveExamples": [
+      "x",
+      "y"
+    ],
+    "negativeExamples": [
+      "xy",
+      "z"
+    ],
+    "parents": [
+      "/^(x|y)$/"
+    ],
+    "confusedWith": [
+      "/^x|y$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "(x)",
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^x*$/",
     "expression": "/^x*$/",
     "positiveExamples": [
       "",
@@ -256,9 +516,8 @@
       "x+",
       "x?"
     ],
-    "id": "/^x*$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^x+$/"
@@ -272,9 +531,44 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^x*$/_writing",
+    "expression": "/^x*$/",
+    "positiveExamples": [
+      "",
+      "x",
+      "xx",
+      "xxxxxx"
+    ],
+    "negativeExamples": [
+      "y",
+      "x*",
+      "x+",
+      "x?"
+    ],
+    "parents": [
+      "/^x*$/"
+    ],
+    "confusedWith": [
+      "/^x+$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "x*"
+    ],
+    "categories": [
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^x+$/",
     "expression": "/^x+$/",
     "positiveExamples": [
       "x",
@@ -288,9 +582,8 @@
       "x*",
       "x?"
     ],
-    "id": "/^x+$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^x*$/"
@@ -304,9 +597,44 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^x+$/_writing",
+    "expression": "/^x+$/",
+    "positiveExamples": [
+      "x",
+      "xx",
+      "xxxxxx"
+    ],
+    "negativeExamples": [
+      "",
+      "y",
+      "x+",
+      "x*",
+      "x?"
+    ],
+    "parents": [
+      "/^x+$/"
+    ],
+    "confusedWith": [
+      "/^x*$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "x+"
+    ],
+    "categories": [
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^x?$/",
     "expression": "/^x?$/",
     "positiveExamples": [
       "x",
@@ -320,9 +648,8 @@
       "x+",
       "x*"
     ],
-    "id": "/^x?$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [],
     "equalTo": [],
@@ -334,9 +661,42 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^x?$/_writing",
+    "expression": "/^x?$/",
+    "positiveExamples": [
+      "x",
+      ""
+    ],
+    "negativeExamples": [
+      "xx",
+      "xxxxxx",
+      "y",
+      "x?",
+      "x+",
+      "x*"
+    ],
+    "parents": [
+      "/^x?$/"
+    ],
+    "confusedWith": [],
+    "equalTo": [],
+    "subjects": [
+      "x?"
+    ],
+    "categories": [
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^.$/",
     "expression": "/^.$/",
     "positiveExamples": [
       "x",
@@ -349,9 +709,8 @@
       "\n",
       "\r"
     ],
-    "id": "/^.$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^\\w$/"
@@ -365,9 +724,43 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^.$/_writing",
+    "expression": "/^.$/",
+    "positiveExamples": [
+      "x",
+      "1",
+      "\t",
+      " ",
+      "$"
+    ],
+    "negativeExamples": [
+      "\n",
+      "\r"
+    ],
+    "parents": [
+      "/^.$/"
+    ],
+    "confusedWith": [
+      "/^\\w$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "."
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^\\s$/",
     "expression": "/^\\s$/",
     "positiveExamples": [
       "\t",
@@ -378,9 +771,8 @@
       "1",
       "$"
     ],
-    "id": "/^\\s$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^\\S$/"
@@ -394,9 +786,41 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^\\s$/_writing",
+    "expression": "/^\\s$/",
+    "positiveExamples": [
+      "\t",
+      " "
+    ],
+    "negativeExamples": [
+      "x",
+      "1",
+      "$"
+    ],
+    "parents": [
+      "/^\\s$/"
+    ],
+    "confusedWith": [
+      "/^\\S$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "\\s"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^\\S$/",
     "expression": "/^\\S$/",
     "positiveExamples": [
       "x",
@@ -407,9 +831,8 @@
       "\t",
       " "
     ],
-    "id": "/^\\S$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^\\s$/"
@@ -423,9 +846,41 @@
     ],
     "relevance": 2,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^\\S$/_writing",
+    "expression": "/^\\S$/",
+    "positiveExamples": [
+      "x",
+      "1",
+      "$"
+    ],
+    "negativeExamples": [
+      "\t",
+      " "
+    ],
+    "parents": [
+      "/^\\S$/"
+    ],
+    "confusedWith": [
+      "/^\\s$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "\\S"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^\\w$/",
     "expression": "/^\\w$/",
     "positiveExamples": [
       "1",
@@ -439,9 +894,8 @@
       "\t",
       " "
     ],
-    "id": "/^\\w$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^\\W$/",
@@ -457,9 +911,46 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^\\w$/_writing",
+    "expression": "/^\\w$/",
+    "positiveExamples": [
+      "1",
+      "7",
+      "a",
+      "x",
+      "_"
+    ],
+    "negativeExamples": [
+      "$",
+      "\t",
+      " "
+    ],
+    "parents": [
+      "/^\\w$/"
+    ],
+    "confusedWith": [
+      "/^\\W$/",
+      "/^\\d$/",
+      "/^.$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "\\w"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^\\W$/",
     "expression": "/^\\W$/",
     "positiveExamples": [
       "$",
@@ -473,9 +964,8 @@
       "x",
       "_"
     ],
-    "id": "/^\\W$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^\\w$/"
@@ -489,9 +979,44 @@
     ],
     "relevance": 2,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^\\W$/_writing",
+    "expression": "/^\\W$/",
+    "positiveExamples": [
+      "$",
+      "\t",
+      " "
+    ],
+    "negativeExamples": [
+      "1",
+      "7",
+      "a",
+      "x",
+      "_"
+    ],
+    "parents": [
+      "/^\\W$/"
+    ],
+    "confusedWith": [
+      "/^\\w$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "\\W"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^\\d$/",
     "expression": "/^\\d$/",
     "positiveExamples": [
       "1",
@@ -503,9 +1028,8 @@
       "\t",
       " "
     ],
-    "id": "/^\\d$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^\\D$/",
@@ -522,9 +1046,45 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^\\d$/_writing",
+    "expression": "/^\\d$/",
+    "positiveExamples": [
+      "1",
+      "7"
+    ],
+    "negativeExamples": [
+      "x",
+      "$",
+      "\t",
+      " "
+    ],
+    "parents": [
+      "/^\\d$/"
+    ],
+    "confusedWith": [
+      "/^\\D$/",
+      "/^\\w$/"
+    ],
+    "equalTo": [
+      "/^[0-9]$/"
+    ],
+    "subjects": [
+      "\\d"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^\\D$/",
     "expression": "/^\\D$/",
     "positiveExamples": [
       "x",
@@ -536,9 +1096,8 @@
       "1",
       "7"
     ],
-    "id": "/^\\D$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^\\d$/"
@@ -552,9 +1111,42 @@
     ],
     "relevance": 2,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^\\D$/_writing",
+    "expression": "/^\\D$/",
+    "positiveExamples": [
+      "x",
+      "$",
+      "\t",
+      " "
+    ],
+    "negativeExamples": [
+      "1",
+      "7"
+    ],
+    "parents": [
+      "/^\\D$/"
+    ],
+    "confusedWith": [
+      "/^\\d$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "\\D"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^[0-9]$/",
     "expression": "/^[0-9]$/",
     "positiveExamples": [
       "1",
@@ -566,9 +1158,8 @@
       "\t",
       " "
     ],
-    "id": "/^[0-9]$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [],
     "equalTo": [
@@ -582,9 +1173,42 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^[0-9]$/_writing",
+    "expression": "/^[0-9]$/",
+    "positiveExamples": [
+      "1",
+      "7"
+    ],
+    "negativeExamples": [
+      "x",
+      "$",
+      "\t",
+      " "
+    ],
+    "parents": [
+      "/^[0-9]$/"
+    ],
+    "confusedWith": [],
+    "equalTo": [
+      "/^\\d$/"
+    ],
+    "subjects": [
+      "[x-z]"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^[xyz][^xyz]$/",
     "expression": "/^[xyz][^xyz]$/",
     "positiveExamples": [
       "xa",
@@ -601,10 +1225,9 @@
       "",
       "xab"
     ],
-    "id": "/^[xyz][^xyz]$/",
     "parents": [
-      "/^[xyz]$/",
-      "/^[^xyz]$/"
+      "/^[xyz]$/_writing",
+      "/^[^xyz]$/_writing"
     ],
     "confusedWith": [],
     "equalTo": [],
@@ -617,9 +1240,46 @@
     ],
     "relevance": 2,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^[xyz][^xyz]$/_writing",
+    "expression": "/^[xyz][^xyz]$/",
+    "positiveExamples": [
+      "xa",
+      "yb"
+    ],
+    "negativeExamples": [
+      "ax",
+      "xy",
+      "ab",
+      "by",
+      "yz",
+      "bc",
+      "x",
+      "",
+      "xab"
+    ],
+    "parents": [
+      "/^[xyz][^xyz]$/"
+    ],
+    "confusedWith": [],
+    "equalTo": [],
+    "subjects": [
+      "[xyz]",
+      "[^xyz]"
+    ],
+    "categories": [
+      "characterClass"
+    ],
+    "relevance": 2,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^[xyz]+$/",
     "expression": "/^[xyz]+$/",
     "positiveExamples": [
       "x",
@@ -630,10 +1290,9 @@
       "a",
       "xa"
     ],
-    "id": "/^[xyz]+$/",
     "parents": [
-      "/^[xyz]$/",
-      "/^x+$/"
+      "/^[xyz]$/_writing",
+      "/^x+$/_writing"
     ],
     "confusedWith": [
       "/^(xyz)+$/"
@@ -649,9 +1308,43 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^[xyz]+$/_writing",
+    "expression": "/^[xyz]+$/",
+    "positiveExamples": [
+      "x",
+      "xy",
+      "yx"
+    ],
+    "negativeExamples": [
+      "a",
+      "xa"
+    ],
+    "parents": [
+      "/^[xyz]+$/"
+    ],
+    "confusedWith": [
+      "/^(xyz)+$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "[xyz]",
+      "x+"
+    ],
+    "categories": [
+      "characterClass",
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^[xyz]+a$/",
     "expression": "/^[xyz]+a$/",
     "positiveExamples": [
       "xa",
@@ -664,10 +1357,9 @@
       "x",
       "xy"
     ],
-    "id": "/^[xyz]+a$/",
     "parents": [
-      "/^[xyz]$/",
-      "/^x+$/"
+      "/^[xyz]$/_writing",
+      "/^x+$/_writing"
     ],
     "confusedWith": [
       "/^([xyz]a)+$/"
@@ -683,9 +1375,45 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^[xyz]+a$/_writing",
+    "expression": "/^[xyz]+a$/",
+    "positiveExamples": [
+      "xa",
+      "xya",
+      "yxa"
+    ],
+    "negativeExamples": [
+      "a",
+      "ab",
+      "x",
+      "xy"
+    ],
+    "parents": [
+      "/^[xyz]+a$/"
+    ],
+    "confusedWith": [
+      "/^([xyz]a)+$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "[xyz]",
+      "x+"
+    ],
+    "categories": [
+      "characterClass",
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^([xyz]a)+$/",
     "expression": "/^([xyz]a)+$/",
     "positiveExamples": [
       "xa",
@@ -699,11 +1427,10 @@
       "axay",
       ""
     ],
-    "id": "/^([xyz]a)+$/",
     "parents": [
-      "/^[xyz]+$/",
-      "/^[xyz]+a$/",
-      "/^(xyz)+$/"
+      "/^[xyz]+$/_writing",
+      "/^[xyz]+a$/_writing",
+      "/^(xyz)+$/_writing"
     ],
     "confusedWith": [
       "/^[xyz]+a$/"
@@ -721,9 +1448,48 @@
     ],
     "relevance": 1,
     "complexity": 2,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^([xyz]a)+$/_writing",
+    "expression": "/^([xyz]a)+$/",
+    "positiveExamples": [
+      "xa",
+      "xaya"
+    ],
+    "negativeExamples": [
+      "x",
+      "a",
+      "xya",
+      "ax",
+      "axay",
+      ""
+    ],
+    "parents": [
+      "/^([xyz]a)+$/"
+    ],
+    "confusedWith": [
+      "/^[xyz]+a$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "(x)",
+      "[xyz]",
+      "x+"
+    ],
+    "categories": [
+      "groupsAndBackreferences",
+      "characterClass",
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 2,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^(xyz)+$/",
     "expression": "/^(xyz)+$/",
     "positiveExamples": [
       "xyz",
@@ -734,9 +1500,8 @@
       "xy",
       "xyzx"
     ],
-    "id": "/^(xyz)+$/",
     "parents": [
-      "/^x+$/"
+      "/^x+$/_writing"
     ],
     "confusedWith": [
       "/^[xyz]+$/"
@@ -752,9 +1517,43 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^(xyz)+$/_writing",
+    "expression": "/^(xyz)+$/",
+    "positiveExamples": [
+      "xyz",
+      "xyzxyz"
+    ],
+    "negativeExamples": [
+      "x",
+      "xy",
+      "xyzx"
+    ],
+    "parents": [
+      "/^(xyz)+$/"
+    ],
+    "confusedWith": [
+      "/^[xyz]+$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "(x)",
+      "x+"
+    ],
+    "categories": [
+      "groupsAndBackreferences",
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^xy|z$/",
     "expression": "/^xy|z$/",
     "positiveExamples": [
       "xy",
@@ -768,9 +1567,8 @@
       "yx",
       ""
     ],
-    "id": "/^xy|z$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^(xy|z)$/",
@@ -785,9 +1583,45 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^xy|z$/_writing",
+    "expression": "/^xy|z$/",
+    "positiveExamples": [
+      "xy",
+      "z",
+      "xyz",
+      "xz"
+    ],
+    "negativeExamples": [
+      "x",
+      "zx",
+      "yx",
+      ""
+    ],
+    "parents": [
+      "/^xy|z$/"
+    ],
+    "confusedWith": [
+      "/^(xy|z)$/",
+      "/^((xy)|z)$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^((xy)|z)$/",
     "expression": "/^((xy)|z)$/",
     "positiveExamples": [
       "xy",
@@ -801,11 +1635,10 @@
       "yx",
       ""
     ],
-    "id": "/^((xy)|z)$/",
     "parents": [
-      "/^x|y$/",
-      "/^xy|z$/",
-      "/^x|y|z$/"
+      "/^x|y$/_writing",
+      "/^xy|z$/_writing",
+      "/^x|y|z$/_writing"
     ],
     "confusedWith": [
       "/^xy|z$/"
@@ -822,9 +1655,47 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^((xy)|z)$/_writing",
+    "expression": "/^((xy)|z)$/",
+    "positiveExamples": [
+      "xy",
+      "z"
+    ],
+    "negativeExamples": [
+      "x",
+      "xyz",
+      "xz",
+      "zx",
+      "yx",
+      ""
+    ],
+    "parents": [
+      "/^((xy)|z)$/"
+    ],
+    "confusedWith": [
+      "/^xy|z$/"
+    ],
+    "equalTo": [
+      "/^(xy|z)$/"
+    ],
+    "subjects": [
+      "(x)",
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^(xy|z)$/",
     "expression": "/^(xy|z)$/",
     "positiveExamples": [
       "xy",
@@ -838,11 +1709,10 @@
       "zx",
       ""
     ],
-    "id": "/^(xy|z)$/",
     "parents": [
-      "/^x|y$/",
-      "/^xy|z$/",
-      "/^x|y|z$/"
+      "/^x|y$/_writing",
+      "/^xy|z$/_writing",
+      "/^x|y|z$/_writing"
     ],
     "confusedWith": [
       "/^xy|z$/"
@@ -859,9 +1729,47 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^(xy|z)$/_writing",
+    "expression": "/^(xy|z)$/",
+    "positiveExamples": [
+      "xy",
+      "z"
+    ],
+    "negativeExamples": [
+      "x",
+      "xyz",
+      "xz",
+      "yx",
+      "zx",
+      ""
+    ],
+    "parents": [
+      "/^(xy|z)$/"
+    ],
+    "confusedWith": [
+      "/^xy|z$/"
+    ],
+    "equalTo": [
+      "/^((xy)|z)$/"
+    ],
+    "subjects": [
+      "(x)",
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^x|y|z$/",
     "expression": "/^x|y|z$/",
     "positiveExamples": [
       "x",
@@ -873,9 +1781,8 @@
     "negativeExamples": [
       ""
     ],
-    "id": "/^x|y|z$/",
     "parents": [
-      "/^xyz$/"
+      "/^xyz$/_writing"
     ],
     "confusedWith": [
       "/^xyz$/"
@@ -889,9 +1796,42 @@
     ],
     "relevance": 1,
     "complexity": 1,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^x|y|z$/_writing",
+    "expression": "/^x|y|z$/",
+    "positiveExamples": [
+      "x",
+      "y",
+      "z",
+      "xyz",
+      "zyx"
+    ],
+    "negativeExamples": [
+      ""
+    ],
+    "parents": [
+      "/^x|y|z$/"
+    ],
+    "confusedWith": [
+      "/^xyz$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences"
+    ],
+    "relevance": 1,
+    "complexity": 1,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^((xy)|z)+$/",
     "expression": "/^((xy)|z)+$/",
     "positiveExamples": [
       "xy",
@@ -906,12 +1846,11 @@
       "xzy",
       "yxz"
     ],
-    "id": "/^((xy)|z)+$/",
     "parents": [
-      "/^(x|y)$/",
-      "/^(xyz)+$/",
-      "/^((xy)|z)$/",
-      "/^(xy|z)$/"
+      "/^(x|y)$/_writing",
+      "/^(xyz)+$/_writing",
+      "/^((xy)|z)$/_writing",
+      "/^(xy|z)$/_writing"
     ],
     "confusedWith": [
       "/^((xy)+|z+)$/"
@@ -928,9 +1867,48 @@
     ],
     "relevance": 1,
     "complexity": 2,
+    "scale": 1,
     "isIntroduction": false
   },
   {
+    "id": "/^((xy)|z)+$/_writing",
+    "expression": "/^((xy)|z)+$/",
+    "positiveExamples": [
+      "xy",
+      "z",
+      "xyz",
+      "xyxy",
+      "zxy",
+      "xyzxy"
+    ],
+    "negativeExamples": [
+      "xz",
+      "xzy",
+      "yxz"
+    ],
+    "parents": [
+      "/^((xy)|z)+$/"
+    ],
+    "confusedWith": [
+      "/^((xy)+|z+)$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "(x)",
+      "x|y",
+      "x+"
+    ],
+    "categories": [
+      "groupsAndBackreferences",
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 2,
+    "scale": 2,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^((xy)+|z+)$/",
     "expression": "/^((xy)+|z+)$/",
     "positiveExamples": [
       "xy",
@@ -944,12 +1922,11 @@
       "xyzz",
       ""
     ],
-    "id": "/^((xy)+|z+)$/",
     "parents": [
-      "/^(x|y)$/",
-      "/^(xyz)+$/",
-      "/^((xy)|z)$/",
-      "/^(xy|z)$/"
+      "/^(x|y)$/_writing",
+      "/^(xyz)+$/_writing",
+      "/^((xy)|z)$/_writing",
+      "/^(xy|z)$/_writing"
     ],
     "confusedWith": [
       "/^((xy)|z)+$/"
@@ -966,6 +1943,43 @@
     ],
     "relevance": 1,
     "complexity": 2,
+    "scale": 1,
+    "isIntroduction": false
+  },
+  {
+    "id": "/^((xy)+|z+)$/_writing",
+    "expression": "/^((xy)+|z+)$/",
+    "positiveExamples": [
+      "xy",
+      "z",
+      "xyxy",
+      "zz"
+    ],
+    "negativeExamples": [
+      "xyz",
+      "xyzxy",
+      "xyzz",
+      ""
+    ],
+    "parents": [
+      "/^((xy)+|z+)$/"
+    ],
+    "confusedWith": [
+      "/^((xy)|z)+$/"
+    ],
+    "equalTo": [],
+    "subjects": [
+      "(x)",
+      "x+",
+      "x|y"
+    ],
+    "categories": [
+      "groupsAndBackreferences",
+      "quantifier"
+    ],
+    "relevance": 1,
+    "complexity": 2,
+    "scale": 2,
     "isIntroduction": false
   },
   {

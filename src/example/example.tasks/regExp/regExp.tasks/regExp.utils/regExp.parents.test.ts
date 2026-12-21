@@ -29,7 +29,7 @@ describe('getParentExpressions', () => {
     const tasks = [digit, digits];
 
     expect(getParentExpressions(digit, tasks)).toEqual([]);
-    expect(getParentExpressions(digits, tasks)).toEqual([digit.expression]);
+    expect(getParentExpressions(digits, tasks)).toEqual([digit]);
   });
 
   it('does not treat tasks with identical subjects as parents of each other', () => {
@@ -47,7 +47,7 @@ describe('getParentExpressions', () => {
     const digits = task(/^\d+$/, ['\\d', 'x+']);
 
     expect(getParentExpressions(digits, [root, digit, digits])).toEqual([
-      digit.expression,
+      digit,
     ]);
   });
 
@@ -63,7 +63,7 @@ describe('getParentExpressions', () => {
     ]);
 
     expect(parents).toEqual(
-      expect.arrayContaining([digit.expression, word.expression]),
+      expect.arrayContaining([digit, word]),
     );
     expect(parents).toHaveLength(2);
   });
@@ -76,10 +76,8 @@ describe('getParentExpressions', () => {
     const tasks = [root, digit, digits, globalDigits];
 
     expect(getParentExpressions(root, tasks)).toEqual([]);
-    expect(getParentExpressions(digit, tasks)).toEqual([root.expression]);
-    expect(getParentExpressions(digits, tasks)).toEqual([digit.expression]);
-    expect(getParentExpressions(globalDigits, tasks)).toEqual([
-      digits.expression,
-    ]);
+    expect(getParentExpressions(digit, tasks)).toEqual([root]);
+    expect(getParentExpressions(digits, tasks)).toEqual([digit]);
+    expect(getParentExpressions(globalDigits, tasks)).toEqual([digits]);
   });
 });
