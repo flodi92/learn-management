@@ -1,3 +1,4 @@
+import { getIntroductionsOfSubjects } from '../learnScheduler/learnScheduler.utils/getIntroductionsOfSubjects';
 import { Result, TaskDescription } from '../model';
 
 export abstract class TaskPresenter<TD extends TaskDescription> {
@@ -89,6 +90,17 @@ export abstract class TaskPresenter<TD extends TaskDescription> {
 
   public get onFinished() {
     return this._onFinished;
+  }
+
+  protected get introductionsOfCurrentTaskDescription() {
+    if (this.isCurrentTaskDescriptionAnsweredCorrectly()) return [];
+
+    return (
+      getIntroductionsOfSubjects(
+        this.currentTaskDescription?.subjects ?? [],
+        this.allTaskDescriptions,
+      ) ?? []
+    );
   }
 
   protected abstract isCurrentTaskDescriptionAnsweredCorrectly(): boolean;

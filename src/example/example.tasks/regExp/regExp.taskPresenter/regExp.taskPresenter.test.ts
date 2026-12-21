@@ -6,12 +6,16 @@ import {
 } from '../regExp.tasks/regExp.model';
 import { RegExpTaskPresenter } from './regExp.taskPresenter';
 
-const createIntroduction = (id: string): RegExpIntroductionTaskDescription => ({
+const createIntroduction = (
+  id: string,
+  subjects: string[] = [],
+): RegExpIntroductionTaskDescription => ({
   id,
   isIntroduction: true,
   expression: id,
   description: `description of ${id}`,
   explanation: `examples of ${id}`,
+  subjects,
 });
 
 const normal: RegExpNormalTaskDescription = {
@@ -128,5 +132,67 @@ describe('RegExpTaskPresenter', () => {
       'Please first classify all examples as positive or negative',
     ]);
     expect(results).toEqual([{ id: 'a', correctness: 1 }]);
+  });
+
+  it('shows matching introductions after an incorrect answer before continuing', () => {
+    const introduction = createIntroduction('subject_a', ['subject_a']);
+    const firstNormal = {
+      ...normal,
+      id: String(/^x$/),
+      expression: /^x$/,
+      positiveExamples: ['x'],
+      negativeExamples: ['y'],
+      subjects: ['subject_a'],
+    };
+    const secondNormal = {
+      ...normal,
+      id: String(/^z$/),
+      expression: /^z$/,
+      positiveExamples: ['z'],
+      negativeExamples: ['x'],
+    };
+
+    const presenter = new RegExpTaskPresenter([
+      introduction,
+      firstNormal,
+      secondNormal,
+    ]);
+
+    presenter.start([firstNormal, secondNormal]);
+
+    output.length = 0;
+    pressKey('p', 'p');
+    pressKey('p', 'p');
+
+    output.length = 0;
+    pressKey('return');
+
+    expect(output).toContain(chalk.red('Some answers were wrong.'));
+    expect(output).toContain(
+      chalk.dim('Press Enter to see the introductions again.'),
+    );
+
+    output.length = 0;
+    pressKey('return');
+
+    expect(output).toContain(
+      chalk.bold('TaskDescription 1/2: ') + chalk.cyan('/^x$/'),
+    );
+    expect(output).toContain(
+      chalk.bold('TaskDescription 1/2: ') + chalk.cyan('subject_a'),
+    );
+    expect(output).toContain(
+      chalk.dim('Press enter once you have understood to continue.'),
+    );
+    expect(output).toContain('description of subject_a');
+    expect(output).toContain('examples of subject_a');
+    expect(output.at(-1)).toBe(chalk.dim('Press Enter to continue.'));
+
+    output.length = 0;
+    pressKey('return');
+
+    expect(output[0]).toBe(
+      chalk.bold('TaskDescription 2/2: ') + chalk.cyan('/^z$/'),
+    );
   });
 });

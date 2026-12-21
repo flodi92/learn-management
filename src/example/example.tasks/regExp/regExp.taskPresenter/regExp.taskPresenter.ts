@@ -20,6 +20,7 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
   private confusions: Confusion[] = [];
   private cursor = 0;
   private checked = false;
+  private showingIntroductionsOfCurrentTaskDescription = false;
 
   start(taskDescriptions: RegExpTaskDescription[]) {
     super.start(taskDescriptions);
@@ -37,6 +38,7 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
     this.confusions = [];
     this.cursor = 0;
     this.checked = false;
+    this.showingIntroductionsOfCurrentTaskDescription = false;
   }
 
   protected render() {
@@ -95,6 +97,7 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
     console.log();
     if (this.checked) {
       const allCorrect = this.examples.every(isAnsweredCorrectly);
+      const introductions = this.currentTaskDescriptionIntroductions;
       console.log(
         allCorrect
           ? chalk.green('All correct.')
@@ -105,8 +108,34 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
           chalk.yellow(getConfusionMessage(taskDescription, confusion)),
         ),
       );
+
+      if (
+        !allCorrect &&
+        introductions.length > 0 &&
+        !this.showingIntroductionsOfCurrentTaskDescription
+      ) {
+        console.log(chalk.dim('Press Enter to see the introductions again.'));
+        return;
+      }
+
+      if (this.showingIntroductionsOfCurrentTaskDescription) {
+        introductions.forEach((introduction) => {
+          console.log();
+          this.renderIntroduction(introduction);
+        });
+      }
+
       console.log(chalk.dim('Press Enter to continue.'));
     }
+  }
+
+  private get currentTaskDescriptionIntroductions() {
+    return this.introductionsOfCurrentTaskDescription.filter(
+      (
+        taskDescription,
+      ): taskDescription is RegExpIntroductionTaskDescription =>
+        taskDescription.isIntroduction === true,
+    );
   }
 
   private listen() {
@@ -184,6 +213,14 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
         this.render();
         this.updateSummary();
       } else {
+        if (
+          !this.showingIntroductionsOfCurrentTaskDescription &&
+          this.currentTaskDescriptionIntroductions.length > 0
+        ) {
+          this.showingIntroductionsOfCurrentTaskDescription = true;
+          this.render();
+          return;
+        }
         this.nextTaskDescription();
         return;
       }
