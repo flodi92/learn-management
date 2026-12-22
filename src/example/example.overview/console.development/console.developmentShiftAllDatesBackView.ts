@@ -12,7 +12,7 @@ export const developmentShiftAllDatesBackView = async (
   readline: Pick<Interface, 'question'>,
   actions: DevelopmentActions,
 ) => {
-  console.clear();
+  clear();
   console.log(developmentShiftAllDatesBackQuestion);
   console.log(helpColor(developmentTimespanHelp));
 
@@ -28,3 +28,5 @@ export const developmentShiftAllDatesBackView = async (
     console.log(developmentInvalidTimespanMessage);
   }
 };
+
+const clear = () => process.stdout.write('\x1Bc');

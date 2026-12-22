@@ -51,7 +51,7 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
   }
 
   protected render() {
-    console.clear();
+    this.clear();
     const taskDescription = this.currentTaskDescription;
     if (taskDescription.isIntroduction) {
       this.renderIntroduction(taskDescription);
@@ -477,8 +477,12 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
     );
   }
 
+  private clear() {
+    process.stdout.write('\x1Bc');
+  }
+
   protected finish() {
-    console.clear();
+    this.clear();
     console.log(chalk.bold('Summary'));
     console.log(chalk.green(`Correct: ${this.summary.correct}`));
     console.log(chalk.red(`Incorrect: ${this.summary.incorrect}`));

@@ -185,7 +185,7 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
   }
 
   protected render() {
-    console.clear();
+    this.clear();
     if (this.showFullHelp) {
       console.log(helpColor('↑/↓: move the focus'));
       console.log(
@@ -422,6 +422,9 @@ export class ConsoleDisplayStatistics<Statistics extends object> {
         this.render();
         break;
     }
+  }
+  private clear() {
+    process.stdout.write('\x1Bc');
   }
 }
 
