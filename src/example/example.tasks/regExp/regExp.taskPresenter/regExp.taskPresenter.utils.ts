@@ -5,7 +5,10 @@ import {
   emptyStringName,
   specialCharacterNames,
 } from './regExp.taskPresenter.constants';
-import { RegExpNormalTaskDescription } from '../regExp.tasks/regExp.model';
+import {
+  RegExpNormalTaskDescription,
+  RegExpTaskDescription,
+} from '../regExp.tasks/regExp.model';
 import {
   Confusion,
   DetermineConfusionsProps,
@@ -29,6 +32,15 @@ export const getExampleAlternative = (value: string) => {
 export const isAnsweredCorrectly = (example: Example) =>
   (example.answer === 'positive') === example.isPositive;
 
+const findNormalTaskDescription = (
+  id: string,
+  allTaskDescriptions: RegExpTaskDescription[],
+) =>
+  allTaskDescriptions.find(
+    (candidate): candidate is RegExpNormalTaskDescription =>
+      candidate.id === id && !candidate.isIntroduction,
+  );
+
 export const determineConfusions = ({
   taskDescription,
   examples,
@@ -38,13 +50,11 @@ export const determineConfusions = ({
     (example) => !isAnsweredCorrectly(example),
   );
   return taskDescription.confusedWith.flatMap((id): Confusion[] => {
-    const linkedTaskDescription = allTaskDescriptions.find(
-      (candidate) => candidate.id === id,
+    const linkedTaskDescription = findNormalTaskDescription(
+      id,
+      allTaskDescriptions,
     );
-    if (
-      linkedTaskDescription === undefined ||
-      linkedTaskDescription.isIntroduction
-    ) {
+    if (linkedTaskDescription === undefined) {
       return [];
     }
     const example = incorrectExamples.find(({ text, isPositive }) =>
@@ -55,6 +65,24 @@ export const determineConfusions = ({
     );
     return example === undefined ? [] : [{ example, linkedTaskDescription }];
   });
+};
+
+export const determineWritingConfusions = ({
+  taskDescription,
+  examples,
+  allTaskDescriptions,
+  providedRegExp,
+}: DetermineConfusionsProps & { providedRegExp: RegExp }): Confusion[] => {
+  const id = String(providedRegExp);
+  const linkedTaskDescription = taskDescription.confusedWith.includes(id)
+    ? findNormalTaskDescription(id, allTaskDescriptions)
+    : undefined;
+  if (linkedTaskDescription === undefined) {
+    return [];
+  }
+  return examples
+    .filter((example) => !isAnsweredCorrectly(example))
+    .map((example) => ({ example, linkedTaskDescription }));
 };
 
 export const getConfusionMessage = (

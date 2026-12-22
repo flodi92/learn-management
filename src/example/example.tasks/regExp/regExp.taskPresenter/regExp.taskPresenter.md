@@ -27,7 +27,7 @@ The user types a regular expression between prefilled starting and ending `/`. I
 - negative examples that do not match are green
 - negative examples that match are red
 
-Then the presenter reports correctness:
+Then the presenter reports correctness and, if a confusion is detected, lists the differing examples (see below):
 
 ```text
 TaskDescription 1/12:
@@ -53,7 +53,29 @@ That is not correct. The correct answer is /^xyz$/.
 Press Enter to see the introductions again.
 ```
 
-For `Writing`, `wasConfusedWith` is not tracked.
+### Confusions
+
+A confusion is detected when the entered regular expression is equal to one of the ids in `confusedWith` of the current task description (an id is the expression as string, e.g. `/xyz$/`, so flags must match too). Its id is reported as `wasConfusedWith`.
+
+Every example of the current task description that the entered expression classifies differently, i.e. every example shown in red, is listed with one message each, in the same format as in `Selection` mode (`determineWritingConfusions` / `getConfusionMessage`):
+
+```text
+TaskDescription 1/12:
+positive: 1
+negative: x, <empty string>
+
+Which RegExp accepts all positive and rejects all negative examples?
+/^\D$/
+
+positive: 1
+negative: x
+negative: <empty string>
+
+That is not correct. The correct answer is /^\d$/.
+1 is positive for /^\d$/ but negative for /^\D$/
+x is negative for /^\d$/ but positive for /^\D$/
+Press Enter to continue.
+```
 
 ## Introductions
 

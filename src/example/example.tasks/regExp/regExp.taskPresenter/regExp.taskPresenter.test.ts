@@ -233,14 +233,14 @@ describe('RegExpTaskPresenter', () => {
       expect(results).toEqual([{ id: String(/^xyz$/), correctness: 1 }]);
     });
 
-    it('shows an incorrect message and does not track confusions', () => {
+    it('lists all differing examples and tracks the confusion', () => {
       const introduction = createIntroduction('subject_a', ['subject_a']);
       const writingTaskDescription: RegExpNormalTaskDescription = {
         ...normal,
         id: String(/^xyz$/),
         expression: /^xyz$/,
         positiveExamples: ['xyz'],
-        negativeExamples: ['abxyz', 'XYZ', 'x', 'xy'],
+        negativeExamples: ['abxyz', 'XYZ', 'x', 'xy', 'cxyz'],
         confusedWith: [String(/xyz$/)],
         subjects: ['subject_a'],
         scale: RegExpScale.Writing,
@@ -273,7 +273,42 @@ describe('RegExpTaskPresenter', () => {
       expect(output).toContain(
         chalk.dim('Press Enter to see the introductions again.'),
       );
-      expect(results).toEqual([{ id: String(/^xyz$/), correctness: 0 }]);
+      expect(output).toEqual(
+        expect.arrayContaining(
+          ['abxyz', 'cxyz'].map((example) =>
+            chalk.yellow(
+              `${example} is negative for /^xyz$/ but positive for /xyz$/`,
+            ),
+          ),
+        ),
+      );
+      expect(results).toEqual([
+        {
+          id: String(/^xyz$/),
+          correctness: 0,
+          wasConfusedWith: [String(/xyz$/)],
+        },
+      ]);
+    });
+
+    it('does not track a confusion for a wrong answer outside of confusedWith', () => {
+      const writingTaskDescription: RegExpNormalTaskDescription = {
+        ...normal,
+        confusedWith: [String(/y/)],
+        scale: RegExpScale.Writing,
+      };
+      const presenter = new RegExpTaskPresenter([
+        writingTaskDescription,
+        { ...normal, id: String(/y/), expression: /y/ },
+      ]);
+      const results: Result[] = [];
+      presenter.onAnswered = (result) => results.push(result);
+
+      presenter.start([writingTaskDescription]);
+      typeText('z');
+      pressKey('return');
+
+      expect(results).toEqual([{ id: String(/^x$/), correctness: 0 }]);
     });
 
     it('supports left/right cursor movement and insertion in the middle', () => {

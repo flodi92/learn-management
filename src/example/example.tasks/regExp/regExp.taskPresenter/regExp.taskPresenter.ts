@@ -1,4 +1,5 @@
 import chalk from 'chalk';
+import { uniq } from 'lodash';
 import readline from 'node:readline';
 import { TaskPresenter } from '../../../../userInterface/taskPresenter';
 import {
@@ -12,6 +13,7 @@ import {
   buildAllExamples,
   buildExamples,
   determineConfusions,
+  determineWritingConfusions,
   getConfusionMessage,
   isAnsweredCorrectly,
 } from './regExp.taskPresenter.utils';
@@ -123,11 +125,7 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
           ? chalk.green('All correct.')
           : chalk.red('Some answers were wrong.'),
       );
-      this.confusions.forEach((confusion) =>
-        console.log(
-          chalk.yellow(getConfusionMessage(taskDescription, confusion)),
-        ),
-      );
+      this.renderConfusions(taskDescription);
 
       if (
         !allCorrect &&
@@ -147,6 +145,14 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
 
       console.log(chalk.dim('Press Enter to continue.'));
     }
+  }
+
+  private renderConfusions(taskDescription: RegExpNormalTaskDescription) {
+    this.confusions.forEach((confusion) =>
+      console.log(
+        chalk.yellow(getConfusionMessage(taskDescription, confusion)),
+      ),
+    );
   }
 
   private renderWriting(taskDescription: RegExpNormalTaskDescription) {
@@ -190,18 +196,14 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
     }
 
     if (this.checked) {
-      const allCorrect = this.examples.every((example) =>
-        this.isWritingAnswerCorrect(example),
-      );
+      const allCorrect = this.examples.every(isAnsweredCorrectly);
       const introductions = this.currentTaskDescriptionIntroductions;
 
       console.log();
       this.examples.forEach((example) => {
         const line = `${example.isPositive ? 'positive' : 'negative'}: ${example.alternative}`;
         console.log(
-          this.isWritingAnswerCorrect(example)
-            ? chalk.green(line)
-            : chalk.red(line),
+          isAnsweredCorrectly(example) ? chalk.green(line) : chalk.red(line),
         );
       });
 
@@ -213,6 +215,7 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
               `That is not correct. The correct answer is ${taskDescription.expression}.`,
             ),
       );
+      this.renderConfusions(taskDescription);
 
       if (
         !allCorrect &&
@@ -386,6 +389,13 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
 
         this.checked = true;
         this.applyProvidedRegExp(providedRegExp);
+        this.confusions = determineWritingConfusions({
+          taskDescription: this
+            .currentTaskDescription as RegExpNormalTaskDescription,
+          examples: this.examples,
+          allTaskDescriptions: this.allTaskDescriptions,
+          providedRegExp,
+        });
         this.render();
         this.updateSummary();
       } else {
@@ -435,17 +445,10 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
   private applyProvidedRegExp(providedRegExp: RegExp) {
     this.examples.forEach((example) => {
       providedRegExp.lastIndex = 0;
-      example.matchesProvidedRegExp = providedRegExp.test(example.text);
+      example.answer = providedRegExp.test(example.text)
+        ? 'positive'
+        : 'negative';
     });
-  }
-
-  private isWritingAnswerCorrect(example: Example) {
-    if (example.matchesProvidedRegExp === undefined) {
-      return false;
-    }
-    return example.isPositive
-      ? example.matchesProvidedRegExp
-      : !example.matchesProvidedRegExp;
   }
 
   private showIntroductionsAgainOrContinue() {
@@ -466,14 +469,14 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
       return true;
     }
 
-    return this.currentTaskDescription.scale === RegExpScale.Writing
-      ? this.examples.every((example) => this.isWritingAnswerCorrect(example))
-      : this.examples.every(isAnsweredCorrectly);
+    return this.examples.every(isAnsweredCorrectly);
   }
 
   protected currentTaskDescriptionWasConfusedWith() {
-    return this.confusions.map(
-      ({ linkedTaskDescription }) => linkedTaskDescription.id,
+    return uniq(
+      this.confusions.map(
+        ({ linkedTaskDescription }) => linkedTaskDescription.id,
+      ),
     );
   }
 
