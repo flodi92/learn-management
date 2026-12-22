@@ -10,31 +10,36 @@ After checking, correctly classified examples are green, incorrectly classified 
 
 ## Normal task descriptions: `Writing`
 
-In `Writing` mode, the presenter does not show the task expression in the header. Instead, it shows **all** positive and **all** negative examples and asks for a regular expression:
+In `Writing` mode, the presenter does not show the task expression in the header. Instead, it asks for a regular expression and shows **all** positive and **all** negative examples:
 
 ```text
 TaskDescription 1/12:
+Which RegExp accepts all positive and rejects all negative examples?
+
 positive: xyz
 negative: abxyz, XYZ, x, xy
 
-Which RegExp accepts all positive and rejects all negative examples?
+//
 ```
 
-The user types a regular expression between prefilled starting and ending `/`. In writing mode, **←/→** moves the input cursor within the pattern, **Backspace/Delete** remove characters around that cursor, and typing inserts at the cursor position. Press **Enter** to check; the entered expression is applied to every example:
+The user types a regular expression between prefilled starting and ending `/`. In writing mode, **←/→** moves the input cursor within the pattern, **Backspace/Delete** remove characters around that cursor, and typing inserts at the cursor position. Press **Enter** to check; the entered expression is applied to every example. The examples are not listed a second time. Instead, they are colored within the `positive:` and `negative:` lines:
 
-- positive examples that match are green
-- positive examples that do not match are red
-- negative examples that do not match are green
-- negative examples that match are red
+- positive examples that match are green (true positive)
+- positive examples that do not match are red (false negative)
+- negative examples that do not match are green (true negative)
+- negative examples that match are red (false positive)
+
+The comma following an example has the same color as that example. Placeholders such as `<empty string>` take this color too. All other colors are unaffected.
 
 Then the presenter reports correctness and, if a confusion is detected, lists the differing examples (see below):
 
 ```text
 TaskDescription 1/12:
+Which RegExp accepts all positive and rejects all negative examples?
+
 positive: xyz
 negative: abxyz, XYZ, x, xy
 
-Which RegExp accepts all positive and rejects all negative examples?
 /^xyz$/
 
 That is correct.
@@ -43,10 +48,11 @@ Press Enter to continue.
 
 ```text
 TaskDescription 1/12:
+Which RegExp accepts all positive and rejects all negative examples?
+
 positive: xyz
 negative: abxyz, XYZ, x, xy
 
-Which RegExp accepts all positive and rejects all negative examples?
 /xyz$/
 
 That is not correct. The correct answer is /^xyz$/.
@@ -61,15 +67,12 @@ Every example of the current task description that the entered expression classi
 
 ```text
 TaskDescription 1/12:
+Which RegExp accepts all positive and rejects all negative examples?
+
 positive: 1
 negative: x, <empty string>
 
-Which RegExp accepts all positive and rejects all negative examples?
 /^\D$/
-
-positive: 1
-negative: x
-negative: <empty string>
 
 That is not correct. The correct answer is /^\d$/.
 1 is positive for /^\d$/ but negative for /^\D$/

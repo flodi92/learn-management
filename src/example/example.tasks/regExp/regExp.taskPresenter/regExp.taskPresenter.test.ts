@@ -233,6 +233,29 @@ describe('RegExpTaskPresenter', () => {
       expect(results).toEqual([{ id: String(/^xyz$/), correctness: 1 }]);
     });
 
+    it('colors the examples and their commas after checking', () => {
+      const level = chalk.level;
+      chalk.level = 1;
+      const writingTaskDescription: RegExpNormalTaskDescription = {
+        ...normal,
+        positiveExamples: ['x'],
+        negativeExamples: ['ax', '', 'y'],
+        scale: RegExpScale.Writing,
+      };
+      const presenter = new RegExpTaskPresenter([writingTaskDescription]);
+
+      presenter.start([writingTaskDescription]);
+      typeText('x*$');
+      output.length = 0;
+      pressKey('return');
+
+      expect(output).toContain(`positive: ${chalk.green('x')}`);
+      expect(output).toContain(
+        `negative: ${chalk.red('ax,')} ${chalk.red('<empty string>,')} ${chalk.red('y')}`,
+      );
+      chalk.level = level;
+    });
+
     it('lists all differing examples and tracks the confusion', () => {
       const introduction = createIntroduction('subject_a', ['subject_a']);
       const writingTaskDescription: RegExpNormalTaskDescription = {

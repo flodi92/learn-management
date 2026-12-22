@@ -1,6 +1,7 @@
 import chalk from 'chalk';
 import { uniq } from 'lodash';
 import readline from 'node:readline';
+import { stripVTControlCharacters } from 'node:util';
 import { TaskPresenter } from '../../../../userInterface/taskPresenter';
 import {
   RegExpIntroductionTaskDescription,
@@ -158,23 +159,15 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
   private renderWriting(taskDescription: RegExpNormalTaskDescription) {
     this.renderHeader();
 
-    const positives = this.examples
-      .filter((example) => example.isPositive)
-      .map((example) => example.alternative)
-      .join(', ');
-    const negatives = this.examples
-      .filter((example) => !example.isPositive)
-      .map((example) => example.alternative)
-      .join(', ');
-
-    console.log(`positive: ${positives}`);
-    console.log(`negative: ${negatives}`);
-    console.log();
     console.log(
       chalk.gray.italic(
         'Which RegExp accepts all positive and rejects all negative examples?',
       ),
     );
+    console.log();
+    console.log(`positive: ${this.formatWritingExamples(true)}`);
+    console.log(`negative: ${this.formatWritingExamples(false)}`);
+    console.log();
 
     const providedRegExpDisplay = `/${this.providedRegExpInput}/`;
 
@@ -198,14 +191,6 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
     if (this.checked) {
       const allCorrect = this.examples.every(isAnsweredCorrectly);
       const introductions = this.currentTaskDescriptionIntroductions;
-
-      console.log();
-      this.examples.forEach((example) => {
-        const line = `${example.isPositive ? 'positive' : 'negative'}: ${example.alternative}`;
-        console.log(
-          isAnsweredCorrectly(example) ? chalk.green(line) : chalk.red(line),
-        );
-      });
 
       console.log();
       console.log(
@@ -235,6 +220,22 @@ export class RegExpTaskPresenter extends TaskPresenter<RegExpTaskDescription> {
 
       console.log(chalk.dim('Press Enter to continue.'));
     }
+  }
+
+  private formatWritingExamples(isPositive: boolean) {
+    return this.examples
+      .filter((example) => example.isPositive === isPositive)
+      .map((example, idx, examples) => {
+        const separator = idx < examples.length - 1 ? ',' : '';
+        const text = `${example.alternative}${separator}`;
+        if (!this.checked) {
+          return text;
+        }
+        const color = isAnsweredCorrectly(example) ? chalk.green : chalk.red;
+        // Placeholders such as <empty string> would otherwise hide the result.
+        return color(stripVTControlCharacters(text));
+      })
+      .join(' ');
   }
 
   private get currentTaskDescriptionIntroductions() {
