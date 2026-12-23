@@ -8,8 +8,8 @@ export const prioritizeLearningStates: SchedulingRule = {
     const learningStateValues: Record<LearningState, number> = {
       learningForRepeat: 3,
       forRepeat: 3,
-      learning: 2,
-      notLearned: 1,
+      notLearned: 2,
+      learning: 1,
       learned: 0,
     };
     return (a, b): number =>

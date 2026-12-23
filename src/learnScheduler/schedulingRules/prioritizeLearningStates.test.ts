@@ -14,14 +14,14 @@ describe('prioritize.sortingFunctionCreators', () => {
         .toSorted(prioritizeLearningStatesSorting({} as Priorization))
         .map((task) => task.id);
 
-    it('sorts learning before notLearned before learned', () => {
+    it('sorts notLearned before learning before learned', () => {
       const tasks = [
         createTaskDescription('learning1', 'learning'),
         createTaskDescription('notLearned1', 'notLearned'),
         createTaskDescription('learned1', 'learned'),
       ];
 
-      expect(sortIds(tasks)).toEqual(['learning1', 'notLearned1', 'learned1']);
+      expect(sortIds(tasks)).toEqual(['notLearned1', 'learning1', 'learned1']);
     });
 
     it('sorts a mixed array with all learning states', () => {
@@ -36,9 +36,9 @@ describe('prioritize.sortingFunctionCreators', () => {
 
       expect(sortIds(tasks)).toEqual([
         'forRepeat1',
-        'learning1',
         'notLearned1',
         'notLearned2',
+        'learning1',
         'learned1',
         'learned2',
       ]);
