@@ -173,6 +173,17 @@ describe('formatStatistics', () => {
     expect(formatStatistics(untrained, true)).toMatch(/ never trained$/);
   });
 
+  it('shows in how many days aggregated statistics are predicted to be learned', () => {
+    const predicted = {
+      ...aggregated,
+      learnedIn: convertDayToTimestamp(30),
+    };
+    expect(formatStatistics(predicted, false)).toMatch(/ 19d in 30d$/);
+    expect(formatStatistics(predicted, true)).toMatch(
+      / 19 days before, learned in 30 days$/,
+    );
+  });
+
   it.each([
     ['implicitNoSelection', '   ', false],
     ['implicitSelection', '[*]', false],

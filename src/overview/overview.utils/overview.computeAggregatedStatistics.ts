@@ -95,6 +95,9 @@ export const computeAggregatedStatistics = (
       selected,
       groupSelection,
     ),
+    learnedIn: statisticsItems.every((item) => item !== undefined)
+      ? Math.max(...statisticsItems.map((item) => item.learnedIn!))
+      : undefined,
     learningState: determineAggregatedLearningState(learningStatesCounts),
     ...learningStatesCounts,
   };

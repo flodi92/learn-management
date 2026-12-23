@@ -109,6 +109,16 @@ const formatSelectedOfTotal = (selected: number, total: number): string =>
     ? String(total)
     : `${selectedColor(String(selected))}/${total}`;
 
+const formatLearnedIn = (
+  learnedIn: number | undefined,
+  isFocused: boolean,
+): string | undefined => {
+  if (learnedIn === undefined) return undefined;
+  return isFocused
+    ? `learned in ${convertMillisecondsToHumanReadable(learnedIn)}`
+    : `in ${convertMillisecondsToShortHumanReadable(learnedIn)}`;
+};
+
 const formatAggregatedStatistics = (
   statistics: OverviewAggregatedStatisticsItem,
   isFocused: boolean,
@@ -144,9 +154,13 @@ const formatAggregatedStatistics = (
         : convertMillisecondsToShortHumanReadable(
             statistics.lastRepetitionBefore,
           );
-  const formatted = [countsText, sumText, lastRepetition]
+  const timing = [
+    lastRepetition,
+    formatLearnedIn(statistics.learnedIn, isFocused),
+  ]
     .filter(Boolean)
-    .join(' ');
+    .join(isFocused ? ', ' : ' ');
+  const formatted = [countsText, sumText, timing].filter(Boolean).join(' ');
   return `${formatSelectionState(statistics.selectionState, isFocused)} ${formatted}`;
 };
 
@@ -165,16 +179,12 @@ const formatTaskDescriptionStatistics = (
     const lastRepetitionText = Number.isFinite(statistics.lastRepetitionBefore)
       ? convertMillisecondsToShortHumanReadable(statistics.lastRepetitionBefore)
       : undefined;
-    const learnedInText =
-      statistics.learnedIn === undefined
-        ? undefined
-        : `in ${convertMillisecondsToShortHumanReadable(statistics.learnedIn)}`;
     return [
       color(mastery),
       `${statistics.numberOfRepetitions}x`,
       lastRepetitionText,
       halfTimeDaysText,
-      learnedInText,
+      formatLearnedIn(statistics.learnedIn, isFocused),
     ]
       .filter(Boolean)
       .join(' ');
@@ -188,10 +198,7 @@ const formatTaskDescriptionStatistics = (
       ? undefined
       : `half time: ${halfTimeDays} ${halfTimeDays === 1 ? 'day' : 'days'}`;
 
-  const learnedInText =
-    statistics.learnedIn === undefined
-      ? undefined
-      : `learned in ${convertMillisecondsToHumanReadable(statistics.learnedIn)}`;
+  const learnedInText = formatLearnedIn(statistics.learnedIn, isFocused);
 
   const repetitions = Number.isFinite(statistics.lastRepetitionBefore)
     ? `${statistics.numberOfRepetitions}x ${convertMillisecondsToHumanReadable(statistics.lastRepetitionBefore)} before`

@@ -46,6 +46,7 @@ export type OverviewAggregatedStatisticsItem = {
   selectedByLearningState: Record<LearningState, number>;
   globalStatistics?: EvaluationValues;
   selectionState: SelectionState;
+  learnedIn?: number;
   learningState: LearningState;
 } & Record<LearningState, number>;
 

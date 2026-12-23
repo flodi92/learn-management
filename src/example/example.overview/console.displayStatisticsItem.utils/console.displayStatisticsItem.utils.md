@@ -54,6 +54,13 @@ colon colored by `getStatisticsColor`.
   in `console.constants.ts`) is shown instead in the focused form and in short
   form it is not displayed. The state names are omitted in the short form.
   There is no separator before the last repetition other than a space.
+- If `learnedIn` is defined, it follows the last repetition: as
+  `in ${convertMillisecondsToShortHumanReadable(learnedIn)}` after a space in
+  the short form, and as
+  `learned in ${convertMillisecondsToHumanReadable(learnedIn)}` after a comma
+  in the focused form. The `learnedIn` of aggregated statistics is the maximum
+  of all taskDescriptions that are not learned. It is `undefined` if all are
+  learned or if one of the others has no `learnedIn`.
 - In the focused form, every value is preceded by its learning state in
   separate words, for example `not learned: 1/153`, and every
   value, including the last one before the sum, is followed by a comma in the
