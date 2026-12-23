@@ -9,10 +9,12 @@ import { noIntroductionByRegularScheduling } from './noIntroductionByRegularSche
 import { prioritizeByComplexity } from './prioritizeByComplexity';
 import { prioritizeByRelevance } from './prioritizeByRelevance';
 import { prioritizeLearningStates } from './prioritizeLearningStates';
+import { sameTaskDescriptionOfHigherScaleOnDifferentSession } from './sameTaskDescriptionOfHigherScaleOnDifferentSession';
 
 export const schedulingRules: SchedulingRule[] = [
   noIntroductionByRegularScheduling,
   injectIntroductionsForNewSubjects,
+  sameTaskDescriptionOfHigherScaleOnDifferentSession,
   learnChildrenAfterParents,
   prioritizeLearningStates,
   prioritizeByRelevance,

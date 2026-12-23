@@ -4,7 +4,10 @@ import { SchedulingRule } from '../learnScheduler.model';
 
 export const learnChildrenAfterParents: SchedulingRule = {
   id: 'learnChildrenAfterParents',
-  hasLessPriorityThan: ['noIntroductionByRegularScheduling'],
+  hasLessPriorityThan: [
+    'noIntroductionByRegularScheduling',
+    'sameTaskDescriptionOfHigherScaleOnDifferentSession',
+  ],
   sortingFunctionCreator: ({ scheduled, all }) => {
     const scheduledMap = convertToMap(scheduled);
     const notLearnedMap = convertToMap(
