@@ -71,13 +71,17 @@ export const computeTaskDescriptionsStatistics = <
               ? Infinity
               : timestamp - lastRepetition,
           examinations,
+          isIntroduction: taskDescription.isIntroduction,
           learnedIn:
             learnedTimestamp > timestamp
               ? learnedTimestamp - timestamp
               : undefined,
           ...statistics,
         },
-      ] satisfies TaskDescriptionStatisticsTuple<TD, object>;
+      ] satisfies TaskDescriptionStatisticsTuple<
+        TD,
+        OverviewTaskDescriptionStatisticsItem
+      >;
     },
   );
 };

@@ -29,6 +29,7 @@ export interface OverviewTaskDescriptionStatisticsItem extends Omit<
   examinations: OverviewExamination[];
   halfTimeDays: number;
   learnedIn?: number;
+  isIntroduction?: boolean;
 }
 
 export type SelectionState =

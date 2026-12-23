@@ -36,6 +36,7 @@ const summarizedTaskDescriptionKeys = new Set<string>([
   'examinations',
   'halfTimeDays',
   'learnedIn',
+  'isIntroduction',
 ]);
 
 export const isCamelCaseKey = (text: string) => /^[a-z][a-zA-Z\d]*$/.test(text);

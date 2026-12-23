@@ -5,6 +5,7 @@ import {
 } from '../overview.model';
 
 import { LearningState } from '../../model';
+import { isNotUndefined } from '../../utils';
 
 const determineSelectionState = (
   numberOfItems: number,
@@ -86,6 +87,12 @@ export const computeAggregatedStatistics = (
     ).length,
   };
 
+  const pendingLearnedIn = statisticsItems
+    .filter(
+      (item) => item.learningState !== 'learned' && !item.isIntroduction,
+    )
+    .map((item) => item.learnedIn);
+
   return {
     lastRepetitionBefore,
     selected,
@@ -95,9 +102,10 @@ export const computeAggregatedStatistics = (
       selected,
       groupSelection,
     ),
-    learnedIn: statisticsItems.every((item) => item !== undefined)
-      ? Math.max(...statisticsItems.map((item) => item.learnedIn!))
-      : undefined,
+    learnedIn:
+      pendingLearnedIn.length > 0 && pendingLearnedIn.every(isNotUndefined)
+        ? Math.max(...pendingLearnedIn)
+        : undefined,
     learningState: determineAggregatedLearningState(learningStatesCounts),
     ...learningStatesCounts,
   };

@@ -95,6 +95,35 @@ describe('computeAggregatedStatistics', () => {
       ).toBeUndefined();
     },
   );
+
+  it('takes the latest prediction of the items still to be learned', () => {
+    const predicted = [
+      { ...createItem('a'), learnedIn: convertDayToTimestamp(5) },
+      { ...createItem('b'), learnedIn: convertDayToTimestamp(9) },
+      { ...createItem('c'), learningState: 'learned' as const },
+      { ...createItem('d'), isIntroduction: true },
+    ];
+    expect(
+      computeAggregatedStatistics(predicted, [], undefined).learnedIn,
+    ).toBe(convertDayToTimestamp(9));
+  });
+
+  it.each([
+    ['there are no items', []],
+    ['all items are learned', [{ learningState: 'learned' as const }]],
+    [
+      'an item has no prediction',
+      [{ learnedIn: convertDayToTimestamp(5) }, {}],
+    ],
+  ])('leaves learned in undefined if %s', (_, overrides) => {
+    const unpredicted = overrides.map((item) => ({
+      ...createItem('a'),
+      ...item,
+    }));
+    expect(
+      computeAggregatedStatistics(unpredicted, [], undefined).learnedIn,
+    ).toBeUndefined();
+  });
 });
 
 describe('determineAggregatedLearningState', () => {
