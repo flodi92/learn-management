@@ -216,6 +216,19 @@ describe('formatStatistics', () => {
     );
   });
 
+  it('shows in how many days a taskDescription is predicted to be learned', () => {
+    const predicted = {
+      ...taskDescription,
+      learnedIn: convertDayToTimestamp(30),
+    };
+    expect(formatStatistics(predicted, false)).toBe(
+      `${forRepeat('95%')} 5x 2d ◒ 0.3d in 30d`,
+    );
+    expect(formatStatistics(predicted, true)).toBe(
+      `${forRepeat('for repeat (95%)')} 5x 2 days before, half time: 0.3 days, learned in 30 days, last mastery: 50%, last correctness: undefined`,
+    );
+  });
+
   it('does not show an infinite number of days of a taskDescription', () => {
     const neverRepeated = {
       ...taskDescription,

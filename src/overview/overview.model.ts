@@ -26,9 +26,9 @@ export interface OverviewTaskDescriptionStatisticsItem extends Omit<
   label: string;
   lastRepetitionBefore: number;
   learningState: LearningState;
-  // All examinations counted in numberOfRepetitions, the most recent first.
   examinations: OverviewExamination[];
   halfTimeDays: number;
+  learnedIn?: number;
 }
 
 export type SelectionState =

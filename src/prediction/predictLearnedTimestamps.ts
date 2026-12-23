@@ -7,16 +7,17 @@ import {
 } from '../model';
 import { millisecondsPerDay } from '../utils.constants';
 
-const learningTimes = Array.from({ length: 365 }).map(
-  (_, idx) => Date.now() + idx * millisecondsPerDay,
-);
-
+const numberOfPredictedDays = 365;
 const countPerLearning = 15;
 
 export const predictLearnedTimestamps = (
   taskDescriptions: TaskDescription[],
   results: TimedResult[],
+  startTimestamp: number,
 ) => {
+  const learningTimes = Array.from({ length: numberOfPredictedDays }).map(
+    (_, idx) => startTimestamp + idx * millisecondsPerDay,
+  );
   results = [...results];
   const learnedTimestamps: Record<string, number> = {};
   learningTimes.forEach((timestamp) => {

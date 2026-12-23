@@ -35,12 +35,17 @@ export const computeTaskDescriptionsStatistics = <
   const learnedTimestamps = predictLearnedTimestamps(
     Object.values(idTaskDescriptionMapping),
     results,
+    timestamp,
   );
 
   return Object.entries(idTaskDescriptionMapping).map(
     ([id, taskDescription]) => {
       const results = resultsOfId[id] ?? [];
-      const statistics = computeStatisticsFromResults(results, timestamp);
+      const { lastRepetition, ...statistics } = computeStatisticsFromResults(
+        results,
+        timestamp,
+      );
+      const learnedTimestamp = learnedTimestamps[id];
       const examinations = results
         .sort((a, b) => b.timestamp - a.timestamp)
         .map(
@@ -62,11 +67,14 @@ export const computeTaskDescriptionsStatistics = <
           id,
           label: getLabelFromId(id),
           lastRepetitionBefore:
-            statistics.lastRepetition === undefined
+            lastRepetition === undefined
               ? Infinity
-              : timestamp - statistics.lastRepetition,
+              : timestamp - lastRepetition,
           examinations,
-          learnedTimestamp: learnedTimestamps[id],
+          learnedIn:
+            learnedTimestamp > timestamp
+              ? learnedTimestamp - timestamp
+              : undefined,
           ...statistics,
         },
       ] satisfies TaskDescriptionStatisticsTuple<TD, object>;

@@ -71,14 +71,19 @@ colon colored by `getStatisticsColor`.
   `convertMillisecondsToShortHumanReadable(lastRepetitionBefore)` (for example
   `10h`). The last repetition is omitted if `lastRepetitionBefore` is infinite.
   Finally, the short form appends the rounded half-time in days as
-  `◒ ${Number(halfTimeDays.toFixed(1))}d` (for example `◒ 0.3d`).
+  `◒ ${Number(halfTimeDays.toFixed(1))}d` (for example `◒ 0.3d`), followed by
+  `in ${convertMillisecondsToShortHumanReadable(learnedIn)}` (for example
+  `in 30d`) if `learnedIn` is defined.
 - The focused form contains
   `${learningState} (${Math.round(mastery * 100)}%)`, all colored by the
   learning state, followed by
   `${numberOfRepetitions}x ${convertMillisecondsToHumanReadable(lastRepetitionBefore)} before`.
   If `lastRepetitionBefore` is infinite, only `${numberOfRepetitions}x` is
   shown. Then it shows `half time: ${Number(halfTimeDays.toFixed(1))} days`
-  (`day` for a value of `1`). Other values, such as `lastMastery` and
+  (`day` for a value of `1`) and, if `learnedIn` is defined,
+  `learned in ${convertMillisecondsToHumanReadable(learnedIn)}`. `learnedIn` is
+  undefined for a learned taskDescription and if it is not predicted to be
+  learned within a year. Other values, such as `lastMastery` and
   `lastCorrectness`, are
   appended as `name: value`, with camel-case names transformed into separate
   words, for example `last mastery: 0.5`.

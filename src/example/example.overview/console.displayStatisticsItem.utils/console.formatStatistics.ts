@@ -35,6 +35,7 @@ const summarizedTaskDescriptionKeys = new Set<string>([
   'learningState',
   'examinations',
   'halfTimeDays',
+  'learnedIn',
 ]);
 
 export const isCamelCaseKey = (text: string) => /^[a-z][a-zA-Z\d]*$/.test(text);
@@ -164,11 +165,16 @@ const formatTaskDescriptionStatistics = (
     const lastRepetitionText = Number.isFinite(statistics.lastRepetitionBefore)
       ? convertMillisecondsToShortHumanReadable(statistics.lastRepetitionBefore)
       : undefined;
+    const learnedInText =
+      statistics.learnedIn === undefined
+        ? undefined
+        : `in ${convertMillisecondsToShortHumanReadable(statistics.learnedIn)}`;
     return [
       color(mastery),
       `${statistics.numberOfRepetitions}x`,
       lastRepetitionText,
       halfTimeDaysText,
+      learnedInText,
     ]
       .filter(Boolean)
       .join(' ');
@@ -182,6 +188,11 @@ const formatTaskDescriptionStatistics = (
       ? undefined
       : `half time: ${halfTimeDays} ${halfTimeDays === 1 ? 'day' : 'days'}`;
 
+  const learnedInText =
+    statistics.learnedIn === undefined
+      ? undefined
+      : `learned in ${convertMillisecondsToHumanReadable(statistics.learnedIn)}`;
+
   const repetitions = Number.isFinite(statistics.lastRepetitionBefore)
     ? `${statistics.numberOfRepetitions}x ${convertMillisecondsToHumanReadable(statistics.lastRepetitionBefore)} before`
     : `${statistics.numberOfRepetitions}x`;
@@ -192,7 +203,9 @@ const formatTaskDescriptionStatistics = (
   const otherValues = Object.entries(statistics)
     .filter(([key]) => !summarizedTaskDescriptionKeys.has(key))
     .map(([key, value]) => formatLabeledValue(key, value));
-  return [summary, halfTimeText, ...otherValues].filter(Boolean).join(', ');
+  return [summary, halfTimeText, learnedInText, ...otherValues]
+    .filter(Boolean)
+    .join(', ');
 };
 
 export const formatStatistics = (
