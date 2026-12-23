@@ -119,6 +119,8 @@ const createPrioritize = (
         steps = i * 2;
       }
 
+      if (steps === Infinity && buffer.canBeScheduled.length === 0) break;
+
       buffer = prioritizeStep(buffer, getSchedulingState(buffer));
     }
     return buffer;
