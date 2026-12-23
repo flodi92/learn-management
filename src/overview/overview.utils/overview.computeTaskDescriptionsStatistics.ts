@@ -11,6 +11,7 @@ import {
 import { computeStatisticsFromResults } from '../../learnScheduler/computeStatisticsFromResults';
 import { getResultsOfTaskDescriptions } from '../../learnScheduler/schedulingRules/schedulingRules.compilations';
 import { TaskDescriptionWithChildren } from '../../learnScheduler/learnScheduler.model';
+import { predictLearnedTimestamps } from '../../prediction/predictLearnedTimestamps';
 
 export const computeTaskDescriptionsStatistics = <
   TD extends TaskDescriptionWithChildren,
@@ -29,6 +30,11 @@ export const computeTaskDescriptionsStatistics = <
   const resultsOfId = getResultsOfTaskDescriptions(
     results,
     idTaskDescriptionMapping,
+  );
+
+  const learnedTimestamps = predictLearnedTimestamps(
+    Object.values(idTaskDescriptionMapping),
+    results,
   );
 
   return Object.entries(idTaskDescriptionMapping).map(
@@ -60,6 +66,7 @@ export const computeTaskDescriptionsStatistics = <
               ? Infinity
               : timestamp - statistics.lastRepetition,
           examinations,
+          learnedTimestamp: learnedTimestamps[id],
           ...statistics,
         },
       ] satisfies TaskDescriptionStatisticsTuple<TD, object>;

@@ -19,6 +19,23 @@ export const assembleNextSession = <TD extends TaskDescription>({
   taskDescriptions,
   results,
 }: AssembleNextSessionProps<TD>): TD[] => {
+  const taskDescriptionsMap = convertToMap(taskDescriptions);
+
+  const allStatistics: TaskDescriptionWithStatistics[] =
+    computeAllStatistics<TD>(taskDescriptions, results, timestamp);
+
+  return prioritize(allStatistics, count).map(
+    ({ id }) => taskDescriptionsMap[id],
+  );
+};
+
+export const computeAllStatistics = <
+  TD extends TaskDescription = TaskDescription,
+>(
+  taskDescriptions: TD[],
+  results: TimedResult[],
+  timestamp: number,
+) => {
   const taskDescriptionsWithChildrenMap =
     getTaskDescriptionsWithChildren(taskDescriptions);
 
@@ -26,8 +43,6 @@ export const assembleNextSession = <TD extends TaskDescription>({
     results,
     taskDescriptionsWithChildrenMap,
   );
-
-  const taskDescriptionWithIds = convertToMap(taskDescriptions);
 
   const statistics: TaskDescriptionWithStatistics[] = Object.entries(
     taskDescriptionsWithChildrenMap,
@@ -38,8 +53,5 @@ export const assembleNextSession = <TD extends TaskDescription>({
       ...computeStatisticsFromResults(resultsOfId, timestamp),
     };
   });
-
-  return prioritize(statistics, count).map(
-    ({ id }) => taskDescriptionWithIds[id],
-  );
+  return statistics;
 };
