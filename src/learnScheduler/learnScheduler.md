@@ -19,6 +19,7 @@ export interface TaskDescription {
   categories?: string[]; // list of categories the TaskDescription belongs to
   relevance?: number; // 1 means most relevant TaskDescription, higher number means some edge case to be learnt later on
   complexity?: number; // 1 means least complex, raising complexity with raising numbers
+  scale?: number; // The scale of a TaskDescription is a parameter that tunes the difficulty by the mode of examination, e.g. selection of solution or writing the solution.
 }
 
 export interface Result {
