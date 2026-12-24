@@ -81,6 +81,9 @@ and [learn linked task descriptions by confusedWith and equalTo together](./sche
     see [inject introductions for new subjects](./schedulingRules/injectIntroductionsForNewSubjects.ts)
     and [no introduction by regular scheduling](./schedulingRules/noIntroductionByRegularScheduling.ts)
 
+11. The scale of a TaskDescription is a parameter that tunes the difficulty by the mode of examination, e.g. selection of solution or writing the solution. A task description that is identical and only differs by scale should not be scheduled in the same session. _@todo The rule is currently to specific to the applied regExp example and needs to be reworked._
+    see [same task description of higher scale on different session](./schedulingRules/sameTaskDescriptionOfHigherScaleOnDifferentSession.ts)
+
 ## Derived statistics to base the scheduling on
 
 ### mastery
