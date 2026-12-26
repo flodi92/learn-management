@@ -7,6 +7,7 @@
     "start-json": "tsx src/example/example.tasks/regExp/commands/regExp.json.main.ts",
     "start-regExpOld": "tsx src/example/example.tasks/regExpOld/regExp.main.ts",
     "start-overview": "tsx src/example/example.overview/console.displayStatistics/console.displayStatistics.main.ts",
+    "update-prediction-snapshots": "UPDATE_SNAPSHOTS=1 vitest run src/prediction/predictLearnedTimestamps.snapshots.test.ts",
     "mastery-snapshots": "UPDATE_SNAPSHOTS=1 vitest run src/learnScheduler/getMasteryAndHalftime.snapshots.test.ts",
     "new-mastery-snapshots": "tsx src/example/example.tasks/regExp/commands/newMasterySnapshots.ts",
     "open-mastery-snapshots": "tsx src/example/example.tasks/regExp/commands/openMasterySnapshots.ts"

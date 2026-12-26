@@ -1,0 +1,10 @@
+[
+  {
+    "id": "/^[xyz][^xyz]$/_writing",
+    "daysIn": 13
+  },
+  {
+    "id": "/^[xyz][^xyz]$/",
+    "daysIn": 25
+  }
+]
