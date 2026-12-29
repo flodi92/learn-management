@@ -76,6 +76,10 @@ const computeSnapshotData = (taskDescriptions: TaskDescription[]) => {
     }))
     .sort((a, b) => a.daysIn - b.daysIn);
 
+  const uids = Object.fromEntries(
+    taskDescriptions.map((description, idx) => [description.id, idx]),
+  );
+
   const sessions = Object.entries(prediction.sessions)
     .map(
       ([timestamp, descriptions]) =>
@@ -83,7 +87,7 @@ const computeSnapshotData = (taskDescriptions: TaskDescription[]) => {
           (Number(timestamp) - startTimestamp) / millisecondsPerDay,
           descriptions.map(
             (d) =>
-              `${d.id} ${d.learningState} ${Math.round(d.mastery * 100)}% ${d.halfTimeDays.toFixed(1)}d ${d.numberOfRepetitions ?? 0}x`,
+              `_${uids[d.id]} ${d.id} ${d.learningState} ${Math.round(d.mastery * 100)}% ${d.halfTimeDays.toFixed(1)}d ${d.numberOfRepetitions ?? 0}x`,
           ),
         ] as const,
     )
