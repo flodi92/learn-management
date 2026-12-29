@@ -6,5 +6,329 @@
   {
     "id": "/^[xyz][^xyz]$/",
     "daysIn": 25
+  },
+  {
+    "id": "/xyz/"
+  },
+  {
+    "id": "/xyz/_writing"
+  },
+  {
+    "id": "/^xyz$/"
+  },
+  {
+    "id": "/^xyz$/_writing"
+  },
+  {
+    "id": "/^xyz/"
+  },
+  {
+    "id": "/^xyz/_writing"
+  },
+  {
+    "id": "/xyz$/"
+  },
+  {
+    "id": "/xyz$/_writing"
+  },
+  {
+    "id": "/^[xyz]$/"
+  },
+  {
+    "id": "/^[xyz]$/_writing"
+  },
+  {
+    "id": "/^[^xyz]$/"
+  },
+  {
+    "id": "/^[^xyz]$/_writing"
+  },
+  {
+    "id": "/^x|y$/"
+  },
+  {
+    "id": "/^x|y$/_writing"
+  },
+  {
+    "id": "/^(x|y)$/"
+  },
+  {
+    "id": "/^(x|y)$/_writing"
+  },
+  {
+    "id": "/^x*$/"
+  },
+  {
+    "id": "/^x*$/_writing"
+  },
+  {
+    "id": "/^x+$/"
+  },
+  {
+    "id": "/^x+$/_writing"
+  },
+  {
+    "id": "/^x?$/"
+  },
+  {
+    "id": "/^x?$/_writing"
+  },
+  {
+    "id": "/^.$/"
+  },
+  {
+    "id": "/^.$/_writing"
+  },
+  {
+    "id": "/^\\s$/"
+  },
+  {
+    "id": "/^\\s$/_writing"
+  },
+  {
+    "id": "/^\\S$/"
+  },
+  {
+    "id": "/^\\S$/_writing"
+  },
+  {
+    "id": "/^\\w$/"
+  },
+  {
+    "id": "/^\\w$/_writing"
+  },
+  {
+    "id": "/^\\W$/"
+  },
+  {
+    "id": "/^\\W$/_writing"
+  },
+  {
+    "id": "/^\\d$/"
+  },
+  {
+    "id": "/^\\d$/_writing"
+  },
+  {
+    "id": "/^\\D$/"
+  },
+  {
+    "id": "/^\\D$/_writing"
+  },
+  {
+    "id": "/^[0-9]$/"
+  },
+  {
+    "id": "/^[0-9]$/_writing"
+  },
+  {
+    "id": "/^[xyz]+$/"
+  },
+  {
+    "id": "/^[xyz]+$/_writing"
+  },
+  {
+    "id": "/^[xyz]+a$/"
+  },
+  {
+    "id": "/^[xyz]+a$/_writing"
+  },
+  {
+    "id": "/^([xyz]a)+$/"
+  },
+  {
+    "id": "/^([xyz]a)+$/_writing"
+  },
+  {
+    "id": "/^(xyz)+$/"
+  },
+  {
+    "id": "/^(xyz)+$/_writing"
+  },
+  {
+    "id": "/^xy|z$/"
+  },
+  {
+    "id": "/^xy|z$/_writing"
+  },
+  {
+    "id": "/^((xy)|z)$/"
+  },
+  {
+    "id": "/^((xy)|z)$/_writing"
+  },
+  {
+    "id": "/^(xy|z)$/"
+  },
+  {
+    "id": "/^(xy|z)$/_writing"
+  },
+  {
+    "id": "/^x|y|z$/"
+  },
+  {
+    "id": "/^x|y|z$/_writing"
+  },
+  {
+    "id": "/^((xy)|z)+$/"
+  },
+  {
+    "id": "/^((xy)|z)+$/_writing"
+  },
+  {
+    "id": "/^((xy)+|z+)$/"
+  },
+  {
+    "id": "/^((xy)+|z+)$/_writing"
+  },
+  {
+    "id": "introduction_x"
+  },
+  {
+    "id": "introduction_[xyz]"
+  },
+  {
+    "id": "introduction_[x-z]"
+  },
+  {
+    "id": "introduction_[^xyz]"
+  },
+  {
+    "id": "introduction_."
+  },
+  {
+    "id": "introduction_\\d"
+  },
+  {
+    "id": "introduction_\\D"
+  },
+  {
+    "id": "introduction_\\w"
+  },
+  {
+    "id": "introduction_\\W"
+  },
+  {
+    "id": "introduction_\\s"
+  },
+  {
+    "id": "introduction_\\S"
+  },
+  {
+    "id": "introduction_\\t"
+  },
+  {
+    "id": "introduction_\\r"
+  },
+  {
+    "id": "introduction_\\n"
+  },
+  {
+    "id": "introduction_\\v"
+  },
+  {
+    "id": "introduction_\\f"
+  },
+  {
+    "id": "introduction_[\\b]"
+  },
+  {
+    "id": "introduction_\\0"
+  },
+  {
+    "id": "introduction_\\cX"
+  },
+  {
+    "id": "introduction_\\xHH"
+  },
+  {
+    "id": "introduction_\\uHHHH"
+  },
+  {
+    "id": "introduction_\\u{H…H}"
+  },
+  {
+    "id": "introduction_x|y"
+  },
+  {
+    "id": "introduction_^"
+  },
+  {
+    "id": "introduction_$"
+  },
+  {
+    "id": "introduction_anywhere"
+  },
+  {
+    "id": "introduction_\\b"
+  },
+  {
+    "id": "introduction_\\B"
+  },
+  {
+    "id": "introduction_x(?=y)"
+  },
+  {
+    "id": "introduction_x(?!y)"
+  },
+  {
+    "id": "introduction_(?<=y)x"
+  },
+  {
+    "id": "introduction_(?<!y)x"
+  },
+  {
+    "id": "introduction_(x)"
+  },
+  {
+    "id": "introduction_(?<Name>x)"
+  },
+  {
+    "id": "introduction_(?:x)"
+  },
+  {
+    "id": "introduction_\\k<Name>"
+  },
+  {
+    "id": "introduction_x*"
+  },
+  {
+    "id": "introduction_x+"
+  },
+  {
+    "id": "introduction_x?"
+  },
+  {
+    "id": "introduction_x{n}"
+  },
+  {
+    "id": "introduction_x{n,}"
+  },
+  {
+    "id": "introduction_x{n,m}"
+  },
+  {
+    "id": "introduction_d"
+  },
+  {
+    "id": "introduction_g"
+  },
+  {
+    "id": "introduction_i"
+  },
+  {
+    "id": "introduction_m"
+  },
+  {
+    "id": "introduction_s"
+  },
+  {
+    "id": "introduction_u"
+  },
+  {
+    "id": "introduction_v"
+  },
+  {
+    "id": "introduction_y"
   }
 ]

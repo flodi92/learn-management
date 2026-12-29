@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import type { TaskDescription } from '../model';
 import { millisecondsPerDay } from '../utils.constants';
 import { predictLearnedTimestamps } from './predictLearnedTimestamps';
+import { difference } from 'lodash';
 
 // prioritize breaks ties randomly, which would make the snapshots unstable
 vi.mock('lodash', async (importOriginal) => {
@@ -61,15 +62,24 @@ const toTaskDescription = ({
   isIntroduction,
 });
 
-const computeSnapshotData = (
-  taskDescriptions: TaskDescription[],
-): SnapshotData =>
-  Object.entries(predictLearnedTimestamps(taskDescriptions, [], startTimestamp))
+const computeSnapshotData = (taskDescriptions: TaskDescription[]) => {
+  const buffer = Object.entries(
+    predictLearnedTimestamps(taskDescriptions, [], startTimestamp),
+  )
     .map(([id, timestamp]) => ({
       id,
       daysIn: (timestamp - startTimestamp) / millisecondsPerDay,
     }))
     .sort((a, b) => a.daysIn - b.daysIn);
+
+  return [
+    ...buffer,
+    ...difference(
+      taskDescriptions.map((item) => item.id),
+      buffer.map((item) => item.id),
+    ).map((id) => ({ id, daysIn: undefined })),
+  ];
+};
 
 describe('predictLearnedTimestamps snapshots', () => {
   it.each(cases)(
