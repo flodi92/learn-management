@@ -78,11 +78,12 @@ const computeSnapshotData = (taskDescriptions: TaskDescription[]) => {
 
   const sessions = Object.entries(prediction.sessions)
     .map(
-      ([timestamp, ids]) =>
+      ([timestamp, descriptions]) =>
         [
           (Number(timestamp) - startTimestamp) / millisecondsPerDay,
-          ids.map(
-            (d) => `${d.id} ${d.learningState} ${Math.round(d.mastery * 100)}%`,
+          descriptions.map(
+            (d) =>
+              `${d.id} ${d.learningState} ${Math.round(d.mastery * 100)}% ${d.halfTimeDays.toFixed(1)}d ${d.numberOfRepetitions ?? 0}x`,
           ),
         ] as const,
     )

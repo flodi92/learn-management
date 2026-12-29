@@ -1,5 +1,9 @@
 import { first } from 'lodash';
-import { LearningState, TimedResult } from '../model';
+import {
+  LearningState,
+  TaskDescriptionStatisticsItem,
+  TimedResult,
+} from '../model';
 import { convertTimestampToDay } from '../utils';
 import {
   halfTimeDaysThresholdForLearned,
@@ -61,5 +65,5 @@ export const computeStatisticsFromResults = (
     learningState,
     halfTimeDays,
     ...otherStatistics,
-  };
+  } satisfies TaskDescriptionStatisticsItem;
 };

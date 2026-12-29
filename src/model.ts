@@ -23,6 +23,7 @@ export interface TaskDescriptionStatisticsItem {
   lastCorrectness?: number;
   lastRepetition?: number;
   numberOfRepetitions: number;
+  halfTimeDays: number;
 }
 
 export type TaskDescriptionStatistics = Record<
