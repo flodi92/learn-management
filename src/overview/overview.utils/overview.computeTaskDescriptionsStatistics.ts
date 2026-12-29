@@ -32,7 +32,7 @@ export const computeTaskDescriptionsStatistics = <
     idTaskDescriptionMapping,
   );
 
-  const learnedTimestamps = predictLearnedTimestamps(
+  const { learnedTimestamps } = predictLearnedTimestamps(
     Object.values(idTaskDescriptionMapping),
     results,
     timestamp,

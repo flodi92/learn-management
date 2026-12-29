@@ -63,22 +63,41 @@ const toTaskDescription = ({
 });
 
 const computeSnapshotData = (taskDescriptions: TaskDescription[]) => {
-  const buffer = Object.entries(
-    predictLearnedTimestamps(taskDescriptions, [], startTimestamp),
-  )
+  const prediction = predictLearnedTimestamps(
+    taskDescriptions,
+    [],
+    startTimestamp,
+  );
+
+  const learnedInDays = Object.entries(prediction.learnedTimestamps)
     .map(([id, timestamp]) => ({
       id,
       daysIn: (timestamp - startTimestamp) / millisecondsPerDay,
     }))
     .sort((a, b) => a.daysIn - b.daysIn);
 
-  return [
-    ...buffer,
-    ...difference(
-      taskDescriptions.map((item) => item.id),
-      buffer.map((item) => item.id),
-    ).map((id) => ({ id, daysIn: undefined })),
-  ];
+  const sessions = Object.entries(prediction.sessions)
+    .map(
+      ([timestamp, ids]) =>
+        [
+          (Number(timestamp) - startTimestamp) / millisecondsPerDay,
+          ids.map(
+            (d) => `${d.id} ${d.learningState} ${Math.round(d.mastery * 100)}%`,
+          ),
+        ] as const,
+    )
+    .sort((a, b) => a[0] - b[0]);
+
+  return {
+    learnedTimestamps: [
+      ...learnedInDays,
+      ...difference(
+        taskDescriptions.map((item) => item.id),
+        learnedInDays.map((item) => item.id),
+      ).map((id) => ({ id, daysIn: undefined })),
+    ],
+    sessions,
+  };
 };
 
 describe('predictLearnedTimestamps snapshots', () => {

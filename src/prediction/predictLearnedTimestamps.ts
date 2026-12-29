@@ -20,6 +20,8 @@ export const predictLearnedTimestamps = (
   );
   results = [...results];
   const learnedTimestamps: Record<string, number> = {};
+  const sessions: Record<number, TaskDescriptionWithStatistics[]> = {};
+
   learningTimes.forEach((timestamp) => {
     const allStatistics: TaskDescriptionWithStatistics[] = computeAllStatistics(
       taskDescriptions,
@@ -42,6 +44,8 @@ export const predictLearnedTimestamps = (
           learnedTimestamps[item.id] === undefined,
       )
       .forEach((item) => (learnedTimestamps[item.id] = timestamp));
+
+    sessions[timestamp] = session;
   });
-  return learnedTimestamps;
+  return { learnedTimestamps, sessions };
 };
