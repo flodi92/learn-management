@@ -80,18 +80,20 @@ const computeSnapshotData = (taskDescriptions: TaskDescription[]) => {
     taskDescriptions.map((description, idx) => [description.id, idx]),
   );
 
-  const sessions = Object.entries(prediction.sessions)
-    .map(
-      ([timestamp, descriptions]) =>
-        [
-          (Number(timestamp) - startTimestamp) / millisecondsPerDay,
-          descriptions.map(
-            (d) =>
-              `_${uids[d.id]} ${d.id} ${d.learningState} ${Math.round(d.mastery * 100)}% ${d.halfTimeDays.toFixed(1)}d ${d.numberOfRepetitions ?? 0}x`,
-          ),
-        ] as const,
-    )
-    .sort((a, b) => a[0] - b[0]);
+  const sessions = Object.fromEntries(
+    Object.entries(prediction.sessions)
+      .map(
+        ([timestamp, descriptions]) =>
+          [
+            (Number(timestamp) - startTimestamp) / millisecondsPerDay,
+            descriptions.map(
+              (d) =>
+                `_${uids[d.id]} ${d.id} ${d.learningState} ${Math.round(d.mastery * 100)}% ${d.halfTimeDays.toFixed(1)}d ${d.numberOfRepetitions ?? 0}x`,
+            ),
+          ] as const,
+      )
+      .sort((a, b) => a[0] - b[0]),
+  );
 
   return {
     learnedTimestamps: [
