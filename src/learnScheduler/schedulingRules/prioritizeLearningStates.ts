@@ -6,15 +6,23 @@ export const prioritizeLearningStates: SchedulingRule = {
   hasLessPriorityThan: ['learnChildrenAfterParents'],
   sortingFunctionCreator: () => {
     const learningStateValues: Record<LearningState, number> = {
-      learningForRepeat: 3,
-      forRepeat: 3,
-      notLearned: 2,
-      learning: 1,
+      learningForRepeat: 2,
+      forRepeat: 2,
+      notLearned: 1,
+      learning: 0,
       learned: 0,
     };
-    return (a, b): number =>
-      learningStateValues[b.learningState] -
-      learningStateValues[a.learningState];
+    return (a, b): number => {
+      const buffer =
+        learningStateValues[b.learningState] -
+        learningStateValues[a.learningState];
+
+      if (buffer !== 0) {
+        return buffer;
+      }
+
+      return a.numberOfRepetitions - b.numberOfRepetitions;
+    };
   },
   maximizeTowards1: {
     scheduledOfLearning: ({ scheduled, all }) =>
