@@ -7,14 +7,27 @@ export const getTaskDescriptionsWithChildren = <TD extends TaskDescription>(
   const taskDescriptionWithChildren = Object.fromEntries(
     taskDescriptions.map((description) => [
       description.id,
-      { ...description, children: [] } as TaskDescriptionWithChildren<TD>,
+      {
+        ...description,
+        children: [],
+        ancestors: [],
+      } as TaskDescriptionWithChildren<TD>,
     ]),
   );
+
+  const getAncestors = (id: string): string[] => [
+    ...(taskDescriptionWithChildren[id].parents ?? []),
+    ...(taskDescriptionWithChildren[id].parents ?? []).flatMap((parentId) =>
+      getAncestors(parentId),
+    ),
+  ];
 
   Object.values(taskDescriptionWithChildren).forEach((description) => {
     description.parents?.forEach((parentId) =>
       taskDescriptionWithChildren[parentId]?.children.push(description.id),
     );
+    description.ancestors = getAncestors(description.id);
   });
+
   return taskDescriptionWithChildren;
 };

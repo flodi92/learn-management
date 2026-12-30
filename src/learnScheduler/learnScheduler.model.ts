@@ -82,6 +82,7 @@ export type TaskDescriptionWithChildren<
   TD extends TaskDescription = TaskDescription,
 > = TD & {
   children: string[];
+  ancestors: string[];
 };
 
 export interface EvaluationValues {
