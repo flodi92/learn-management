@@ -8,7 +8,6 @@ export interface Priorization {
   scheduled: TaskDescriptionWithStatistics[];
   canBeScheduled: TaskDescriptionWithStatistics[];
   all: TaskDescriptionWithStatistics[];
-  injectionMap: Record<string, TaskDescriptionWithStatistics[]>;
 }
 
 export type SortingFunctionCreator = (

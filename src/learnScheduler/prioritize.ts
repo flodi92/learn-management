@@ -1,4 +1,4 @@
-import { random } from 'lodash';
+import { difference, random, uniq } from 'lodash';
 import {
   InjectionFunctionCreator,
   Priorization,
@@ -12,19 +12,34 @@ import {
 } from './schedulingRules/schedulingRules.compilations';
 import { isNotUndefined } from '../utils';
 
+const createAssembleSession =
+  (injectionFunctionCreators: InjectionFunctionCreator[]) =>
+  (priorization: Priorization) =>
+    priorization.scheduled.reduce<TaskDescriptionWithStatistics[]>(
+      (session, description) => {
+        const injections = injectionFunctionCreators
+          .map((creator) =>
+            creator({ ...priorization, scheduled: session })(description),
+          )
+          .filter(isNotUndefined);
+        return uniq([...session, ...injections, description]);
+      },
+      [],
+    );
+
 const createPrioritizeStep =
   (
     sortingFunctionCreators: SortingFunctionCreator[],
-    injectionFunctionCreators: InjectionFunctionCreator[],
+    assembleSession: ReturnType<typeof createAssembleSession>,
   ) =>
   (priorization: Priorization, state: SchedulingState) => {
-    let { scheduled, canBeScheduled, all, injectionMap } = priorization;
+    let { scheduled, canBeScheduled, all } = priorization;
     const sortingFunctions = sortingFunctionCreators.map((creator) =>
       creator(priorization),
     );
-
-    const injectionFunctions = injectionFunctionCreators.map((creator) =>
-      creator(priorization),
+    const notInSession = difference(
+      canBeScheduled,
+      assembleSession(priorization),
     );
 
     const sortingFunction = (
@@ -37,13 +52,6 @@ const createPrioritizeStep =
       }
       return 0;
     };
-
-    const injectionFunction = (description: TaskDescriptionWithStatistics) =>
-      injectionFunctions
-        .map((currentInjectionFunction) =>
-          currentInjectionFunction(description),
-        )
-        .filter(isNotUndefined);
 
     scheduled = scheduled.sort(sortingFunction);
     canBeScheduled = canBeScheduled.sort(sortingFunction);
@@ -62,54 +70,37 @@ const createPrioritizeStep =
       };
     };
 
-    if (state === 'toFewScheduled' && canBeScheduled.length > 0) {
-      const { moved, rest } =
-        takeRandomOfEquallyRankedLeadingItems(canBeScheduled);
-      canBeScheduled = rest;
+    if (state === 'toFewScheduled' && notInSession.length > 0) {
+      const { moved } = takeRandomOfEquallyRankedLeadingItems(
+        notInSession.sort(sortingFunction),
+      );
+      canBeScheduled = canBeScheduled.filter((item) => item !== moved);
       scheduled = [...scheduled, moved];
-
-      const injection = injectionFunction(moved);
-      if (injection.length) {
-        injectionMap[moved.id] = injection;
-        canBeScheduled = canBeScheduled.filter(
-          (description) =>
-            !(injection ?? [])
-              .map((injected) => injected.id)
-              .includes(description.id),
-        );
-      }
     } else if (scheduled.length > 0) {
       const { moved, rest } = takeRandomOfEquallyRankedLeadingItems(
         scheduled.reverse(),
       );
       scheduled = rest.reverse();
-      canBeScheduled = [
-        ...canBeScheduled,
-        ...(injectionMap[moved.id] ?? []),
-        moved,
-      ];
-
-      delete injectionMap[moved.id];
+      canBeScheduled = [...canBeScheduled, moved];
     }
 
-    return { scheduled, canBeScheduled, all, injectionMap };
+    return { scheduled, canBeScheduled, all };
   };
 
 const createPrioritize = (
   createSortingFunctions: SortingFunctionCreator[],
-  injectionFunctions: InjectionFunctionCreator[],
+  assembleSession: ReturnType<typeof createAssembleSession>,
   getSchedulingState: (priorization: Priorization) => SchedulingState,
 ) => {
   const prioritizeStep = createPrioritizeStep(
     createSortingFunctions,
-    injectionFunctions,
+    assembleSession,
   );
   return (descriptions: TaskDescriptionWithStatistics[]) => {
     let buffer: Priorization = {
       canBeScheduled: descriptions,
       scheduled: [],
       all: descriptions,
-      injectionMap: {},
     };
 
     for (let i = 0, steps = Infinity; i < steps; i++) {
@@ -119,7 +110,11 @@ const createPrioritize = (
         steps = i * 2;
       }
 
-      if (steps === Infinity && buffer.canBeScheduled.length === 0) break;
+      if (
+        steps === Infinity &&
+        difference(buffer.canBeScheduled, assembleSession(buffer)).length === 0
+      )
+        break;
 
       buffer = prioritizeStep(buffer, getSchedulingState(buffer));
     }
@@ -131,23 +126,15 @@ export const prioritize = (
   canBeScheduled: TaskDescriptionWithStatistics[],
   numberOfTaskDescriptionsToBeScheduled: number,
 ) => {
-  const { scheduled, injectionMap } = createPrioritize(
+  const assembleSession = createAssembleSession(injectionFunctionCreators);
+  const priorization = createPrioritize(
     sortingFunctionCreators,
-    injectionFunctionCreators,
-    ({ scheduled, injectionMap }) => {
-      const length =
-        scheduled.length +
-        Object.values(injectionMap).flatMap((descriptions) => descriptions)
-          .length;
-
-      return length < numberOfTaskDescriptionsToBeScheduled
+    assembleSession,
+    (current) =>
+      assembleSession(current).length < numberOfTaskDescriptionsToBeScheduled
         ? 'toFewScheduled'
-        : 'toMuchScheduled';
-    },
+        : 'toMuchScheduled',
   )(canBeScheduled);
 
-  return scheduled.flatMap((description) => [
-    ...(injectionMap[description.id] ?? []),
-    description,
-  ]);
+  return assembleSession(priorization);
 };

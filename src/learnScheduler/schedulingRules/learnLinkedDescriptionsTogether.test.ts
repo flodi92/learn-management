@@ -32,7 +32,6 @@ describe('prioritize.sortingFunctionCreators', () => {
             scheduled,
             all,
             canBeScheduled: [],
-            injectionMap: {},
           }),
         )
         .map((task) => task.id);
@@ -79,7 +78,6 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [],
         all: [notLearned, learned, forRepeat, a, b],
         canBeScheduled: [],
-        injectionMap: {},
       });
 
       expect(compare(a, b)).toBe(0);
@@ -166,7 +164,6 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [],
         all: [learning1, learning2, a, b, c, d],
         canBeScheduled: [],
-        injectionMap: {},
       });
 
       expect(compare(a, b)).toBe(0);

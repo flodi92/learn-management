@@ -32,7 +32,6 @@ describe('prioritize.sortingFunctionCreators', () => {
             scheduled,
             all,
             canBeScheduled: [],
-            injectionMap: {},
           }),
         )
         .map((task) => task.id);
@@ -89,7 +88,6 @@ describe('prioritize.sortingFunctionCreators', () => {
           scheduled: [],
           all,
           canBeScheduled: [],
-          injectionMap: {},
         })(withCategories, without),
       ).toBeGreaterThan(0);
     });
@@ -111,7 +109,6 @@ describe('prioritize.sortingFunctionCreators', () => {
           scheduled: [],
           all,
           canBeScheduled: [],
-          injectionMap: {},
         })(manyKnown, twoKnown),
       ).toBe(-1);
     });
@@ -133,7 +130,6 @@ describe('prioritize.sortingFunctionCreators', () => {
           scheduled: [],
           all,
           canBeScheduled: [],
-          injectionMap: {},
         })(repeatedKnown, singleKnown),
       ).toBe(0);
     });
@@ -148,7 +144,6 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [],
         all: [learning, a, b, c, d],
         canBeScheduled: [],
-        injectionMap: {},
       });
 
       expect(compare(a, b)).toBeGreaterThan(0);

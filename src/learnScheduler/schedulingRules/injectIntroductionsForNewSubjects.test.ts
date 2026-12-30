@@ -26,7 +26,6 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled,
         all,
         canBeScheduled: [],
-        injectionMap: {},
       });
 
     it('injects an introduction when a task contains a new subject', () => {

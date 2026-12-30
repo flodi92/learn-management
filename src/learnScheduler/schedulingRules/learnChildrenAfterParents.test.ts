@@ -33,7 +33,6 @@ describe('prioritize.sortingFunctionCreators', () => {
             scheduled,
             all,
             canBeScheduled: [],
-            injectionMap: {},
           }),
         )
         .map((task) => task.id);
@@ -72,7 +71,6 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [parent],
         all: [parent, child],
         canBeScheduled: [],
-        injectionMap: {},
       });
 
       expect(compare(child, createTaskDescription('other', 'learning'))).toBe(
@@ -88,7 +86,6 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [],
         all: [parent, child, other],
         canBeScheduled: [],
-        injectionMap: {},
       });
 
       expect(compare(child, other)).toBe(0);
@@ -111,7 +108,6 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [],
         all: [parent, child],
         canBeScheduled: [],
-        injectionMap: {},
       });
 
       expect(compare(child, parent)).toBe(1);
@@ -125,7 +121,6 @@ describe('prioritize.sortingFunctionCreators', () => {
         scheduled: [],
         all: [a, b],
         canBeScheduled: [],
-        injectionMap: {},
       });
 
       expect(compare(a, b)).toBe(0);
