@@ -23,7 +23,7 @@ export const predictLearnedTimestamps = (
   const sessions: Record<number, TaskDescriptionWithStatistics[]> = {};
 
   learningTimes.forEach((timestamp) => {
-    const allStatistics: TaskDescriptionWithStatistics[] = computeAllStatistics(
+    let allStatistics: TaskDescriptionWithStatistics[] = computeAllStatistics(
       taskDescriptions,
       results,
       timestamp,
@@ -36,6 +36,8 @@ export const predictLearnedTimestamps = (
       correctness: 1, // Math.random() >= description.mastery ? 1 : 0,
     }));
     results.push(...newResults);
+
+    allStatistics = computeAllStatistics(taskDescriptions, results, timestamp);
 
     allStatistics
       .filter(
