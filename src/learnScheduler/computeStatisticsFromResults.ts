@@ -11,8 +11,10 @@ import {
   repeatMasteryThreshold,
 } from '../utils.constants';
 import { getMasteryAndHalftime } from './getMasteryAndHalftime';
+import { TaskDescriptionWithChildren } from './learnScheduler.model';
 
 export const computeStatisticsFromResults = (
+  description: TaskDescriptionWithChildren,
   results: TimedResult[],
   timestamp: number,
 ) => {
@@ -44,17 +46,19 @@ export const computeStatisticsFromResults = (
   const numberOfRepetitions = results.length;
 
   const learningState: LearningState =
-    lastRepetitionBeforeDays === undefined ||
-    (mastery < notLearnedThreshold &&
-      lastRepetitionBeforeDays > halfTimeDaysThresholdForLearned)
-      ? 'notLearned'
-      : mastery <= repeatMasteryThreshold
-        ? halfTimeDays > halfTimeDaysThresholdForLearned
-          ? 'forRepeat'
-          : 'learningForRepeat'
-        : halfTimeDays > halfTimeDaysThresholdForLearned
-          ? 'learned'
-          : 'learning';
+    description.isIntroduction && numberOfRepetitions > 0
+      ? 'learned'
+      : lastRepetitionBeforeDays === undefined ||
+          (mastery < notLearnedThreshold &&
+            lastRepetitionBeforeDays > halfTimeDaysThresholdForLearned)
+        ? 'notLearned'
+        : mastery <= repeatMasteryThreshold
+          ? halfTimeDays > halfTimeDaysThresholdForLearned
+            ? 'forRepeat'
+            : 'learningForRepeat'
+          : halfTimeDays > halfTimeDaysThresholdForLearned
+            ? 'learned'
+            : 'learning';
 
   return {
     mastery,

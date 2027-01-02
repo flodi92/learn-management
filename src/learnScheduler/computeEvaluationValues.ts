@@ -35,7 +35,7 @@ export const computeEvaluationValues = ({
       const resultsOfId = resultsOfTaskDescriptions[description.id] ?? [];
       return {
         ...description,
-        ...computeStatisticsFromResults(resultsOfId, timestamp),
+        ...computeStatisticsFromResults(description, resultsOfId, timestamp),
       };
     },
   );

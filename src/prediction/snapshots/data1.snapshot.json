@@ -1,6 +1,74 @@
 {
   "learnedTimestamps": [
     {
+      "id": "introduction_x",
+      "daysIn": 0
+    },
+    {
+      "id": "introduction_[xyz]",
+      "daysIn": 0
+    },
+    {
+      "id": "introduction_^",
+      "daysIn": 0
+    },
+    {
+      "id": "introduction_[^xyz]",
+      "daysIn": 1
+    },
+    {
+      "id": "introduction_x|y",
+      "daysIn": 2
+    },
+    {
+      "id": "introduction_(x)",
+      "daysIn": 2
+    },
+    {
+      "id": "introduction_x*",
+      "daysIn": 2
+    },
+    {
+      "id": "introduction_x+",
+      "daysIn": 2
+    },
+    {
+      "id": "introduction_.",
+      "daysIn": 4
+    },
+    {
+      "id": "introduction_\\W",
+      "daysIn": 4
+    },
+    {
+      "id": "introduction_\\s",
+      "daysIn": 4
+    },
+    {
+      "id": "introduction_x?",
+      "daysIn": 4
+    },
+    {
+      "id": "introduction_[x-z]",
+      "daysIn": 5
+    },
+    {
+      "id": "introduction_\\S",
+      "daysIn": 5
+    },
+    {
+      "id": "introduction_\\d",
+      "daysIn": 7
+    },
+    {
+      "id": "introduction_\\w",
+      "daysIn": 7
+    },
+    {
+      "id": "introduction_\\D",
+      "daysIn": 9
+    },
+    {
       "id": "/xyz/",
       "daysIn": 11
     },
@@ -241,39 +309,6 @@
       "daysIn": 28
     },
     {
-      "id": "introduction_x"
-    },
-    {
-      "id": "introduction_[xyz]"
-    },
-    {
-      "id": "introduction_[x-z]"
-    },
-    {
-      "id": "introduction_[^xyz]"
-    },
-    {
-      "id": "introduction_."
-    },
-    {
-      "id": "introduction_\\d"
-    },
-    {
-      "id": "introduction_\\D"
-    },
-    {
-      "id": "introduction_\\w"
-    },
-    {
-      "id": "introduction_\\W"
-    },
-    {
-      "id": "introduction_\\s"
-    },
-    {
-      "id": "introduction_\\S"
-    },
-    {
       "id": "introduction_\\t"
     },
     {
@@ -307,12 +342,6 @@
       "id": "introduction_\\u{H…H}"
     },
     {
-      "id": "introduction_x|y"
-    },
-    {
-      "id": "introduction_^"
-    },
-    {
       "id": "introduction_$"
     },
     {
@@ -337,9 +366,6 @@
       "id": "introduction_(?<!y)x"
     },
     {
-      "id": "introduction_(x)"
-    },
-    {
       "id": "introduction_(?<Name>x)"
     },
     {
@@ -347,15 +373,6 @@
     },
     {
       "id": "introduction_\\k<Name>"
-    },
-    {
-      "id": "introduction_x*"
-    },
-    {
-      "id": "introduction_x+"
-    },
-    {
-      "id": "introduction_x?"
     },
     {
       "id": "introduction_x{n}"

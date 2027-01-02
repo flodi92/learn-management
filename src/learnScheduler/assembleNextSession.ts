@@ -50,7 +50,7 @@ export const computeAllStatistics = <
     const resultsOfId = resultsOfTaskDescriptions[id] ?? [];
     return {
       ...description,
-      ...computeStatisticsFromResults(resultsOfId, timestamp),
+      ...computeStatisticsFromResults(description, resultsOfId, timestamp),
     };
   });
   return statistics;
