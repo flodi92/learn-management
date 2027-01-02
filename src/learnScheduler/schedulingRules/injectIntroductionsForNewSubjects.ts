@@ -23,11 +23,10 @@ export const injectIntroductionsForNewSubjects: SchedulingRule = {
         knownOrScheduledSubjects,
       );
 
-      return introductions.find(
+      return introductions.filter(
         (introduction) =>
           intersection(introduction.subjects, newSubjects).length > 0,
       );
     };
   },
 };
-

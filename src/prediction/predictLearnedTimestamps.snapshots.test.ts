@@ -93,6 +93,7 @@ const computeSnapshotData = (taskDescriptions: TaskDescription[]) => {
           ] as const,
       )
       .sort((a, b) => a[0] - b[0]),
+    // .slice(0, 10), // keep this to save tokens
   );
 
   return {

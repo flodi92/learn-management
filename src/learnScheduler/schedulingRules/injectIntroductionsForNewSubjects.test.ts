@@ -42,9 +42,9 @@ describe('prioritize.sortingFunctionCreators', () => {
         'new',
       ]);
 
-      expect(createInjection([introduction, known, candidate])(candidate)).toBe(
-        introduction,
-      );
+      expect(
+        createInjection([introduction, known, candidate])(candidate),
+      ).toEqual([introduction]);
     });
 
     it('does not inject when subjects are already known or scheduled', () => {
@@ -74,7 +74,7 @@ describe('prioritize.sortingFunctionCreators', () => {
           [introKnown, introScheduled, known, scheduled, candidate],
           [scheduled],
         )(candidate),
-      ).toBeUndefined();
+      ).toEqual([]);
     });
 
     it('treats a subject as new when it only appears in not learned tasks', () => {
@@ -93,10 +93,10 @@ describe('prioritize.sortingFunctionCreators', () => {
 
       expect(
         createInjection([introduction, notLearned, candidate])(candidate),
-      ).toBe(introduction);
+      ).toEqual([introduction]);
     });
 
-    it('uses the first matching introduction from all introductions', () => {
+    it('injects every matching introduction for a new subject', () => {
       const first = createTaskDescription('first', 'notLearned', ['new'], true);
       const second = createTaskDescription(
         'second',
@@ -108,10 +108,24 @@ describe('prioritize.sortingFunctionCreators', () => {
         'new',
       ]);
 
-      expect(createInjection([first, second, candidate])(candidate)).toBe(
+      expect(createInjection([first, second, candidate])(candidate)).toEqual([
         first,
-      );
+        second,
+      ]);
+    });
+
+    it('injects an introduction for every new subject', () => {
+      const first = createTaskDescription('first', 'notLearned', ['a'], true);
+      const second = createTaskDescription('second', 'notLearned', ['b'], true);
+      const candidate = createTaskDescription('candidate', 'notLearned', [
+        'a',
+        'b',
+      ]);
+
+      expect(createInjection([first, second, candidate])(candidate)).toEqual([
+        first,
+        second,
+      ]);
     });
   });
 });
-

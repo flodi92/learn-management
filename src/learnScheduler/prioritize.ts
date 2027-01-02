@@ -12,7 +12,6 @@ import {
   injectionFunctionCreators,
   sortingFunctionCreators,
 } from './schedulingRules/schedulingRules.compilations';
-import { isNotUndefined } from '../utils';
 
 const createPrioritizeStep =
   (
@@ -51,11 +50,9 @@ const createPrioritizeStep =
       );
 
     const injectionFunction = (description: TaskDescriptionWithStatistics) =>
-      injectionFunctions
-        .map((currentInjectionFunction) =>
-          currentInjectionFunction(description),
-        )
-        .filter(isNotUndefined);
+      injectionFunctions.flatMap((currentInjectionFunction) =>
+        currentInjectionFunction(description),
+      );
 
     scheduled = scheduled.sort(sortingFunction);
     canBeScheduled = canBeScheduled.sort(sortingFunction);
@@ -94,7 +91,9 @@ const createPrioritizeStep =
         );
       }
     } else if (scheduled.length > 0) {
-      const moved = takeRandomOfEquallyRankedLeadingItems(scheduled.reverse());
+      const moved = takeRandomOfEquallyRankedLeadingItems(
+        [...scheduled].reverse(),
+      );
       scheduled = scheduled.filter(
         (description) => description.id !== moved.id,
       );

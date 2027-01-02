@@ -26,7 +26,7 @@ export type InjectionFunctionCreator = (
   Priorization: Priorization,
 ) => (
   description: TaskDescriptionWithStatistics,
-) => TaskDescriptionWithStatistics | undefined;
+) => TaskDescriptionWithStatistics[];
 
 export type SchedulingState = 'toFewScheduled' | 'toMuchScheduled';
 
