@@ -65,11 +65,12 @@ const createPrioritizeStep =
     const takeRandomOfEquallyRankedLeadingItems = (
       sorted: TaskDescriptionWithStatistics[],
     ) => {
-      const maxIndex = sorted.findIndex(
-        (current, idx, arr) =>
-          !arr[idx + 1] || sortingFunction(current, arr[idx + 1]) !== 0,
-      );
-      const movedIndex = random(0, maxIndex);
+      // const maxIndex = sorted.findIndex(
+      //   (current, idx, arr) =>
+      //     !arr[idx + 1] || sortingFunction(current, arr[idx + 1]) !== 0,
+      // );
+      // const movedIndex = random(0, maxIndex); @todo
+      const movedIndex = 0;
       return sorted[movedIndex];
     };
 
@@ -128,17 +129,27 @@ const createPrioritize = (
       injectionMap: {},
     };
 
-    for (let i = 0, steps = Infinity; i < steps; i++) {
-      const schedulingState = getSchedulingState(buffer);
+    // for (let i = 0, steps = Infinity; i < steps; i++) {
+    //   const schedulingState = getSchedulingState(buffer);
 
-      if (steps === Infinity && schedulingState === 'toMuchScheduled') {
-        steps = i * 2;
-      }
+    //   if (steps === Infinity && schedulingState === 'toMuchScheduled') {
+    //     steps = i * 2;
+    //   }
 
-      if (steps === Infinity && buffer.canBeScheduled.length === 0) break;
+    //   if (steps === Infinity && buffer.canBeScheduled.length === 0) break;
+
+    //   buffer = prioritizeStep(buffer, getSchedulingState(buffer));
+    // }
+
+    let schedulingState: SchedulingState | undefined;
+
+    do {
+      schedulingState = getSchedulingState(buffer);
+      if (buffer.canBeScheduled.length === 0) break;
 
       buffer = prioritizeStep(buffer, getSchedulingState(buffer));
-    }
+    } while (schedulingState !== 'toMuchScheduled');
+
     return buffer;
   };
 };
