@@ -12,15 +12,15 @@ import { prioritizeLearningStates } from './prioritizeLearningStates';
 import { sameTaskDescriptionOfHigherScaleOnDifferentSession } from './sameTaskDescriptionOfHigherScaleOnDifferentSession';
 
 export const schedulingRules: SchedulingRule[] = [
-  noIntroductionByRegularScheduling,
-  injectIntroductionsForNewSubjects,
-  sameTaskDescriptionOfHigherScaleOnDifferentSession,
-  learnChildrenAfterParents,
+  // noIntroductionByRegularScheduling,
+  // injectIntroductionsForNewSubjects,
+  // sameTaskDescriptionOfHigherScaleOnDifferentSession,
+  // learnChildrenAfterParents,
   prioritizeLearningStates,
-  prioritizeByRelevance,
-  learnLinkedDescriptionsTogether,
-  learnCategoriesTogether,
-  prioritizeByComplexity,
+  // prioritizeByRelevance,
+  // learnLinkedDescriptionsTogether,
+  // learnCategoriesTogether,
+  // prioritizeByComplexity,
   computeMasteryWithResultsOfChildren,
 ];
 

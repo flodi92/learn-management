@@ -21,7 +21,8 @@ export const prioritizeLearningStates: SchedulingRule = {
         return buffer;
       }
 
-      return a.numberOfRepetitions - b.numberOfRepetitions;
+      // return a.numberOfRepetitions - b.numberOfRepetitions;
+      return 0;
     };
   },
   maximizeTowards1: {
