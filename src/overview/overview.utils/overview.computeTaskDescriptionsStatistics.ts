@@ -42,6 +42,7 @@ export const computeTaskDescriptionsStatistics = <
     ([id, taskDescription]) => {
       const results = resultsOfId[id] ?? [];
       const { lastRepetition, ...statistics } = computeStatisticsFromResults(
+        taskDescription,
         results,
         timestamp,
       );
