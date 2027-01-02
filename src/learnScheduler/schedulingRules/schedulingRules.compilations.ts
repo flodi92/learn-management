@@ -12,8 +12,8 @@ import { prioritizeLearningStates } from './prioritizeLearningStates';
 import { sameTaskDescriptionOfHigherScaleOnDifferentSession } from './sameTaskDescriptionOfHigherScaleOnDifferentSession';
 
 export const schedulingRules: SchedulingRule[] = [
-  // noIntroductionByRegularScheduling,
-  // injectIntroductionsForNewSubjects,
+  noIntroductionByRegularScheduling,
+  injectIntroductionsForNewSubjects,
   // sameTaskDescriptionOfHigherScaleOnDifferentSession,
   // learnChildrenAfterParents,
   prioritizeLearningStates,
@@ -26,6 +26,10 @@ export const schedulingRules: SchedulingRule[] = [
 
 export const sortingFunctionCreators = schedulingRules
   .map((rule) => rule.sortingFunctionCreator)
+  .filter(isNotUndefined);
+
+export const filterFunctionCreators = schedulingRules
+  .map((rule) => rule.filterFunctionCreator)
   .filter(isNotUndefined);
 
 export const getResultsOfTaskDescriptions = schedulingRules

@@ -1,5 +1,6 @@
 import { random } from 'lodash';
 import {
+  FilterFunctionCreator,
   InjectionFunctionCreator,
   Priorization,
   SchedulingState,
@@ -7,6 +8,7 @@ import {
 } from './learnScheduler.model';
 import { TaskDescriptionWithStatistics } from '../model';
 import {
+  filterFunctionCreators,
   injectionFunctionCreators,
   sortingFunctionCreators,
 } from './schedulingRules/schedulingRules.compilations';
@@ -15,11 +17,16 @@ import { isNotUndefined } from '../utils';
 const createPrioritizeStep =
   (
     sortingFunctionCreators: SortingFunctionCreator[],
+    filterFunctionCreators: FilterFunctionCreator[],
     injectionFunctionCreators: InjectionFunctionCreator[],
   ) =>
   (priorization: Priorization, state: SchedulingState) => {
     let { scheduled, canBeScheduled, all, injectionMap } = priorization;
     const sortingFunctions = sortingFunctionCreators.map((creator) =>
+      creator(priorization),
+    );
+
+    const filterFunctions = filterFunctionCreators.map((creator) =>
       creator(priorization),
     );
 
@@ -38,6 +45,11 @@ const createPrioritizeStep =
       return 0;
     };
 
+    const filterFunction = (description: TaskDescriptionWithStatistics) =>
+      filterFunctions.every((currentFilterFunction) =>
+        currentFilterFunction(description),
+      );
+
     const injectionFunction = (description: TaskDescriptionWithStatistics) =>
       injectionFunctions
         .map((currentInjectionFunction) =>
@@ -48,6 +60,8 @@ const createPrioritizeStep =
     scheduled = scheduled.sort(sortingFunction);
     canBeScheduled = canBeScheduled.sort(sortingFunction);
 
+    const filteredCanBeScheduled = canBeScheduled.filter(filterFunction);
+
     const takeRandomOfEquallyRankedLeadingItems = (
       sorted: TaskDescriptionWithStatistics[],
     ) => {
@@ -56,16 +70,16 @@ const createPrioritizeStep =
           !arr[idx + 1] || sortingFunction(current, arr[idx + 1]) !== 0,
       );
       const movedIndex = random(0, maxIndex);
-      return {
-        moved: sorted[movedIndex],
-        rest: sorted.filter((_, idx) => idx !== movedIndex),
-      };
+      return sorted[movedIndex];
     };
 
-    if (state === 'toFewScheduled' && canBeScheduled.length > 0) {
-      const { moved, rest } =
-        takeRandomOfEquallyRankedLeadingItems(canBeScheduled);
-      canBeScheduled = rest;
+    if (state === 'toFewScheduled' && filteredCanBeScheduled.length > 0) {
+      const moved = takeRandomOfEquallyRankedLeadingItems(
+        filteredCanBeScheduled,
+      );
+      canBeScheduled = canBeScheduled.filter(
+        (description) => description.id !== moved.id,
+      );
       scheduled = [...scheduled, moved];
 
       const injection = injectionFunction(moved);
@@ -79,10 +93,10 @@ const createPrioritizeStep =
         );
       }
     } else if (scheduled.length > 0) {
-      const { moved, rest } = takeRandomOfEquallyRankedLeadingItems(
-        scheduled.reverse(),
+      const moved = takeRandomOfEquallyRankedLeadingItems(scheduled.reverse());
+      scheduled = scheduled.filter(
+        (description) => description.id !== moved.id,
       );
-      scheduled = rest.reverse();
       canBeScheduled = [
         ...canBeScheduled,
         ...(injectionMap[moved.id] ?? []),
@@ -97,11 +111,13 @@ const createPrioritizeStep =
 
 const createPrioritize = (
   createSortingFunctions: SortingFunctionCreator[],
+  filterFunctionCreators: FilterFunctionCreator[],
   injectionFunctions: InjectionFunctionCreator[],
   getSchedulingState: (priorization: Priorization) => SchedulingState,
 ) => {
   const prioritizeStep = createPrioritizeStep(
     createSortingFunctions,
+    filterFunctionCreators,
     injectionFunctions,
   );
   return (descriptions: TaskDescriptionWithStatistics[]) => {
@@ -133,6 +149,7 @@ export const prioritize = (
 ) => {
   const { scheduled, injectionMap } = createPrioritize(
     sortingFunctionCreators,
+    filterFunctionCreators,
     injectionFunctionCreators,
     ({ scheduled, injectionMap }) => {
       const length =

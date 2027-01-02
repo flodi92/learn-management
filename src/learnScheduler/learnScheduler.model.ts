@@ -18,6 +18,10 @@ export type SortingFunctionCreator = (
   b: TaskDescriptionWithStatistics,
 ) => number;
 
+export type FilterFunctionCreator = (
+  priorization: Priorization,
+) => (description: TaskDescriptionWithStatistics) => boolean;
+
 export type InjectionFunctionCreator = (
   Priorization: Priorization,
 ) => (
@@ -72,6 +76,7 @@ export interface SchedulingRule {
   id: SchedulingRuleId;
   selectResults?: SelectResults;
   sortingFunctionCreator?: SortingFunctionCreator;
+  filterFunctionCreator?: FilterFunctionCreator;
   injectionFunctionCreator?: InjectionFunctionCreator;
   hasLessPriorityThan?: SchedulingRuleId[];
   maximizeTowards1?: Record<string, EvaluationFunction>;
